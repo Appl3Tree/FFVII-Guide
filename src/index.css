@@ -1,0 +1,1073 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Cosmo Canyon Parchment & Blueprint (Light) — Warm sandstone parchment, crisp Shinra Navy frames, deep Mako Pine accents */
+  :root {
+    --bg-canvas: #f6f2e8;
+    --bg-window-top: #fffdf7;
+    --bg-window-bottom: #f3ede0;
+    --bg-header-top: #153170;
+    --bg-header-bottom: #0f2454;
+    --bg-panel: #fffdf7;
+    --bg-panel-muted: #efe9da;
+    --bg-hover: #e4dcc8;
+    --bg-input: #ffffff;
+    --border-outer: #0f2454;
+    --border-inner: #64748b;
+    --border-subtle: #c7bba4;
+    --border-input: #475569;
+    --ink-primary: #0f172a;
+    --ink-secondary: #273549;
+    --ink-muted: #475569;
+    --ink-on-header: #f8fafc;
+    --accent-mako: #047857;
+    --accent-mako-bright: #059669;
+    --accent-meteor: #9f1239;
+    --accent-steel: #1e40af;
+    --disc-1: #047857;
+    --disc-1-bg: #d1fae5;
+    --disc-2: #1e40af;
+    --disc-2-bg: #dbeafe;
+    --disc-3: #9f1239;
+    --disc-3-bg: #ffe4e6;
+    --focus-ring: #0f2454;
+    --window-shadow: 0 10px 26px -10px rgba(15, 36, 84, 0.22);
+  }
+
+  /* Midgar Mako Terminal (Dark, default) — Authentic 1997 PS1 FF VII Royal-Blue command windows over deep Midgar obsidian */
+  .dark {
+    --bg-canvas: #060b14;
+    --bg-window-top: #0d2167;
+    --bg-window-bottom: #050d2e;
+    --bg-header-top: #102a7e;
+    --bg-header-bottom: #07133e;
+    --bg-panel: #0a1744;
+    --bg-panel-muted: #071030;
+    --bg-hover: #132c80;
+    --bg-input: #040a21;
+    --border-outer: #93c5fd;
+    --border-inner: #e2e8f0;
+    --border-subtle: rgba(147, 197, 253, 0.34);
+    --border-input: rgba(147, 197, 253, 0.65);
+    --ink-primary: #f8fafc;
+    --ink-secondary: #dbeafe;
+    --ink-muted: #93c5fd;
+    --ink-on-header: #f8fafc;
+    --accent-mako: #34d399;
+    --accent-mako-bright: #10b981;
+    --accent-meteor: #fda4af;
+    --accent-steel: #93c5fd;
+    --disc-1: #6ee7b7;
+    --disc-1-bg: rgba(6, 78, 59, 0.72);
+    --disc-2: #93c5fd;
+    --disc-2-bg: rgba(12, 45, 112, 0.84);
+    --disc-3: #fecdd3;
+    --disc-3-bg: rgba(159, 18, 57, 0.78);
+    --focus-ring: #34d399;
+    --window-shadow: 0 18px 44px -14px rgba(2, 6, 23, 0.94);
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(15, 36, 84, 0.08), transparent 44%),
+      radial-gradient(circle at 88% 8%, rgba(4, 120, 87, 0.09), transparent 36%);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 14% 0%, rgba(16, 185, 129, 0.2), transparent 46%),
+      radial-gradient(circle at 86% 6%, rgba(37, 99, 235, 0.24), transparent 38%),
+      radial-gradient(circle at 50% 100%, rgba(13, 33, 103, 0.36), transparent 56%);
+  }
+
+  body.ff7-scroll-locked {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Rajdhani', 'Inter', system-ui, sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  code,
+  kbd,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Authentic 1997 PS1 FF VII Royal-Blue Window (Dark) / Shinra Blueprint Card (Light) */
+  .ff7-window {
+    background: linear-gradient(155deg, var(--bg-window-top) 0%, var(--bg-window-bottom) 100%);
+    border: 2px solid var(--border-outer);
+    box-shadow:
+      inset 0 0 0 1.5px var(--border-inner),
+      var(--window-shadow);
+    border-radius: 0.5rem;
+    color: var(--ink-primary);
+  }
+
+  .dark .ff7-window {
+    box-shadow:
+      inset 0 0 0 1.5px rgba(226, 232, 240, 0.72),
+      var(--window-shadow);
+  }
+
+  .ff7-window-header {
+    background: linear-gradient(180deg, var(--bg-header-top) 0%, var(--bg-header-bottom) 100%);
+    color: var(--ink-on-header);
+    border-bottom: 2px solid #34d399;
+    border-top-left-radius: 0.35rem;
+    border-top-right-radius: 0.35rem;
+  }
+
+  .ff7-header {
+    background: linear-gradient(180deg, #102a7e 0%, #07133e 100%);
+    color: #f8fafc;
+    border-bottom: 2px solid #34d399;
+    box-shadow: 0 6px 24px -8px rgba(2, 6, 23, 0.88);
+  }
+
+  .ff7-header :focus-visible,
+  .ff7-window-header :focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
+  }
+
+  .ff7-panel {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+  }
+
+  .ff7-panel-muted {
+    background-color: var(--bg-panel-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+  }
+
+  .ff7-divider {
+    border-color: var(--border-subtle);
+  }
+
+  /* Buttons */
+  .ff7-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-panel);
+    color: var(--ink-primary);
+    transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+    cursor: pointer;
+  }
+
+  .ff7-btn:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+    border-color: var(--border-outer);
+  }
+
+  .ff7-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Primary CTA — Deep Mako Pine (Light: 5.4:1) / Luminous Mako Emerald (Dark: 8.7:1) */
+  .ff7-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    background: linear-gradient(180deg, #059669 0%, #047857 100%);
+    border: 1px solid #064e3b;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .ff7-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #047857 0%, #065f46 100%);
+    border-color: #022c22;
+  }
+
+  .dark .ff7-btn-primary {
+    background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+    border: 1px solid #a7f3d0;
+    color: #04120e;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .dark .ff7-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #6ee7b7 0%, #34d399 100%);
+    border-color: #ecfdf5;
+    color: #020c09;
+  }
+
+  .ff7-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Secondary / Active Filter CTA — Shinra Royal Blue */
+  .ff7-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    background: linear-gradient(180deg, #153170 0%, #0f2454 100%);
+    border: 1px solid #93c5fd;
+    color: #f8fafc;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .ff7-btn-secondary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #1e40af 0%, #153170 100%);
+    border-color: #34d399;
+  }
+
+  .ff7-btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Meteor Crimson Danger CTA (6.29:1 white on #be123c) */
+  .ff7-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    background-color: #be123c;
+    border: 1px solid #fecdd3;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .ff7-btn-danger:hover:not(:disabled) {
+    background-color: #9f1239;
+  }
+
+  /* Top-rail controls on always-royal-blue Midgar command bar */
+  .ff7-rail-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.7rem;
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #f8fafc;
+    background-color: rgba(5, 13, 46, 0.76);
+    border: 1px solid rgba(147, 197, 253, 0.62);
+    transition: background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ff7-rail-btn:hover:not(:disabled) {
+    background-color: rgba(19, 44, 128, 0.92);
+    border-color: #34d399;
+  }
+
+  .ff7-rail-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ff7-rail-btn-active {
+    background-color: rgba(16, 185, 129, 0.24);
+    border-color: #34d399;
+    color: #a7f3d0;
+  }
+
+  /* High-contrast inline spoiler reveal button */
+  .ff7-spoiler-btn {
+    border: 1px solid #047857;
+    background-color: #d1fae5;
+    color: #064e3b;
+    transition: background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+  }
+
+  .ff7-spoiler-btn:hover {
+    background-color: #a7f3d0;
+    border-color: #022c22;
+  }
+
+  .dark .ff7-spoiler-btn {
+    border-color: rgba(52, 211, 153, 0.78);
+    background-color: rgba(6, 78, 59, 0.72);
+    color: #a7f3d0;
+  }
+
+  .dark .ff7-spoiler-btn:hover {
+    background-color: rgba(6, 95, 70, 0.88);
+    border-color: #6ee7b7;
+  }
+
+  .ff7-window-header .ff7-spoiler-btn {
+    border-color: rgba(52, 211, 153, 0.84);
+    background-color: rgba(5, 13, 46, 0.78);
+    color: #a7f3d0;
+  }
+
+  /* Form controls — Light-mode --border-input #475569 on #fff = 7.5:1 (>= 3:1 AA) */
+  .ff7-input {
+    width: 100%;
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-input);
+    background-color: var(--bg-input);
+    color: var(--ink-primary);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    transition: border-color 140ms ease;
+  }
+
+  .ff7-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .ff7-input:focus {
+    border-color: var(--focus-ring);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  .ff7-select {
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-input);
+    background-color: var(--bg-input);
+    color: var(--ink-primary);
+    padding: 0.45rem 0.7rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .ff7-select:focus {
+    border-color: var(--focus-ring);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  /* Sidebar command menu items */
+  .ff7-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    border: 1px solid transparent;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    cursor: pointer;
+  }
+
+  .ff7-nav-item:hover {
+    background-color: var(--bg-hover);
+    color: var(--ink-primary);
+    border-color: var(--border-subtle);
+  }
+
+  .ff7-nav-item-active {
+    background: linear-gradient(90deg, rgba(15, 36, 84, 0.14) 0%, rgba(4, 120, 87, 0.16) 100%);
+    border-color: #0f2454;
+    color: var(--ink-primary);
+  }
+
+  .dark .ff7-nav-item-active {
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.22) 0%, rgba(16, 42, 126, 0.78) 100%);
+    border-color: #34d399;
+    color: #f8fafc;
+  }
+
+  /* Text utilities */
+  .text-ink {
+    color: var(--ink-primary);
+  }
+
+  .text-ink-secondary {
+    color: var(--ink-secondary);
+  }
+
+  .text-ink-muted {
+    color: var(--ink-muted);
+  }
+
+  .text-mako {
+    color: var(--accent-mako);
+  }
+
+  .text-meteor {
+    color: var(--accent-meteor);
+  }
+
+  .text-steel {
+    color: var(--accent-steel);
+  }
+
+  /* Badges & Pills */
+  .ff7-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.3;
+    border: 1px solid currentColor;
+  }
+
+  /* Authentic 5 Materia Color Pills — ALL >= 6.3:1 WCAG AA in BOTH Light & Dark */
+  .ff7-materia-magic {
+    color: #065f46;
+    background-color: #d1fae5;
+    border-color: #047857;
+  }
+
+  .dark .ff7-materia-magic {
+    color: #6ee7b7;
+    background-color: rgba(6, 78, 59, 0.76);
+    border-color: #34d399;
+  }
+
+  .ff7-materia-support {
+    color: #1e40af;
+    background-color: #dbeafe;
+    border-color: #1d4ed8;
+  }
+
+  .dark .ff7-materia-support {
+    color: #93c5fd;
+    background-color: rgba(12, 45, 112, 0.88);
+    border-color: #60a5fa;
+  }
+
+  .ff7-materia-command {
+    color: #78350f;
+    background-color: #fef3c7;
+    border-color: #b45309;
+  }
+
+  .dark .ff7-materia-command {
+    color: #fde68a;
+    background-color: rgba(113, 63, 18, 0.82);
+    border-color: #fbbf24;
+  }
+
+  .ff7-materia-independent {
+    color: #5b21b6;
+    background-color: #ede9fe;
+    border-color: #7c3aed;
+  }
+
+  .dark .ff7-materia-independent {
+    color: #e9d5ff;
+    background-color: rgba(76, 29, 149, 0.82);
+    border-color: #c084fc;
+  }
+
+  .ff7-materia-summon {
+    color: #9f1239;
+    background-color: #ffe4e6;
+    border-color: #be123c;
+  }
+
+  .dark .ff7-materia-summon {
+    color: #fecdd3;
+    background-color: rgba(159, 18, 57, 0.84);
+    border-color: #fb7185;
+  }
+
+  /* Disc Era Pills */
+  .era-disc-1 {
+    color: var(--disc-1);
+    background-color: var(--disc-1-bg);
+  }
+
+  .era-disc-2 {
+    color: var(--disc-2);
+    background-color: var(--disc-2-bg);
+  }
+
+  .era-disc-3 {
+    color: var(--disc-3);
+    background-color: var(--disc-3-bg);
+  }
+
+  .ff7-window-header .ff7-pill {
+    background-color: rgba(5, 13, 46, 0.86);
+  }
+
+  .ff7-window-header .era-disc-1 {
+    color: #6ee7b7;
+  }
+
+  .ff7-window-header .era-disc-2 {
+    color: #93c5fd;
+  }
+
+  .ff7-window-header .era-disc-3 {
+    color: #fecdd3;
+  }
+
+  /* Recovery Status Pills (WCAG AA >= 6:1 in both themes) */
+  .recovery-permanent-missable {
+    color: #ffffff;
+    background-color: #be123c;
+    border-color: #9f1239;
+  }
+
+  .dark .recovery-permanent-missable {
+    color: #ffffff;
+    background-color: #be123c;
+    border-color: #fb7185;
+  }
+
+  .recovery-conditional-missable {
+    color: #78350f;
+    background-color: #fef3c7;
+    border-color: #b45309;
+  }
+
+  .dark .recovery-conditional-missable {
+    color: #fde68a;
+    background-color: rgba(113, 63, 18, 0.82);
+    border-color: #fbbf24;
+  }
+
+  .recovery-revisitable {
+    color: #065f46;
+    background-color: #d1fae5;
+    border-color: #047857;
+  }
+
+  .dark .recovery-revisitable {
+    color: #6ee7b7;
+    background-color: rgba(6, 78, 59, 0.78);
+    border-color: #34d399;
+  }
+
+  .recovery-automatic {
+    color: #1e40af;
+    background-color: #dbeafe;
+    border-color: #1d4ed8;
+  }
+
+  .dark .recovery-automatic {
+    color: #93c5fd;
+    background-color: rgba(12, 45, 112, 0.86);
+    border-color: #60a5fa;
+  }
+
+  /* PONR & Pre-Cutoff Gate Cards */
+  .ff7-ponr-card,
+  .ff7-gate-ponr {
+    border: 2px solid #9f1239;
+    background-color: #fff1f2;
+    color: #0f172a;
+    border-radius: 0.5rem;
+  }
+
+  .dark .ff7-ponr-card,
+  .dark .ff7-gate-ponr {
+    border-color: #fb7185;
+    background-color: rgba(136, 19, 55, 0.42);
+    color: #f8fafc;
+  }
+
+  .ff7-ponr-banner {
+    border: 2px solid #9f1239;
+    background: linear-gradient(90deg, #ffe4e6 0%, #fff1f2 100%);
+    color: #4c0519;
+  }
+
+  .dark .ff7-ponr-banner {
+    border-color: #fb7185;
+    background: linear-gradient(90deg, rgba(159, 18, 57, 0.62) 0%, rgba(136, 19, 55, 0.42) 100%);
+    color: #fff1f2;
+  }
+
+  .ff7-gate-pending {
+    border: 2px solid #b45309;
+    background-color: #fffbeb;
+    color: #0f172a;
+  }
+
+  .dark .ff7-gate-pending {
+    border-color: #fbbf24;
+    background-color: rgba(113, 63, 18, 0.36);
+    color: #f8fafc;
+  }
+
+  .ff7-gate-safe {
+    border: 2px solid #047857;
+    background-color: #ecfdf5;
+    color: #0f172a;
+  }
+
+  .dark .ff7-gate-safe {
+    border-color: #34d399;
+    background-color: rgba(6, 78, 59, 0.42);
+    color: #f8fafc;
+  }
+
+  .ff7-boss-card {
+    border: 1.5px solid #0f2454;
+    background: linear-gradient(180deg, #fffdf7 0%, #efe9da 100%);
+  }
+
+  .dark .ff7-boss-card {
+    border-color: rgba(147, 197, 253, 0.64);
+    background: linear-gradient(155deg, rgba(13, 33, 103, 0.85) 0%, rgba(5, 13, 46, 0.96) 100%);
+  }
+
+  /* Native <progress> meters — ZERO inline style= */
+  .ff7-progress {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 0.625rem;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-panel-muted);
+  }
+
+  .ff7-progress-sm {
+    height: 0.45rem;
+  }
+
+  .ff7-progress::-webkit-progress-bar {
+    background-color: var(--bg-panel-muted);
+    border-radius: 9999px;
+  }
+
+  .ff7-progress::-webkit-progress-value,
+  .ff7-progress-mako::-webkit-progress-value {
+    background: linear-gradient(90deg, #047857 0%, #34d399 100%);
+    border-radius: 9999px;
+    transition: width 220ms ease;
+  }
+
+  .ff7-progress::-moz-progress-bar,
+  .ff7-progress-mako::-moz-progress-bar {
+    background: linear-gradient(90deg, #047857 0%, #34d399 100%);
+    border-radius: 9999px;
+  }
+
+  .ff7-progress-crimson::-webkit-progress-value {
+    background: linear-gradient(90deg, #9f1239 0%, #f43f5e 100%);
+  }
+
+  .ff7-progress-crimson::-moz-progress-bar {
+    background: linear-gradient(90deg, #9f1239 0%, #f43f5e 100%);
+  }
+
+  /* Pure CSS data-pct Progress Bars — ZERO inline style= */
+  .ff7-progress-track {
+    width: 100%;
+    height: 0.625rem;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-panel-muted);
+  }
+
+  .ff7-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #047857 0%, #34d399 100%);
+    transition: width 220ms ease;
+  }
+
+  .ff7-progress-fill[data-pct='0'] { width: 0%; }
+  .ff7-progress-fill[data-pct='1'] { width: 1%; }
+  .ff7-progress-fill[data-pct='2'] { width: 2%; }
+  .ff7-progress-fill[data-pct='3'] { width: 3%; }
+  .ff7-progress-fill[data-pct='4'] { width: 4%; }
+  .ff7-progress-fill[data-pct='5'] { width: 5%; }
+  .ff7-progress-fill[data-pct='6'] { width: 6%; }
+  .ff7-progress-fill[data-pct='7'] { width: 7%; }
+  .ff7-progress-fill[data-pct='8'] { width: 8%; }
+  .ff7-progress-fill[data-pct='9'] { width: 9%; }
+  .ff7-progress-fill[data-pct='10'] { width: 10%; }
+  .ff7-progress-fill[data-pct='11'] { width: 11%; }
+  .ff7-progress-fill[data-pct='12'] { width: 12%; }
+  .ff7-progress-fill[data-pct='13'] { width: 13%; }
+  .ff7-progress-fill[data-pct='14'] { width: 14%; }
+  .ff7-progress-fill[data-pct='15'] { width: 15%; }
+  .ff7-progress-fill[data-pct='16'] { width: 16%; }
+  .ff7-progress-fill[data-pct='17'] { width: 17%; }
+  .ff7-progress-fill[data-pct='18'] { width: 18%; }
+  .ff7-progress-fill[data-pct='19'] { width: 19%; }
+  .ff7-progress-fill[data-pct='20'] { width: 20%; }
+  .ff7-progress-fill[data-pct='21'] { width: 21%; }
+  .ff7-progress-fill[data-pct='22'] { width: 22%; }
+  .ff7-progress-fill[data-pct='23'] { width: 23%; }
+  .ff7-progress-fill[data-pct='24'] { width: 24%; }
+  .ff7-progress-fill[data-pct='25'] { width: 25%; }
+  .ff7-progress-fill[data-pct='26'] { width: 26%; }
+  .ff7-progress-fill[data-pct='27'] { width: 27%; }
+  .ff7-progress-fill[data-pct='28'] { width: 28%; }
+  .ff7-progress-fill[data-pct='29'] { width: 29%; }
+  .ff7-progress-fill[data-pct='30'] { width: 30%; }
+  .ff7-progress-fill[data-pct='31'] { width: 31%; }
+  .ff7-progress-fill[data-pct='32'] { width: 32%; }
+  .ff7-progress-fill[data-pct='33'] { width: 33%; }
+  .ff7-progress-fill[data-pct='34'] { width: 34%; }
+  .ff7-progress-fill[data-pct='35'] { width: 35%; }
+  .ff7-progress-fill[data-pct='36'] { width: 36%; }
+  .ff7-progress-fill[data-pct='37'] { width: 37%; }
+  .ff7-progress-fill[data-pct='38'] { width: 38%; }
+  .ff7-progress-fill[data-pct='39'] { width: 39%; }
+  .ff7-progress-fill[data-pct='40'] { width: 40%; }
+  .ff7-progress-fill[data-pct='41'] { width: 41%; }
+  .ff7-progress-fill[data-pct='42'] { width: 42%; }
+  .ff7-progress-fill[data-pct='43'] { width: 43%; }
+  .ff7-progress-fill[data-pct='44'] { width: 44%; }
+  .ff7-progress-fill[data-pct='45'] { width: 45%; }
+  .ff7-progress-fill[data-pct='46'] { width: 46%; }
+  .ff7-progress-fill[data-pct='47'] { width: 47%; }
+  .ff7-progress-fill[data-pct='48'] { width: 48%; }
+  .ff7-progress-fill[data-pct='49'] { width: 49%; }
+  .ff7-progress-fill[data-pct='50'] { width: 50%; }
+  .ff7-progress-fill[data-pct='51'] { width: 51%; }
+  .ff7-progress-fill[data-pct='52'] { width: 52%; }
+  .ff7-progress-fill[data-pct='53'] { width: 53%; }
+  .ff7-progress-fill[data-pct='54'] { width: 54%; }
+  .ff7-progress-fill[data-pct='55'] { width: 55%; }
+  .ff7-progress-fill[data-pct='56'] { width: 56%; }
+  .ff7-progress-fill[data-pct='57'] { width: 57%; }
+  .ff7-progress-fill[data-pct='58'] { width: 58%; }
+  .ff7-progress-fill[data-pct='59'] { width: 59%; }
+  .ff7-progress-fill[data-pct='60'] { width: 60%; }
+  .ff7-progress-fill[data-pct='61'] { width: 61%; }
+  .ff7-progress-fill[data-pct='62'] { width: 62%; }
+  .ff7-progress-fill[data-pct='63'] { width: 63%; }
+  .ff7-progress-fill[data-pct='64'] { width: 64%; }
+  .ff7-progress-fill[data-pct='65'] { width: 65%; }
+  .ff7-progress-fill[data-pct='66'] { width: 66%; }
+  .ff7-progress-fill[data-pct='67'] { width: 67%; }
+  .ff7-progress-fill[data-pct='68'] { width: 68%; }
+  .ff7-progress-fill[data-pct='69'] { width: 69%; }
+  .ff7-progress-fill[data-pct='70'] { width: 70%; }
+  .ff7-progress-fill[data-pct='71'] { width: 71%; }
+  .ff7-progress-fill[data-pct='72'] { width: 72%; }
+  .ff7-progress-fill[data-pct='73'] { width: 73%; }
+  .ff7-progress-fill[data-pct='74'] { width: 74%; }
+  .ff7-progress-fill[data-pct='75'] { width: 75%; }
+  .ff7-progress-fill[data-pct='76'] { width: 76%; }
+  .ff7-progress-fill[data-pct='77'] { width: 77%; }
+  .ff7-progress-fill[data-pct='78'] { width: 78%; }
+  .ff7-progress-fill[data-pct='79'] { width: 79%; }
+  .ff7-progress-fill[data-pct='80'] { width: 80%; }
+  .ff7-progress-fill[data-pct='81'] { width: 81%; }
+  .ff7-progress-fill[data-pct='82'] { width: 82%; }
+  .ff7-progress-fill[data-pct='83'] { width: 83%; }
+  .ff7-progress-fill[data-pct='84'] { width: 84%; }
+  .ff7-progress-fill[data-pct='85'] { width: 85%; }
+  .ff7-progress-fill[data-pct='86'] { width: 86%; }
+  .ff7-progress-fill[data-pct='87'] { width: 87%; }
+  .ff7-progress-fill[data-pct='88'] { width: 88%; }
+  .ff7-progress-fill[data-pct='89'] { width: 89%; }
+  .ff7-progress-fill[data-pct='90'] { width: 90%; }
+  .ff7-progress-fill[data-pct='91'] { width: 91%; }
+  .ff7-progress-fill[data-pct='92'] { width: 92%; }
+  .ff7-progress-fill[data-pct='93'] { width: 93%; }
+  .ff7-progress-fill[data-pct='94'] { width: 94%; }
+  .ff7-progress-fill[data-pct='95'] { width: 95%; }
+  .ff7-progress-fill[data-pct='96'] { width: 96%; }
+  .ff7-progress-fill[data-pct='97'] { width: 97%; }
+  .ff7-progress-fill[data-pct='98'] { width: 98%; }
+  .ff7-progress-fill[data-pct='99'] { width: 99%; }
+  .ff7-progress-fill[data-pct='100'] { width: 100%; }
+
+  /* Collapsible <details> styling */
+  .ff7-details {
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+    background-color: var(--bg-panel-muted);
+    overflow: hidden;
+  }
+
+  .ff7-details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.6rem 0.85rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    user-select: none;
+  }
+
+  .ff7-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ff7-details > summary:hover {
+    background-color: var(--bg-hover);
+  }
+
+  .ff7-details > summary:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+
+  .ff7-details[open] > summary {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .ff7-details-chevron {
+    transition: transform 160ms ease;
+  }
+
+  .ff7-details[open] .ff7-details-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Modal Backdrops */
+  .ff7-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(4, 8, 20, 0.84);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .ff7-modal-backdrop-conflict {
+    z-index: 60;
+  }
+
+  /* Jump target pulse */
+  @keyframes ff7TargetFlash {
+    0% {
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.88);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(52, 211, 153, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+    }
+  }
+
+  .ff7-target-highlight {
+    animation: ff7TargetFlash 1.4s ease-out 2;
+    border-color: #34d399;
+  }
+
+  /* Bespoke Midgar Mako Terminal & Cosmo Canyon Parchment SVG Theme-Adaptive Classes */
+  .svg-bg,
+  .svg-bg-plate {
+    fill: #efe9da;
+    stroke: #0f2454;
+  }
+
+  .dark .svg-bg,
+  .dark .svg-bg-plate {
+    fill: #060b14;
+    stroke: #93c5fd;
+  }
+
+  .svg-bg-inner {
+    fill: #fffdf7;
+    stroke: #475569;
+  }
+
+  .dark .svg-bg-inner {
+    fill: #0a1744;
+    stroke: #34d399;
+  }
+
+  .svg-card {
+    fill: #fffdf7;
+    stroke: #0f2454;
+  }
+
+  .dark .svg-card {
+    fill: #0d2167;
+    stroke: #93c5fd;
+  }
+
+  .svg-card-done {
+    fill: #d1fae5;
+    stroke: #047857;
+  }
+
+  .dark .svg-card-done {
+    fill: #064e3b;
+    stroke: #34d399;
+  }
+
+  .svg-card-ponr {
+    fill: #ffe4e6;
+    stroke: #9f1239;
+  }
+
+  .dark .svg-card-ponr {
+    fill: #4c0519;
+    stroke: #fb7185;
+  }
+
+  .svg-ponr-badge {
+    fill: #be123c;
+    stroke: #fecdd3;
+  }
+
+  .dark .svg-ponr-badge {
+    fill: #be123c;
+    stroke: #fecdd3;
+  }
+
+  .svg-mako-badge {
+    fill: #047857;
+    stroke: #a7f3d0;
+  }
+
+  .dark .svg-mako-badge {
+    fill: #10b981;
+    stroke: #ecfdf5;
+  }
+
+  .svg-title {
+    fill: #0f172a;
+    font-family: 'Rajdhani', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+  }
+
+  .dark .svg-title {
+    fill: #f8fafc;
+  }
+
+  .svg-subtitle,
+  .svg-sublabel {
+    fill: #273549;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 500;
+  }
+
+  .dark .svg-subtitle,
+  .dark .svg-sublabel {
+    fill: #dbeafe;
+  }
+
+  .svg-label {
+    fill: #0f172a;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+  }
+
+  .dark .svg-label {
+    fill: #f8fafc;
+  }
+
+  .svg-mono {
+    fill: #047857;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  .dark .svg-mono {
+    fill: #34d399;
+  }
+
+  .svg-route-line {
+    stroke: #0f2454;
+    fill: none;
+  }
+
+  .dark .svg-route-line {
+    stroke: #93c5fd;
+  }
+
+  .svg-route-branch {
+    stroke: #047857;
+    fill: none;
+  }
+
+  .dark .svg-route-branch {
+    stroke: #34d399;
+  }
+
+  .svg-accent-stroke {
+    stroke: #c7bba4;
+  }
+
+  .dark .svg-accent-stroke {
+    stroke: rgba(147, 197, 253, 0.36);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ff7-target-highlight {
+    animation: none;
+  }
+}

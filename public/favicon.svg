@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ff7FavBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d2167"/>
+      <stop offset="100%" stop-color="#050d2e"/>
+    </linearGradient>
+    <radialGradient id="ff7FavCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="45%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </radialGradient>
+    <linearGradient id="ff7FavTail" x1="46" y1="10" x2="18" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#34d399" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="url(#ff7FavBg)" stroke="#93c5fd" stroke-width="2.5"/>
+  <rect x="6" y="6" width="52" height="52" rx="9" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- Sweeping Meteor Tail -->
+  <path d="M51 11C42 15 30 22 21 31C16 36 14 42 17 47C21 53 31 53 38 47C44 41 47 32 45 25C43 29 38 34 32 37C35 28 43 18 51 11Z" fill="url(#ff7FavTail)"/>
+  <path d="M53 16C45 21 36 29 30 38" stroke="#a7f3d0" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.85"/>
+  <!-- Mako Meteor Sphere -->
+  <circle cx="25" cy="40" r="11.5" fill="url(#ff7FavCore)" stroke="#ecfdf5" stroke-width="1.5"/>
+  <!-- Materia Sheen -->
+  <ellipse cx="21.5" cy="36" rx="4" ry="2.2" transform="rotate(-30 21.5 36)" fill="#ffffff" fill-opacity="0.72"/>
+</svg>
