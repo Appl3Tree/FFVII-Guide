@@ -112,7 +112,7 @@ export function SidequestsAndItemsView({
   const [currentPage, setCurrentPage] = useState(1);
   const handledJumpNonceRef = useRef<number | undefined>(undefined);
 
-  // Lazily loaded Items & Gear (260) encyclopedia — NEVER imported statically!
+  // Lazily loaded Items & Gear encyclopedia — NEVER imported statically!
   const [itemsCatalog, setItemsCatalog] = useState<readonly ItemEncyclopediaEntry[] | null>(
     null,
   );
@@ -985,7 +985,7 @@ export function SidequestsAndItemsView({
         </div>
       )}
 
-      {/* SUB-TAB 5: LAZY ITEMS & GEAR ENCYCLOPEDIA (260) */}
+      {/* SUB-TAB 5: LAZY ITEMS & GEAR ENCYCLOPEDIA */}
       {activeTab === 'items' && (
         <div
           id="ff7-sq-panel-items"
@@ -1053,8 +1053,8 @@ export function SidequestsAndItemsView({
                     setQuery(e.target.value);
                     setCurrentPage(1);
                   }}
-                  placeholder="Search 260 weapons, armors, accessories, consumables & key items..."
-                  aria-label="Search 260 items and equipment"
+                  placeholder={`Search ${ITEMS_META.totalEntries} weapons, armors, accessories, consumables & key items...`}
+                  aria-label={`Search ${ITEMS_META.totalEntries} items and equipment`}
                   className="ff7-input py-1.5 pl-8 text-xs"
                 />
               </div>

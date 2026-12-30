@@ -1,6 +1,8 @@
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
+import { ENEMIES_META } from '../data/enemiesMeta';
+import { ITEMS_META } from '../data/itemsMeta';
 import { useModalDialog } from '../hooks/useModalDialog';
 import { resolveSpoilerText } from '../lib/spoiler';
 import type { SearchDocument } from '../types/guide';
@@ -28,6 +30,7 @@ const KIND_LABELS: Record<SearchDocument['kind'], string> = {
 };
 
 const EMPTY_RESULTS: SearchDocument[] = [];
+const TOTAL_CATALOG_ENTRIES = ENEMIES_META.totalEntries + ITEMS_META.totalEntries;
 
 export function CommandPalette({
   open,
@@ -184,7 +187,7 @@ export function CommandPalette({
         <div className="flex items-center justify-between border-b ff7-divider px-4 py-2 text-xs text-ink-muted">
           <span role="status" aria-live="polite">
             {indexingCatalogs
-              ? 'Indexing full 468-entry enemy & item catalogs...'
+              ? `Indexing full ${TOTAL_CATALOG_ENTRIES}-entry enemy & item catalogs...`
               : deferredQuery.trim()
                 ? `${results.length} matching entries`
                 : 'Quick jumps across Walkthrough, 83 Materia & 24 Enemy Skills, Party & Date, Sidequests, Enemies & Items, and Trophies'}
@@ -196,7 +199,7 @@ export function CommandPalette({
           {results.length === 0 && (
             <p role="status" className="px-4 py-10 text-center text-sm text-ink-muted">
               {indexingCatalogs ? (
-                'Indexing full 468-entry enemy & item catalogs...'
+                `Indexing full ${TOTAL_CATALOG_ENTRIES}-entry enemy & item catalogs...`
               ) : (
                 <>
                   No guide entries matched &ldquo;{deferredQuery}&rdquo;. Try searching{' '}

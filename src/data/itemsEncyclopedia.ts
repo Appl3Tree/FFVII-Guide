@@ -5,7 +5,8 @@ import type { ItemEncyclopediaEntry, SearchDocument } from '../types/guide';
  * (isolated in the `encyclopedia-items` Rollup chunk — ZERO cold-load bytes!).
  *
  * Covers ALL 127 authentic FFVII weapons across all 9 party members (incl. all 9 Ultimate Weapons),
- * ALL 32 armors, ALL 32 accessories, 39 core consumables/Sources/Chocobo items, and 29 key items.
+ * ALL 32 armors, ALL 32 accessories, ALL 105 inventory items (100 consumables/battle items/Greens/
+ * Nuts/Souvenirs/Limit Manuals + 5 event items), and ALL 44 unique PS1 Key Items (342 entries total).
  */
 export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
   {
@@ -2592,8 +2593,9 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "Inflicts Paralysis (1 target)",
     "cost": "Not sold (Steal / Drop)",
     "effect": "Paralyzes one target—WORKS ON RUBY WEAPON! Lock Ruby down completely so it cannot counter Knights of the Round with Ultima.",
-    "sources": "Steal from Boundfat (Corel Valley) or Drop from Bad Rap (Sunken Gelnika).",
+    "sources": "Steal (50.8%) from Battery Cap (Nibel Forest — earliest Disc 1 farm!) or Boundfat (Corel Valley); Drop from Bad Rap (Sunken Gelnika).",
     "enemyIds": [
+      "enemy-battery-cap",
       "enemy-boundfat",
       "enemy-bad-rap"
     ],
@@ -3101,6 +3103,9 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "cost": "Drop (59F Mighty Grunts)",
     "effect": "Grants elevator/stair access to Floor 60 stealth hallway.",
     "sources": "Defeat the Mighty Grunt squad on Shinra HQ 59F (Disc 1).",
+    "enemyIds": [
+      "enemy-mighty-grunt"
+    ],
     "recovery": "automatic"
   },
   {
@@ -3217,6 +3222,1117 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "cost": "Story Unlocks (Disc 1–2)",
     "effect": "Tiny Bronco (Disc 1 Rocket Town) crosses shallow water to reach Wutai, Bone Village & Temple of the Ancients; Highwind (Disc 2 Junon escape) flies worldwide (triggers permanent shop stock cutoffs!); Shinra Submarine (Disc 2 Underwater Reactor) dives to Sunken Gelnika, Key to the Ancients, Lucrecia’s Cave & Emerald Weapon.",
     "sources": "Story unlocks in Rocket Town (Disc 1), Upper Junon (Disc 2), and Junon Underwater Reactor (Disc 2).",
+    "recovery": "automatic"
+  },
+  {
+    "id": "item-smoke-bomb",
+    "name": "Smoke Bomb",
+    "category": "consumable",
+    "subCategory": "Party Utility",
+    "stats": "Instant Escape (All Allies)",
+    "cost": "Not sold (Steal / Drop / Morph)",
+    "effect": "Allows the entire party to flee immediately from any escapable random encounter.",
+    "sources": "Steal from Smogger (Reactor #5) or Slalom (Junon Path); Drop from Edgehead (Wutai) or Gi Spector (Cave of the Gi); Morph Hammer Blaster (Shinra HQ).",
+    "enemyIds": [
+      "enemy-smogger",
+      "enemy-slalom",
+      "enemy-edgehead",
+      "enemy-gi-spector",
+      "enemy-hammer-blaster"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-speed-drink",
+    "name": "Speed Drink",
+    "category": "consumable",
+    "subCategory": "Battle Buff",
+    "stats": "Casts Haste (1 Ally)",
+    "cost": "Not sold (Steal / Morph)",
+    "effect": "Inflicts Haste on one party member (doubles ATB fill speed without costing MP).",
+    "sources": "Steal (50.8%) from Vice (Midgar Sector 5/6); Morph Formula (Junon Area) or Sonic Speed (Mt. Nibel).",
+    "enemyIds": [
+      "enemy-vice",
+      "enemy-formula",
+      "enemy-sonic-speed"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-grenade",
+    "name": "Grenade",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "160 Base Damage (1 Enemy)",
+    "cost": "80 Gil",
+    "effect": "Deals ~160 non-elemental Shoot-type explosive damage to one opponent—great early Midgar burst.",
+    "sources": "Purchased From: Sector 5 Slums, Under Junon Weapon Shop · Steal from MP or Mighty Grunt.",
+    "enemyIds": [
+      "enemy-mp",
+      "enemy-mighty-grunt"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-shrapnel",
+    "name": "Shrapnel",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "416 Base Damage (All Enemies)",
+    "cost": "320 BP (Battle Square) or Drop/Morph",
+    "effect": "Deals ~416 non-elemental Shoot-type explosive damage to all enemies.",
+    "sources": "Drop (12.7%) or Morph from Bomb (Mt. Corel); Battle Square Tier 1 prize (320 BP).",
+    "enemyIds": [
+      "enemy-bomb"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-right-arm",
+    "name": "Right Arm",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "1,600 Base Damage (All Enemies)",
+    "cost": "500 BP (Battle Square) or Steal/Morph",
+    "effect": "Deals ~1,600 non-elemental Shoot-type explosive damage to all enemies—strong Disc 1/2 boss nuke (carry for Materia-less Wutai fights!).",
+    "sources": "Steal (12.7%) from Bomb (Mt. Corel); Steal/Drop/Morph Grenade (Whirlwind Maze); Battle Square prize (500 BP post-Highwind).",
+    "enemyIds": [
+      "enemy-bomb",
+      "enemy-grenade"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-hourglass",
+    "name": "Hourglass",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Inflicts Stop (All Enemies)",
+    "cost": "Not sold (Drop / Morph)",
+    "effect": "Attempts to inflict Stop (78% base chance) on all enemies, freezing their ATB gauges.",
+    "sources": "Drop from Edgehead (Wutai Area); Morph Kimara Bug (Gongaga Area).",
+    "enemyIds": [
+      "enemy-edgehead",
+      "enemy-kimara-bug"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-kiss-of-death",
+    "name": "Kiss of Death",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Death (All Enemies)",
+    "cost": "Not sold (Drop Only)",
+    "effect": "Attempts to inflict instant Death (67% base chance) on all non-immune enemies.",
+    "sources": "Drop (12.7%) from Death Dealer in Northern Cave (Right Graveyard path).",
+    "enemyIds": [
+      "enemy-death-dealer"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-spider-web",
+    "name": "Spider Web",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Inflicts Slow (All Enemies)",
+    "cost": "Not sold (Steal / Drop / Morph)",
+    "effect": "Inflicts Slow on all enemies—useful for slowing early/mid-game bosses vulnerable to Slow.",
+    "sources": "Steal (50.8%) from Grashtrike (Midgar Sector 4) or Kimara Bug (Gongaga Area); Drop/Morph Grashtrike.",
+    "enemyIds": [
+      "enemy-grashtrike",
+      "enemy-kimara-bug"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-dream-powder",
+    "name": "Dream Powder",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Sleepel (All Enemies)",
+    "cost": "Not sold (Morph Only)",
+    "effect": "Attempts to inflict Sleep (78% base chance) on all enemies.",
+    "sources": "Morph Crown Lance (Cosmo Area) or Crysales (Mideel Area).",
+    "enemyIds": [
+      "enemy-crown-lance",
+      "enemy-crysales"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-mute-mask",
+    "name": "Mute Mask",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Silence (All Enemies)",
+    "cost": "Not sold (Steal / Drop / Morph)",
+    "effect": "Attempts to inflict Silence (78% base chance) on all enemies, shutting down casters.",
+    "sources": "Steal (50.8%) from Crazy Saw (Midgar Raid); Drop from Bahba Velamyu (Nibel Area) or Garuda (Wutai); Morph Bahba Velamyu, Dorky Face, or Eligor.",
+    "enemyIds": [
+      "enemy-crazy-saw",
+      "enemy-bahba-velamyu",
+      "enemy-garuda",
+      "enemy-dorky-face",
+      "enemy-eligor"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-war-gong",
+    "name": "War Gong",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Berserk (All Enemies)",
+    "cost": "Not sold (Steal / Drop)",
+    "effect": "Inflicts Berserk (78% base chance) on all enemies, or guaranteed Berserk when used on allies.",
+    "sources": "Drop (12.7%) from Grand Horn (Gongaga / Cosmo Area); Steal (50.8%) from Behemoth (Midgar Raid).",
+    "enemyIds": [
+      "enemy-grand-horn",
+      "enemy-behemoth"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-loco-weed",
+    "name": "Loco Weed",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Confu (All Enemies)",
+    "cost": "Not sold (Drop Only)",
+    "effect": "Attempts to inflict Confusion (78% base chance) on all enemies.",
+    "sources": "Drop (12.7%) from Razor Weed (Wutai Area), Sword Dance, Hammer Blaster, SOLDIER:3rd (Shinra HQ), or Corvette (Underwater Reactor).",
+    "enemyIds": [
+      "enemy-razor-weed",
+      "enemy-sword-dance",
+      "enemy-hammer-blaster",
+      "enemy-soldier-3rd",
+      "enemy-corvette"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-fire-fang",
+    "name": "Fire Fang",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Fire2 (All Enemies)",
+    "cost": "Not sold (Drop / Morph / Racing)",
+    "effect": "Deals ~960 Fire-elemental magic damage to all enemies.",
+    "sources": "Drop (12.7%) from Dragon (Mt. Nibel); Morph Land Worm (Corel Desert); Chocobo Racing prize (all ranks).",
+    "enemyIds": [
+      "enemy-dragon",
+      "enemy-land-worm"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-fire-veil",
+    "name": "Fire Veil",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Fire3 (All Enemies)",
+    "cost": "800 Gil",
+    "effect": "Deals ~1,200 Fire-elemental magic damage to all enemies—buyable in Wutai for Materia-less Wutai battles.",
+    "sources": "Purchased From: Wutai Item Shop (800 Gil) · Chocobo Racing A/S-Rank prize.",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-antarctic-wind",
+    "name": "Antarctic Wind",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Ice2 (All Enemies)",
+    "cost": "Not sold (Morph / Racing)",
+    "effect": "Deals ~1,200 Ice-elemental magic damage to all enemies.",
+    "sources": "Morph Jumping (Icicle Area Snowfields); Chocobo Racing prize (all ranks).",
+    "enemyIds": [
+      "enemy-jumping"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-ice-crystal",
+    "name": "Ice Crystal",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Ice3 (All Enemies)",
+    "cost": "Not sold (Drop / Morph / Racing)",
+    "effect": "Deals ~2,080 Ice-elemental magic damage to all enemies.",
+    "sources": "Drop from Garuda (Wutai) or Snow (Great Glacier); Morph Bandersnatch (Icicle Area); Chocobo Racing B/A/S-Rank prize.",
+    "enemyIds": [
+      "enemy-garuda",
+      "enemy-snow",
+      "enemy-bandersnatch"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-bolt-plume",
+    "name": "Bolt Plume",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Bolt2 (All Enemies)",
+    "cost": "Not sold (Steal / Drop / Morph)",
+    "effect": "Deals ~416 Lightning-elemental magic damage to all enemies.",
+    "sources": "Steal/Drop from Thunderbird (Wutai); Drop from Needle Kiss (Mt. Corel) or Garuda; Morph SOLDIER:3rd; Chocobo Racing prize.",
+    "enemyIds": [
+      "enemy-thunderbird",
+      "enemy-needle-kiss",
+      "enemy-garuda",
+      "enemy-soldier-3rd"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-swift-bolt",
+    "name": "Swift Bolt",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Bolt3 (All Enemies)",
+    "cost": "800 Gil",
+    "effect": "Deals ~1,200 Lightning-elemental magic damage to all enemies.",
+    "sources": "Purchased From: Wutai Item Shop (800 Gil) · Chocobo Racing A/S-Rank prize.",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-earth-drum",
+    "name": "Earth Drum",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Quake2 (All Enemies)",
+    "cost": "Not sold (Steal / Drop)",
+    "effect": "Deals ~640 Earth-elemental magic damage to all grounded enemies.",
+    "sources": "Steal from Christopher (Northern Cave); Drop from Flower Prong (Gongaga) or Screamer (Mt. Nibel).",
+    "enemyIds": [
+      "enemy-christopher",
+      "enemy-flower-prong",
+      "enemy-screamer"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-deadly-waste",
+    "name": "Deadly Waste",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Bio2 (All Enemies)",
+    "cost": "Not sold (Steal / Drop / Morph)",
+    "effect": "Deals Poison-elemental magic damage (~96 base) with a 20% chance to inflict Poison on all enemies.",
+    "sources": "Steal from Zenene (Shinra HQ); Drop from Smogger (Reactor #5), Brain Pod, Jayjujayme (Mt. Da-Chao), or Slalom (Junon Path); Morph Brain Pod.",
+    "enemyIds": [
+      "enemy-zenene",
+      "enemy-smogger",
+      "enemy-brain-pod",
+      "enemy-jayjujayme",
+      "enemy-slalom"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-m-tentacles",
+    "name": "M-Tentacles",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Bio3 (All Enemies)",
+    "cost": "Not sold (Steal / Drop)",
+    "effect": "Deals heavy Poison-elemental magic damage (~2,400 base) with a 47% chance to inflict Poison on all enemies.",
+    "sources": "Steal or Drop from Malboro (Gaea’s Cliff / Northern Cave); Drop from Sneaky Step (Cave of the Gi).",
+    "enemyIds": [
+      "enemy-malboro",
+      "enemy-sneaky-step"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-stardust",
+    "name": "Stardust",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Comet2 (4 Random Hits)",
+    "cost": "8,000 BP (Battle Square) or Drop",
+    "effect": "Calls down 4 random non-elemental meteors (~1,120 base damage per hit) across enemy targets.",
+    "sources": "Drop from Serpent (Sunken Gelnika) or Behemoth (Midgar Raid); Battle Square prize (8,000 BP post-Cloud return).",
+    "enemyIds": [
+      "enemy-serpent",
+      "enemy-behemoth"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-vampire-fang",
+    "name": "Vampire Fang",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Drains HP (1 Enemy)",
+    "cost": "Not sold (Drop / Morph)",
+    "effect": "Drains ~192 base HP from one opponent to heal the user.",
+    "sources": "Drop or Morph from Black Bat (Shinra Mansion); Drop from Evilhead (Gaea’s Cliff).",
+    "enemyIds": [
+      "enemy-black-bat",
+      "enemy-evilhead"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-light-curtain",
+    "name": "Light Curtain",
+    "category": "consumable",
+    "subCategory": "Battle Buff",
+    "stats": "Casts Barrier (All Allies)",
+    "cost": "Not sold (Drop / Morph)",
+    "effect": "Applies physical Barrier (halves physical damage taken) across the entire party.",
+    "sources": "Drop from Garuda (Wutai) or Unknown (Sunken Gelnika); Morph Sword Dance (Shinra HQ) or Corvette (Underwater Reactor).",
+    "enemyIds": [
+      "enemy-garuda",
+      "enemy-unknown",
+      "enemy-sword-dance",
+      "enemy-corvette"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-lunar-curtain",
+    "name": "Lunar Curtain",
+    "category": "consumable",
+    "subCategory": "Battle Buff",
+    "stats": "Casts MBarrier (All Allies)",
+    "cost": "Not sold (Drop Only)",
+    "effect": "Applies magical MBarrier (halves magic damage taken) across the entire party.",
+    "sources": "Drop from Foulander (Mt. Da-Chao) or Unknown 2 (Sunken Gelnika).",
+    "enemyIds": [
+      "enemy-foulander",
+      "enemy-unknown-2"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-mirror",
+    "name": "Mirror",
+    "category": "consumable",
+    "subCategory": "Battle Buff",
+    "stats": "Casts Reflect (All Allies)",
+    "cost": "Not sold (Drop Only)",
+    "effect": "Applies Reflect across the entire party, bouncing reflectable single/AoE magic back at casters.",
+    "sources": "Drop (12.7%) from Mirage inside Nibelheim’s Shinra Mansion (sole enemy source!).",
+    "enemyIds": [
+      "enemy-mirage"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-holy-torch",
+    "name": "Holy Torch",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts DeSpell (All Enemies)",
+    "cost": "Not sold (Drop / Morph)",
+    "effect": "Strips Barrier, MBarrier, Reflect, Shield, Haste, Regen, Slow, Stop, and Small from all enemies.",
+    "sources": "Drop from Unknown 3 (Sunken Gelnika); Morph Evilhead or Stilva (Gaea’s Cliff).",
+    "enemyIds": [
+      "enemy-unknown-3",
+      "enemy-evilhead",
+      "enemy-stilva"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-bird-wing",
+    "name": "Bird Wing",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Whirlwind (All Enemies)",
+    "cost": "1,600 BP (Battle Square) or Steal/Drop",
+    "effect": "Deals ~1,040 Wind-elemental magic damage to all enemies.",
+    "sources": "Steal (100%) or Drop (100%) from Tonadu (Woodlands Area); Steal/Drop/Morph Zuu (Mt. Nibel); Battle Square prize (1,600 BP).",
+    "enemyIds": [
+      "enemy-tonadu",
+      "enemy-zuu"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-impaler",
+    "name": "Impaler",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Inflicts Frog (1 Target)",
+    "cost": "500 Gil",
+    "effect": "Transforms one target into a Frog (or cures Frog if already afflicted).",
+    "sources": "Purchased From: Gongaga Item Shop (500 Gil) · Steal/Drop from Touch Me (Gongaga) or Toxic Frog (Temple of the Ancients).",
+    "enemyIds": [
+      "enemy-touch-me",
+      "enemy-toxic-frog"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-shrivel",
+    "name": "Shrivel",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Mini (1 Target)",
+    "cost": "500 Gil",
+    "effect": "Inflicts Small/Mini on one target (reducing physical attacks to 1 damage while leaving magic intact).",
+    "sources": "Purchased From: Gongaga Item Shop (500 Gil) · Steal/Drop from Grimguard (Corel Valley Cave); Drop from Gremlin (Whirlwind Maze).",
+    "enemyIds": [
+      "enemy-grimguard",
+      "enemy-gremlin"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-molotov",
+    "name": "Molotov",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "400 Fire Damage (1 Enemy)",
+    "cost": "400 Gil",
+    "effect": "Deals ~400 Fire-elemental damage to a single opponent.",
+    "sources": "Purchased From: Costa del Sol (pre-Highwind), North Corel & Gongaga Weapon Shops (400 Gil) · Drop from Guard System or Hard Attacker.",
+    "enemyIds": [
+      "enemy-guard-system",
+      "enemy-hard-attacker"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-s-mine",
+    "name": "S-Mine",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "1,600 Base Damage (1 Enemy)",
+    "cost": "1,000 Gil",
+    "effect": "Deals ~1,600 non-elemental Shoot-type explosive damage to one enemy.",
+    "sources": "Purchased From: Rocket Town (post-Highwind), Costa del Sol & Fort Condor · Drop from Attack Squad, Captain, Gun Carrier, or Submarine Crew.",
+    "enemyIds": [
+      "enemy-attack-squad",
+      "enemy-captain",
+      "enemy-gun-carrier",
+      "enemy-submarine-crew"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-8inch-cannon",
+    "name": "8inch Cannon",
+    "category": "consumable",
+    "subCategory": "Missable Battle Item",
+    "stats": "3,200 Base Damage (1 Enemy)",
+    "cost": "Not sold (Steal / Drop Only)",
+    "effect": "Deals massive ~3,200 non-elemental Shoot-type explosive damage to a single enemy (highest single-target battle-item damage in FFVII!).",
+    "sources": "Guaranteed 100% Drop from Grosspanzer-Big (Disc 2 Midgar Raid); Drop (3.2%) from Cromwell; Steal (12.7%) from Attack Squad or Submarine Crew.",
+    "enemyIds": [
+      "enemy-grosspanzer-big",
+      "enemy-cromwell",
+      "enemy-attack-squad",
+      "enemy-submarine-crew"
+    ],
+    "recovery": "permanent-missable",
+    "cutoffNote": "PERMANENTLY MISSABLE INVENTORY ITEM! All four enemy sources vanish permanently after the Disc 2 Midgar Raid (keep at least 1 copy for 100% item collection)."
+  },
+  {
+    "id": "item-ts-bomb",
+    "name": "T/S Bomb",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Casts Demi2 (1 Enemy)",
+    "cost": "Not sold (Steal / Drop / Morph)",
+    "effect": "Casts Gravity-elemental Demi2 on one enemy, cutting its current HP by 50% (if not Gravity-immune).",
+    "sources": "Steal (50.8%), Drop (12.7%), or Morph from Flapbeat (Gold Saucer Area World Map).",
+    "enemyIds": [
+      "enemy-flapbeat"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-ink",
+    "name": "Ink",
+    "category": "consumable",
+    "subCategory": "Battle Item",
+    "stats": "Inflicts Darkness (1 Enemy)",
+    "cost": "Not sold (Steal / Minigame)",
+    "effect": "Blinds a single enemy with Darkness (halving its physical accuracy).",
+    "sources": "Steal (12.7%) from Bad Rap (Sunken Gelnika); one-time prize from Gold Saucer Wonder Square Submarine minigame.",
+    "enemyIds": [
+      "enemy-bad-rap"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-dragon-fang",
+    "name": "Dragon Fang",
+    "category": "consumable",
+    "subCategory": "Missable Battle Item",
+    "stats": "2,400 Lightning Damage (All Enemies)",
+    "cost": "Not sold (Finite Drop / Chest / Prize)",
+    "effect": "Deals ~2,400 Lightning-elemental magic damage across all enemies.",
+    "sources": "Dropped (100%) by Schizo (Left) in Gaea’s Cliff; one-time prize from Gold Saucer Wonder Square Submarine minigame (Torpedo Attack).",
+    "enemyIds": [
+      "enemy-schizo"
+    ],
+    "recovery": "conditional-missable",
+    "cutoffNote": "FINITE QUANTITY ITEM! Only 2–3 copies exist per save file (Gaea’s Cliff + one-time Submarine minigame prize)—keep 1 copy unspent for a 100% inventory!"
+  },
+  {
+    "id": "item-reagan-greens",
+    "name": "Reagan Greens",
+    "category": "consumable",
+    "subCategory": "Chocobo Greens",
+    "stats": "High Speed/Stamina + 8-Turn Distraction",
+    "cost": "3,000 Gil",
+    "effect": "Boosts Chocobo Speed & Stamina (second only to Sylkis Greens) and keeps wild Chocobos distracted for 8–9 rounds while cutting flee odds to 12.5%.",
+    "sources": "Sold exclusively at the Chocobo Sage’s House on the Northern Continent (Disc 2–3).",
+    "enemyIds": [
+      "enemy-chocobo"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-curiel-greens",
+    "name": "Curiel Greens",
+    "category": "consumable",
+    "subCategory": "Chocobo Greens",
+    "stats": "Mid Speed/Stamina + 5-Turn Distraction",
+    "cost": "1,000 Gil",
+    "effect": "Moderately raises Chocobo Speed & Stamina and distracts wild Chocobos for 5–6 turns during capture.",
+    "sources": "Sold at Chocobo Farm (Choco Billy).",
+    "enemyIds": [
+      "enemy-chocobo"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-pahsana-greens",
+    "name": "Pahsana Greens",
+    "category": "consumable",
+    "subCategory": "Chocobo Greens",
+    "stats": "Raises Intelligence + Cuts Flee to 20%",
+    "cost": "800 Gil",
+    "effect": "Raises Chocobo Intelligence and reduces wild Chocobo escape probability to 20%.",
+    "sources": "Sold at Chocobo Farm (Choco Billy).",
+    "enemyIds": [
+      "enemy-chocobo"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-tantal-greens",
+    "name": "Tantal Greens",
+    "category": "consumable",
+    "subCategory": "Chocobo Greens",
+    "stats": "Balanced Boost + 3-Turn Distraction",
+    "cost": "400 Gil",
+    "effect": "Lightly raises Chocobo Speed, Stamina & Intelligence and keeps wild Chocobos occupied for 3–4 turns.",
+    "sources": "Sold at Chocobo Farm (Choco Billy).",
+    "enemyIds": [
+      "enemy-chocobo"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-porov-nut",
+    "name": "Porov Nut",
+    "category": "consumable",
+    "subCategory": "Chocobo Nut",
+    "stats": "Standard Breeding Nut (Tier 2)",
+    "cost": "2,000 Gil",
+    "effect": "Shop-bought breeding nut for yellow Chocobos (cannot produce colored River/Mountain/Black/Gold Chocobos—use Carob & Zeio Nuts instead).",
+    "sources": "Sold at the Chocobo Sage’s House (Disc 2–3).",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-pram-nut",
+    "name": "Pram Nut",
+    "category": "consumable",
+    "subCategory": "Chocobo Nut",
+    "stats": "Standard Breeding Nut (Tier 3)",
+    "cost": "1,500 Gil",
+    "effect": "Shop-bought breeding nut for standard yellow Chocobos.",
+    "sources": "Sold at the Chocobo Sage’s House (Disc 2–3).",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-lasan-nut",
+    "name": "Lasan Nut",
+    "category": "consumable",
+    "subCategory": "Chocobo Nut",
+    "stats": "Standard Breeding Nut (Tier 4)",
+    "cost": "600 Gil",
+    "effect": "Basic breeding nut for standard yellow Chocobos.",
+    "sources": "Sold at Chocobo Farm (Choco Billy, post-Highwind).",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-saraha-nut",
+    "name": "Saraha Nut",
+    "category": "consumable",
+    "subCategory": "Chocobo Nut",
+    "stats": "Standard Breeding Nut (Tier 5)",
+    "cost": "400 Gil",
+    "effect": "Basic breeding nut for standard yellow Chocobos.",
+    "sources": "Sold at Chocobo Farm (Choco Billy, post-Highwind).",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-luchile-nut",
+    "name": "Luchile Nut",
+    "category": "consumable",
+    "subCategory": "Chocobo Nut",
+    "stats": "Standard Breeding Nut (Tier 6)",
+    "cost": "200 Gil (or Nibel Wolf Steal/Drop)",
+    "effect": "Basic breeding nut for standard yellow Chocobos; the sole non-Carob/Zeio nut obtainable from an enemy.",
+    "sources": "Sold at Chocobo Farm (post-Highwind); Steal (12.7%) or Drop (12.7%) from Nibel Wolf (Nibel & Rocket Areas).",
+    "enemyIds": [
+      "enemy-nibel-wolf"
+    ],
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-pepio-nut",
+    "name": "Pepio Nut",
+    "category": "consumable",
+    "subCategory": "Chocobo Nut",
+    "stats": "Entry Breeding Nut (Tier 7)",
+    "cost": "100 Gil",
+    "effect": "Cheapest shop-bought breeding nut for standard yellow Chocobos.",
+    "sources": "Sold at Chocobo Farm (Choco Billy, post-Highwind).",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-tissue",
+    "name": "Tissue",
+    "category": "consumable",
+    "subCategory": "Battle Square Souvenir",
+    "stats": "Novelty Consolation Prize (No Effect)",
+    "cost": "Not sold (Battle Square Prize)",
+    "effect": "Comedic consolation item (“This one’s a little tough…”) with no battle or field effect—collector’s inventory souvenir.",
+    "sources": "Awarded at Gold Saucer Battle Square upon winning or losing regular bouts (also 1× in Gongaga/early rewards).",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-1-35-soldier",
+    "name": "1/35 Soldier",
+    "category": "consumable",
+    "subCategory": "Speed Square Souvenir",
+    "stats": "Collector’s Figurine (No Effect)",
+    "cost": "Not sold (Junon / Speed Square)",
+    "effect": "Miniature Shinra armored soldier figurine (“12 in the set!”—though only 2 field pickups exist plus repeatable Speed Square prizes). Serves no gameplay purpose beyond 100% inventory collection.",
+    "sources": "2× in Upper Junon apartments (Disc 1), plus repeatable Gold Saucer Speed Square prize (score 3,000+ pts).",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-super-sweeper",
+    "name": "Super Sweeper",
+    "category": "consumable",
+    "subCategory": "Speed Square Souvenir",
+    "stats": "Collector’s Model (No Effect)",
+    "cost": "Not sold (Speed Square Prize)",
+    "effect": "Novelty model of a Shinra reactor Sweeper with no combat or quest function—pure Gold Saucer collector souvenir.",
+    "sources": "Gold Saucer Speed Square repeatable prize (score 3,000+ pts).",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-masamune-blade",
+    "name": "Masamune Blade",
+    "category": "consumable",
+    "subCategory": "Speed Square Souvenir",
+    "stats": "Replica Sword Souvenir (No Effect)",
+    "cost": "Not sold (Speed Square Prize)",
+    "effect": "Non-equippable replica souvenir (“A perfect copy of Sephiroth’s sword!”) with zero combat use—famous 1997 playground rumor bait.",
+    "sources": "Gold Saucer Speed Square repeatable prize (score 3,000+ pts).",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-combat-diary",
+    "name": "Combat Diary",
+    "category": "consumable",
+    "subCategory": "Battle Square Souvenir",
+    "stats": "Dio’s Special Battle Souvenir (No Effect)",
+    "cost": "Not sold (Special Battle Prize)",
+    "effect": "Record of Master Dio’s fiercest battles—pure Battle Square Special Battle souvenir item.",
+    "sources": "Gold Saucer Battle Square Special Battle prize (after winning Final Attack Materia).",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-autograph",
+    "name": "Autograph",
+    "category": "consumable",
+    "subCategory": "Battle Square Souvenir",
+    "stats": "Dio’s Special Battle Souvenir (No Effect)",
+    "cost": "Not sold (Special Battle Prize)",
+    "effect": "Master Dio’s personal autograph—pure Battle Square Special Battle collector’s souvenir.",
+    "sources": "Gold Saucer Battle Square Special Battle prize.",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-gambler",
+    "name": "Gambler",
+    "category": "consumable",
+    "subCategory": "Battle Square Souvenir",
+    "stats": "Dio’s Special Battle Souvenir (No Effect)",
+    "cost": "Not sold (Special Battle Prize)",
+    "effect": "Second volume of Dio’s memoirs (“The Gold Saucer years”)—pure Battle Square Special Battle souvenir.",
+    "sources": "Gold Saucer Battle Square Special Battle prize.",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-limit-omnislash",
+    "name": "Omnislash (Limit Manual)",
+    "category": "consumable",
+    "subCategory": "Limit Break Manual",
+    "stats": "Teaches Cloud Lv.4 Limit Break",
+    "cost": "51,200 BP (Disc 1) / 32,000 BP (Disc 2–3)",
+    "effect": "Teaches Cloud his 15-hit critical Lv.4 Limit Break once all 6 prior Limits are learned (required for The Slash to End All Slashes trophy on PS4/Xbox/Steam 2026!).",
+    "sources": "Gold Saucer Battle Square prize exchange (51,200 BP pre-Highwind; drops to 32,000 BP post-Highwind).",
+    "recovery": "revisitable",
+    "checkId": "limit-omnislash"
+  },
+  {
+    "id": "item-limit-catastrophe",
+    "name": "Catastrophe (Limit Manual)",
+    "category": "consumable",
+    "subCategory": "Limit Break Manual",
+    "stats": "Teaches Barret Lv.4 Limit Break",
+    "cost": "Free (North Corel Gift)",
+    "effect": "Teaches Barret his 10-hit non-elemental Lv.4 Limit Break once all 6 prior Limits are learned.",
+    "sources": "Speak to the woman inside the westernmost hut in North Corel AFTER stopping the Disc 2 Corel Coal Train (Huge Materia #1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "PERMANENTLY MISSABLE! Failing to stop the Disc 2 Corel Coal Train destroys North Corel’s reward and permanently locks Catastrophe!",
+    "checkId": "limit-catastrophe"
+  },
+  {
+    "id": "item-limit-final-heaven",
+    "name": "Final Heaven (Limit Manual)",
+    "category": "consumable",
+    "subCategory": "Limit Break Manual",
+    "stats": "Teaches Tifa Lv.4 Limit Break",
+    "cost": "Free (Nibelheim Piano)",
+    "effect": "Teaches Tifa her 7th Limit Slot Lv.4 finisher once all 6 prior Limits are learned.",
+    "sources": "Bring Tifa to her house in Nibelheim after Cloud recovers on Disc 2 and play the Highwind theme on the piano (PS: X, □, △, L1+△, L1+□, X, □, △, L1+X, ○, X, □, X).",
+    "recovery": "revisitable",
+    "checkId": "limit-final-heaven"
+  },
+  {
+    "id": "item-limit-great-gospel",
+    "name": "Great Gospel (Limit Manual)",
+    "category": "consumable",
+    "subCategory": "Limit Break Manual",
+    "stats": "Teaches Aeris Lv.4 Limit Break",
+    "cost": "Trade Mythril (Weapon Seller)",
+    "effect": "Teaches Aeris her full-HP/MP + Peerless Invincibility Lv.4 Limit Break (required for the permanently missable See the Light trophy!).",
+    "sources": "Trade Mythril (from Sleeping Man east of Junon on matching ODD battle-count digits) to the Weapon Seller SE of Gold Saucer and open the SMALL upstairs chest (left).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "PERMANENTLY MISSABLE TROPHY GATE! Must obtain AND teach to Aeris BEFORE completing Disc 1 Temple of the Ancients!",
+    "checkId": "limit-great-gospel"
+  },
+  {
+    "id": "item-limit-cosmo-memory",
+    "name": "Cosmo Memory (Limit Manual)",
+    "category": "consumable",
+    "subCategory": "Limit Break Manual",
+    "stats": "Teaches Red XIII Lv.4 Limit Break",
+    "cost": "Lost Number Drop (Shinra Mansion)",
+    "effect": "Teaches Red XIII his AoE non-elemental Lv.4 Limit Break once all 6 prior Limits are learned.",
+    "sources": "100% Drop from optional boss Lost Number inside Nibelheim’s Shinra Mansion 2F safe (combo: R36, L10, R59, R97).",
+    "enemyIds": [
+      "enemy-lost-number"
+    ],
+    "recovery": "revisitable",
+    "checkId": "limit-cosmo-memory"
+  },
+  {
+    "id": "item-limit-all-creation",
+    "name": "All Creation (Limit Manual)",
+    "category": "consumable",
+    "subCategory": "Limit Break Manual",
+    "stats": "Teaches Yuffie Lv.4 Limit Break",
+    "cost": "Godo Drop (Wutai Pagoda)",
+    "effect": "Teaches Yuffie her massive AoE non-elemental Lv.4 Limit Break once all 6 prior Limits are learned.",
+    "sources": "100% Drop from defeating Godo at the top of Wutai’s Five-Story Pagoda (delay until Disc 2 with all 4 Enemy Skill Materia to learn Trine #4!).",
+    "enemyIds": [
+      "enemy-godo"
+    ],
+    "recovery": "revisitable",
+    "checkId": "limit-all-creation"
+  },
+  {
+    "id": "item-limit-chaos",
+    "name": "Chaos (Limit Manual)",
+    "category": "consumable",
+    "subCategory": "Limit Break Manual",
+    "stats": "Teaches Vincent Lv.4 Limit Break",
+    "cost": "Free (Lucrecia’s Crystal Cave)",
+    "effect": "Teaches Vincent his ultimate demonic transformation Lv.4 Limit Break once Galian Beast, Death Gigas & Hellmasker are learned.",
+    "sources": "Visit Lucrecia’s Cave (waterfall behind submarine/Green-Black-Gold Chocobo lake) with Vincent on Disc 2, fight ~10 battles, and return to receive Chaos + Death Penalty.",
+    "recovery": "revisitable",
+    "checkId": "limit-chaos"
+  },
+  {
+    "id": "item-limit-highwind",
+    "name": "Highwind (Limit Manual)",
+    "category": "consumable",
+    "subCategory": "Limit Break Manual",
+    "stats": "Teaches Cid Lv.4 Limit Break",
+    "cost": "Free (Sunken Gelnika Chest)",
+    "effect": "Teaches Cid his 18-missile Lv.4 Limit Break (highest non-overflow total damage Limit in FFVII!) once all 6 prior Limits are learned.",
+    "sources": "Treasure chest in the Sunken Gelnika Research Room (accessible via Shinra Submarine on Disc 2–3).",
+    "recovery": "revisitable",
+    "checkId": "limit-highwind"
+  },
+  {
+    "id": "item-pharmacy-coupons",
+    "name": "Pharmacy Coupons",
+    "category": "key-item",
+    "subCategory": "Wall Market Quest Key",
+    "stats": "Trades for 1 Wall Market Medicine",
+    "cost": "70 Gil (Wall Market Diner)",
+    "effect": "Exchanged at the Wall Market Pharmacy for Digestive (optimal for Sexy Cologne!), Deodorant, or Disinfectant.",
+    "sources": "Order any meal at the Wall Market Diner and answer “It was all right” (Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence."
+  },
+  {
+    "id": "item-cotton-dress",
+    "name": "Cotton Dress",
+    "category": "key-item",
+    "subCategory": "Wall Market Disguise",
+    "stats": "Tier 1 Dress (Lowest Appeal)",
+    "cost": "Free (Wall Market Tailor)",
+    "effect": "Entry-tier disguise dress (mutually exclusive with Satin Dress & Silk Dress—choose “Soft” + “Shimmers” for Silk Dress instead to guarantee Consummate Cross-dresser!).",
+    "sources": "Wall Market Tailor in the Bar (choose “Feels clean” + “Something dark”, Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence (mutually exclusive with Satin & Silk Dress)."
+  },
+  {
+    "id": "item-satin-dress",
+    "name": "Satin Dress",
+    "category": "key-item",
+    "subCategory": "Wall Market Disguise",
+    "stats": "Tier 2 Dress (Medium Appeal)",
+    "cost": "Free (Wall Market Tailor)",
+    "effect": "Mid-tier disguise dress (mutually exclusive with Cotton Dress & Silk Dress—choose Silk Dress for guaranteed Consummate Cross-dresser!).",
+    "sources": "Wall Market Tailor in the Bar (choose one optimal + one non-optimal fabric option, Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence (mutually exclusive with Cotton & Silk Dress)."
+  },
+  {
+    "id": "item-wig",
+    "name": "Wig",
+    "category": "key-item",
+    "subCategory": "Wall Market Disguise",
+    "stats": "Tier 1 Wig (Lowest Appeal)",
+    "cost": "Free (Squats Loss)",
+    "effect": "Messy entry-tier wig awarded if Cloud loses the Wall Market Gym Squats match (win for Blonde Wig instead!).",
+    "sources": "Lose to Big Bro in the Wall Market Gym Squats minigame (Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence (mutually exclusive with Dyed & Blonde Wig)."
+  },
+  {
+    "id": "item-dyed-wig",
+    "name": "Dyed Wig",
+    "category": "key-item",
+    "subCategory": "Wall Market Disguise",
+    "stats": "Tier 2 Wig (Medium Appeal)",
+    "cost": "Free (Squats Tie)",
+    "effect": "Light-brown mid-tier wig awarded if Cloud ties Big Bro in the Wall Market Gym Squats match (win for Blonde Wig instead!).",
+    "sources": "Tie Big Bro in the Wall Market Gym Squats minigame (Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence (mutually exclusive with Wig & Blonde Wig)."
+  },
+  {
+    "id": "item-glass-tiara",
+    "name": "Glass Tiara",
+    "category": "key-item",
+    "subCategory": "Wall Market Disguise",
+    "stats": "Tier 1 Tiara (Lowest Appeal)",
+    "cost": "50 Gil (Inn Vending Machine)",
+    "effect": "Entry-tier tiara earned from the 50 Gil Wall Market Inn vending-machine item (buy the 200 Gil item for Diamond Tiara instead!).",
+    "sources": "Wall Market Materia Shop errand → buy the 50 Gil Inn vending-machine item (Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence (mutually exclusive with Ruby & Diamond Tiara)."
+  },
+  {
+    "id": "item-ruby-tiara",
+    "name": "Ruby Tiara",
+    "category": "key-item",
+    "subCategory": "Wall Market Disguise",
+    "stats": "Tier 2 Tiara (Medium Appeal)",
+    "cost": "100 Gil (Inn Vending Machine)",
+    "effect": "Mid-tier tiara earned from the 100 Gil Wall Market Inn vending-machine item (buy the 200 Gil item for Diamond Tiara instead!).",
+    "sources": "Wall Market Materia Shop errand → buy the 100 Gil Inn vending-machine item (Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence (mutually exclusive with Glass & Diamond Tiara)."
+  },
+  {
+    "id": "item-disinfectant",
+    "name": "Disinfectant",
+    "category": "key-item",
+    "subCategory": "Wall Market Quest Key",
+    "stats": "Trades for Cologne (Tier 1)",
+    "cost": "Pharmacy Coupons",
+    "effect": "Medicine traded to the woman in the Wall Market Bar restroom for standard Cologne (pick Digestive instead for Sexy Cologne!).",
+    "sources": "Exchange Pharmacy Coupons at the Wall Market Pharmacy (Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence (mutually exclusive with Deodorant & Digestive)."
+  },
+  {
+    "id": "item-deodorant",
+    "name": "Deodorant",
+    "category": "key-item",
+    "subCategory": "Wall Market Quest Key",
+    "stats": "Trades for Flower Cologne (Tier 2)",
+    "cost": "Pharmacy Coupons",
+    "effect": "Medicine traded to the woman in the Wall Market Bar restroom for Flower Cologne (pick Digestive instead for Sexy Cologne!).",
+    "sources": "Exchange Pharmacy Coupons at the Wall Market Pharmacy (Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence (mutually exclusive with Disinfectant & Digestive)."
+  },
+  {
+    "id": "item-digestive",
+    "name": "Digestive",
+    "category": "key-item",
+    "subCategory": "Wall Market Quest Key",
+    "stats": "Trades for Sexy Cologne (Optimal!)",
+    "cost": "Pharmacy Coupons",
+    "effect": "Optimal medicine to hand the woman in the Wall Market Bar restroom in exchange for Sexy Cologne (Consummate Cross-dresser route!).",
+    "sources": "Exchange Pharmacy Coupons at the Wall Market Pharmacy (Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence (mutually exclusive with Disinfectant & Deodorant)."
+  },
+  {
+    "id": "item-cologne",
+    "name": "Cologne",
+    "category": "key-item",
+    "subCategory": "Wall Market Disguise",
+    "stats": "Tier 1 Fragrance (Lowest Appeal)",
+    "cost": "Trade Disinfectant",
+    "effect": "Entry-tier perfume received for handing Disinfectant to the Bar restroom patron (trade Digestive for Sexy Cologne instead!).",
+    "sources": "Give Disinfectant to the woman in the Wall Market Bar restroom (Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence (mutually exclusive with Flower & Sexy Cologne)."
+  },
+  {
+    "id": "item-flower-cologne",
+    "name": "Flower Cologne",
+    "category": "key-item",
+    "subCategory": "Wall Market Disguise",
+    "stats": "Tier 2 Fragrance (Medium Appeal)",
+    "cost": "Trade Deodorant",
+    "effect": "Mid-tier floral perfume received for handing Deodorant to the Bar restroom patron (trade Digestive for Sexy Cologne instead!).",
+    "sources": "Give Deodorant to the woman in the Wall Market Bar restroom (Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence (mutually exclusive with Cologne & Sexy Cologne)."
+  },
+  {
+    "id": "item-members-card",
+    "name": "Member’s Card",
+    "category": "key-item",
+    "subCategory": "Wall Market Quest Key",
+    "stats": "Grants Entry to Honey Bee Inn",
+    "cost": "Free (Man near Honey Bee Inn)",
+    "effect": "Allows Cloud to enter the Honey Bee Inn in Wall Market to obtain Bikini Briefs (Group Room) or Lingerie ($&%# Room) for the optimal disguise.",
+    "sources": "Speak to the man standing near the entrance of the Honey Bee Inn in Wall Market (Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence."
+  },
+  {
+    "id": "item-lingerie",
+    "name": "Lingerie",
+    "category": "key-item",
+    "subCategory": "Wall Market Disguise",
+    "stats": "Optimal Cross-Dress Piece (5/5 Alt)",
+    "cost": "Free (Honey Bee Inn)",
+    "effect": "Perfumed undergarment equal in appeal score to Bikini Briefs—either completes the guaranteed 5-piece disguise for Consummate Cross-dresser!",
+    "sources": "Enter the $&%# Room inside the Honey Bee Inn using Member’s Card (Disc 1).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Disc 1 Wall Market one-time sequence (mutually exclusive with Bikini Briefs)."
+  },
+  {
+    "id": "item-shinra-keycard-66",
+    "name": "Keycard 66",
+    "category": "key-item",
+    "subCategory": "Shinra HQ Keycard",
+    "stats": "Unlocks Shinra HQ 66F",
+    "cost": "Free (65F Midgar Model Puzzle)",
+    "effect": "Grants access to Shinra HQ Floor 66 (boardroom vent eavesdropping scene → 67F).",
+    "sources": "Insert all 5 Midgar Parts into the Shinra HQ 65F scale model to unlock the final chest (Disc 1).",
+    "recovery": "automatic"
+  },
+  {
+    "id": "item-shinra-keycard-68",
+    "name": "Keycard 68",
+    "category": "key-item",
+    "subCategory": "Shinra HQ Keycard",
+    "stats": "Unlocks Shinra HQ 68F–70F",
+    "cost": "Free (68F Hojo’s Lab)",
+    "effect": "Opens the upper doors of Shinra HQ Floors 68F–70F during the Disc 1 rescue escape.",
+    "sources": "Received from Hojo’s assistant after defeating Sample:H0512 on Shinra HQ 68F (Disc 1).",
+    "enemyIds": [
+      "enemy-sample-h0512"
+    ],
+    "recovery": "automatic"
+  },
+  {
+    "id": "item-shinra-a-coupon",
+    "name": "A Coupon",
+    "category": "key-item",
+    "subCategory": "Shinra HQ 63F Coupon",
+    "stats": "Exchanges for Star Pendant",
+    "cost": "Free (Shinra HQ 63F Vent Puzzle)",
+    "effect": "Exchanged at the Shinra HQ 63F console for an early Star Pendant (Poison immunity—great for Sample:H0512!).",
+    "sources": "Ventilation-duct puzzle room inside Shinra HQ Floor 63 (Disc 1 one-time puzzle).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Shinra HQ 63F coupon puzzle is only playable during the Disc 1 Shinra HQ Raid."
+  },
+  {
+    "id": "item-shinra-b-coupon",
+    "name": "B Coupon",
+    "category": "key-item",
+    "subCategory": "Shinra HQ 63F Coupon",
+    "stats": "Exchanges for Four Slots Armor",
+    "cost": "Free (Shinra HQ 63F Vent Puzzle)",
+    "effect": "Exchanged at the Shinra HQ 63F console for Four Slots (early 4-slot armor; also sold in pre-Highwind Costa del Sol).",
+    "sources": "Ventilation-duct puzzle room inside Shinra HQ Floor 63 (Disc 1 one-time puzzle).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Shinra HQ 63F coupon puzzle is only playable during the Disc 1 Shinra HQ Raid."
+  },
+  {
+    "id": "item-shinra-c-coupon",
+    "name": "C Coupon",
+    "category": "key-item",
+    "subCategory": "Shinra HQ 63F Coupon",
+    "stats": "Exchanges for All Materia",
+    "cost": "Free (Shinra HQ 63F Vent Puzzle)",
+    "effect": "Exchanged at the Shinra HQ 63F console for an extra All Materia (early 1.4M Gil investment once mastered!).",
+    "sources": "Ventilation-duct puzzle room inside Shinra HQ Floor 63 (Disc 1 one-time puzzle).",
+    "recovery": "permanent-missable",
+    "cutoffNote": "Shinra HQ 63F coupon puzzle is only playable during the Disc 1 Shinra HQ Raid."
+  },
+  {
+    "id": "item-gold-ticket",
+    "name": "Gold Ticket",
+    "category": "key-item",
+    "subCategory": "Gold Saucer Pass",
+    "stats": "Permanent Free Gold Saucer Entry",
+    "cost": "30,000 Gil",
+    "effect": "Grants unlimited lifetime admission to the Gold Saucer (pays for itself after 10 visits vs. 3,000 Gil single passes—essential for Chocobo Racing & Battle Square!).",
+    "sources": "Purchased at the Gold Saucer Welcome Square entrance ticket booth (30,000 Gil).",
+    "recovery": "revisitable"
+  },
+  {
+    "id": "item-black-materia",
+    "name": "Black Materia",
+    "category": "key-item",
+    "subCategory": "Story Key Item",
+    "stats": "Ancient Meteor-Summoning Artifact",
+    "cost": "Story Item (Temple of the Ancients)",
+    "effect": "The miniaturized heart of the Temple of the Ancients—central story Key Item driving the Disc 1–2 climax.",
+    "sources": "Obtained inside the Temple of the Ancients after defeating Demons Gate (Disc 1).",
+    "enemyIds": [
+      "enemy-demons-gate"
+    ],
     "recovery": "automatic"
   }
 ];

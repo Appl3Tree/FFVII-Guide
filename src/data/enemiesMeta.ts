@@ -16,12 +16,12 @@ export interface EnemiesMeta {
 }
 
 export const ENEMIES_META: EnemiesMeta = {
-  totalEntries: 208,
-  normalCount: 157,
+  totalEntries: 277,
+  normalCount: 226,
   bossCount: 48,
   superbossCount: 3,
   enemySkillLearnerCount: 40,
-  missableStealCount: 18,
+  missableStealCount: 19,
   sourceMorphCount: 15,
   noInGameBestiaryNote:
     'Final Fantasy VII (1997) has no in-game numbered Bestiary. Entries are organized chronologically by Disc, story region, and encounter category rather than fabricated Bestiary numbers.',

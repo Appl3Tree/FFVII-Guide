@@ -5,8 +5,9 @@ import type { EnemyEncyclopediaEntry, SearchDocument } from '../types/guide';
  * (isolated in the `encyclopedia-enemies` Rollup chunk — ZERO cold-load bytes!).
  *
  * FFVII (1997) has NO in-game numbered Bestiary: entries use clean semantic kebab IDs
- * organized across Story Bosses, all 3 Weapon Superbosses, all 24 Enemy Skill learners,
- * all 6 Sunken Gelnika Source Morphs, and Disc 1–3 regional field enemies.
+ * covering the 100% complete Disc 1–3 regular field roster (226 normal entries), all 48
+ * Story Bosses, all 3 Weapon Superbosses, all 24 Enemy Skill learners, and all 6 Sunken
+ * Gelnika Source Morphs (277 verified entries total).
  */
 export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
   {
@@ -4390,6 +4391,1374 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "steal": "Turbo Ether (12.7%)",
     "morph": "Elixir",
     "drop": "Phoenix Down (12.7%)"
+  },
+  {
+    "id": "enemy-mighty-grunt",
+    "name": "Mighty Grunt",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Shinra HQ - Floors 2F–3F",
+      "Shinra HQ - Floor 59 (Mandatory Keycard 60 Squad)"
+    ],
+    "level": 12,
+    "hp": "230",
+    "mp": "0",
+    "exp": 50,
+    "ap": 5,
+    "gil": 98,
+    "steal": "Tranquilizer (50.8%), Grenade (12.7%)",
+    "drop": "Tranquilizer (12.7%)",
+    "tactics": "Drops mandatory Keycard 60 in the scripted 59F squad battle! High Defense/MDef while armored; breaks into Unarmored form below 50% HP and targets the highest-HP ally with Double Shot."
+  },
+  {
+    "id": "enemy-aero-combatant",
+    "name": "Aero Combatant",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Sector 7 Support Pillar (Stairwells & Platforms)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 11,
+    "hp": "190",
+    "mp": "0",
+    "exp": 40,
+    "ap": 4,
+    "gil": 110,
+    "weaknesses": "Gravity, Wind",
+    "resistances": "Immune Earth",
+    "steal": "Potion (50.8%)",
+    "morph": "Potion",
+    "drop": "Potion (12.7%)",
+    "tactics": "Makes up 100% of random encounters on the one-time Sector 7 Support Pillar climb; starts airborne (Earth-immune) with a 50% chance to land each time it is struck."
+  },
+  {
+    "id": "enemy-scrutin-eye",
+    "name": "Scrutin Eye",
+    "disc": "disc-1",
+    "region": "Cargo Ship & Costa del Sol",
+    "category": "normal",
+    "locations": [
+      "Shinra Cargo Ship (Hold & Engine Room)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 15,
+    "hp": "240",
+    "mp": "60",
+    "exp": 80,
+    "ap": 8,
+    "gil": 120,
+    "weaknesses": "Wind",
+    "resistances": "Immune Earth, Water",
+    "steal": "Ether (50.8%)",
+    "morph": "Turbo Ether",
+    "drop": "Ether (3.2%)",
+    "tactics": "Half of all encounters on the one-time Shinra Cargo Ship. Inflicts Confusion with Stare—Steal easy Ethers (50.8%) before defeating."
+  },
+  {
+    "id": "enemy-ceasar",
+    "name": "Ceasar",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Midgar Sewers (One-Time)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 8,
+    "hp": "120",
+    "mp": "0",
+    "exp": 23,
+    "ap": 2,
+    "gil": 55,
+    "weaknesses": "Ice",
+    "steal": "Tranquilizer (12.7%)",
+    "morph": "Potion",
+    "drop": "Potion (12.7%), Tranquilizer (3.2%)",
+    "tactics": "One of only two random Sewer enemies (with Sahagin). High physical Defense and escalates to double attacks near 30 HP—burst cleanly with Ice magic."
+  },
+  {
+    "id": "enemy-grangalan",
+    "name": "Grangalan",
+    "disc": "disc-1",
+    "region": "Corel & Mt. Corel",
+    "category": "normal",
+    "locations": [
+      "Corel Area (World Map Grass)",
+      "Gold Saucer Area (World Map Grass)",
+      "Gongaga Area (World Map Grass)"
+    ],
+    "level": 16,
+    "hp": "550",
+    "mp": "60",
+    "exp": 88,
+    "ap": 10,
+    "gil": 220,
+    "resistances": "Immune Earth, Gravity, Water",
+    "drop": "Hi-Potion (12.7%)",
+    "tactics": "Makes up 100% of Corel Area grass encounters. Summons nested Grangalan Jr. and Grangalan Jr. Jr. dolls when damaged—clear quickly with AoE magic (Beta, Fire2, or Bolt2)."
+  },
+  {
+    "id": "enemy-battery-cap",
+    "name": "Battery Cap",
+    "disc": "disc-1",
+    "region": "Nibelheim & Mt. Nibel",
+    "category": "normal",
+    "locations": [
+      "Nibel Area Forest (World Map)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 24,
+    "hp": "640",
+    "mp": "58",
+    "exp": 270,
+    "ap": 32,
+    "gil": 386,
+    "steal": "Dazers (50.8%)",
+    "drop": "Eye Drop (12.7%)",
+    "tactics": "Earliest revisitable Dazers source on Disc 1 (50.8% Steal)—stock up early for Ruby Weapon paralysis lockdown! Watch for Paralysis from its Stun Needle."
+  },
+  {
+    "id": "enemy-nibel-wolf",
+    "name": "Nibel Wolf",
+    "disc": "disc-1",
+    "region": "Nibelheim & Mt. Nibel",
+    "category": "normal",
+    "locations": [
+      "Nibel Area (World Map Grass)",
+      "Rocket Launch Pad Area (World Map Grass)"
+    ],
+    "level": 23,
+    "hp": "700",
+    "mp": "0",
+    "exp": 265,
+    "ap": 24,
+    "gil": 260,
+    "steal": "Luchile Nut (12.7%)",
+    "morph": "Hi-Potion",
+    "drop": "Luchile Nut (12.7%)",
+    "tactics": "Only monster source of Luchile Nut (also sold at Chocobo Farm post-Highwind). Howls to buff allies—sweep packs with AoE attacks."
+  },
+  {
+    "id": "enemy-attack-squad",
+    "name": "Attack Squad",
+    "disc": "disc-1",
+    "region": "Wutai & Da-Chao",
+    "category": "normal",
+    "locations": [
+      "Wutai (Mandatory Materia Theft Battles)",
+      "Junon Escape & Rocket Town (Disc 2 Fixed Battles)",
+      "Corel Coal Train (Disc 2)"
+    ],
+    "level": 34,
+    "hp": "1,300",
+    "mp": "100",
+    "exp": 300,
+    "ap": 10,
+    "gil": 420,
+    "steal": "8inch Cannon (12.7%)",
+    "drop": "S-Mine (12.7%)",
+    "recovery": "permanent-missable",
+    "missableNote": "PERMANENTLY MISSABLE ITEM STEAL WINDOW: Fought in one-time fixed story battles (Wutai with no Materia, then Disc 2 Junon/Rocket Town/Corel Train); steal 8inch Cannon (12.7%) on Disc 2 (Grosspanzer-Big also drops 100% in Midgar Raid).",
+    "tactics": "In Wutai’s Materia-less ambush, rely on high-ATK weapons, Limit Breaks, and battle items; in Disc 2 fixed fights, Steal 8inch Cannon if collecting early."
+  },
+  {
+    "id": "enemy-grenade",
+    "name": "Grenade",
+    "disc": "disc-2",
+    "region": "Icicle, Glacier & Whirlwind Maze",
+    "category": "normal",
+    "locations": [
+      "Whirlwind Maze (One-Time Crater)"
+    ],
+    "level": 32,
+    "hp": "2,000",
+    "mp": "0",
+    "exp": 900,
+    "ap": 100,
+    "gil": 400,
+    "resistances": "Immune Earth · Halves Fire",
+    "steal": "Right Arm (12.7%)",
+    "morph": "Right Arm",
+    "drop": "Right Arm (12.7%)",
+    "tactics": "LETHAL COUNTER TRAP: Below 25% HP it counters every hit with Bomb Blast (~2,000+ self-destruct damage)! Kill from above 25% HP in one burst or Morph cleanly for Right Arm."
+  },
+  {
+    "id": "enemy-gas-ducter",
+    "name": "Gas Ducter",
+    "disc": "disc-2",
+    "region": "Corel & Mt. Corel",
+    "category": "normal",
+    "locations": [
+      "Corel Runaway Coal Train — Cars 1–2 (Huge Materia #1)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 42,
+    "hp": "3,000",
+    "mp": "200",
+    "exp": 900,
+    "ap": 75,
+    "gil": 1100,
+    "resistances": "Absorbs Poison",
+    "tactics": "Mandatory timed Huge Materia #1 battle! Smog Alert inflicts Sleep, Poison, Confusion, and Darkness at once—equip Ribbon/Star Pendant and burn fast with Magic Breath, Trine, or Summons to save clock time."
+  },
+  {
+    "id": "enemy-diablo",
+    "name": "Diablo",
+    "disc": "disc-2",
+    "region": "Ancient Forest",
+    "category": "normal",
+    "locations": [
+      "Ancient Forest (All Screens)"
+    ],
+    "level": 41,
+    "hp": "4,000",
+    "mp": "200",
+    "exp": 1100,
+    "ap": 70,
+    "gil": 1100,
+    "resistances": "Immune Fire, Ice",
+    "tactics": "One of only three Ancient Forest enemies. Nullifies Fire & Ice and counters Fire/Ice spells aggressively—stick to non-elemental physicals, Lightning, or Ultima."
+  },
+  {
+    "id": "enemy-rilfsak",
+    "name": "Rilfsak",
+    "disc": "disc-2",
+    "region": "Ancient Forest",
+    "category": "normal",
+    "locations": [
+      "Ancient Forest (All Screens)"
+    ],
+    "level": 40,
+    "hp": "2,000",
+    "mp": "500",
+    "exp": 1000,
+    "ap": 70,
+    "gil": 900,
+    "resistances": "Immune Earth",
+    "drop": "X-Potion (12.7%)",
+    "tactics": "Ancient Forest’s fragile caster—drains HP/MP and casts Quake2/Sleepel. Drops X-Potions (12.7%); focus down first before Diablo."
+  },
+  {
+    "id": "enemy-cromwell",
+    "name": "Cromwell",
+    "disc": "disc-2",
+    "region": "Midgar Raid (Disc 2)",
+    "category": "normal",
+    "locations": [
+      "Midgar - Sector 8 Underground (Lower & Upper, Disc 2 One-Time)"
+    ],
+    "level": 42,
+    "hp": "3,500",
+    "mp": "120",
+    "exp": 800,
+    "ap": 80,
+    "gil": 1500,
+    "weaknesses": "Lightning",
+    "drop": "8inch Cannon (3.2%)",
+    "recovery": "permanent-missable",
+    "missableNote": "One-time Disc 2 Midgar Raid enemy and secondary drop source (3.2%) for missable 8inch Cannon (Grosspanzer-Big guarantees 100% drop shortly after).",
+    "tactics": "Primary Sector 8 Underground tank; vulnerable to Bolt3/Trine (200% Lightning)."
+  },
+  {
+    "id": "enemy-grosspanzer-small",
+    "name": "Grosspanzer-Small",
+    "disc": "disc-2",
+    "region": "Midgar Raid (Disc 2)",
+    "category": "normal",
+    "locations": [
+      "Midgar Raid — Sister Ray Base (Disc 2 One-Time)"
+    ],
+    "level": 42,
+    "hp": "2,900",
+    "mp": "160",
+    "exp": 600,
+    "ap": 80,
+    "gil": 700,
+    "weaknesses": "Lightning",
+    "tactics": "Small turret component paired with Grosspanzer-Big and Grosspanzer-Mobile at the Sister Ray base—sweep the entire 3-part assembly with Bolt3+All, Trine, or Ramuh."
+  },
+  {
+    "id": "enemy-grosspanzer-mobile",
+    "name": "Grosspanzer-Mobile",
+    "disc": "disc-2",
+    "region": "Midgar Raid (Disc 2)",
+    "category": "normal",
+    "locations": [
+      "Midgar Raid — Sister Ray Base (Disc 2 One-Time)"
+    ],
+    "level": 50,
+    "hp": "10,000",
+    "mp": "300",
+    "exp": 400,
+    "ap": 80,
+    "gil": 1400,
+    "weaknesses": "Lightning",
+    "tactics": "Heavy 10,000 HP chassis of the 3-part Grosspanzer formation at Sister Ray Base. Destroy Grosspanzer-Big and Small first or melt all three simultaneously with Lightning magic."
+  },
+  {
+    "id": "enemy-chuse-tank",
+    "name": "Chuse Tank",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Midgar - Sector 4 Plate & Train Tunnel",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 6,
+    "hp": "36",
+    "mp": "0",
+    "exp": 23,
+    "ap": 2,
+    "gil": 30,
+    "steal": "Potion (50.8%)",
+    "morph": "Potion",
+    "drop": "Potion (12.7%)"
+  },
+  {
+    "id": "enemy-blugu",
+    "name": "Blugu",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Midgar - Sector 4 Plate & Train Tunnel",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 4,
+    "hp": "120",
+    "mp": "0",
+    "exp": 18,
+    "ap": 2,
+    "gil": 35,
+    "weaknesses": "Lightning, Wind",
+    "resistances": "Immune Earth",
+    "steal": "Eye Drop (50.8%)",
+    "morph": "Potion",
+    "drop": "Potion (12.7%)",
+    "tactics": "High early HP/Defense and can inflict Sleep with Hell Bubbles—zap with Bolt."
+  },
+  {
+    "id": "enemy-blood-taste",
+    "name": "Blood Taste",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Mako Reactor No. 5 (Entrance & Piping)"
+    ],
+    "level": 8,
+    "hp": "72",
+    "mp": "0",
+    "exp": 24,
+    "ap": 2,
+    "gil": 32,
+    "steal": "Eye Drop (50.8%)",
+    "morph": "Potion",
+    "drop": "Antidote (12.7%)",
+    "tactics": "Drains HP with Tentacle Drain when low; drops early Antidotes."
+  },
+  {
+    "id": "enemy-proto-machinegun",
+    "name": "Proto Machinegun",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Mako Reactor No. 5 (Piping & Valve Room)"
+    ],
+    "level": 4,
+    "hp": "100",
+    "mp": "0",
+    "exp": 16,
+    "ap": 2,
+    "gil": 15,
+    "weaknesses": "Lightning",
+    "morph": "Potion",
+    "tactics": "Targets the lowest-HP party member every other turn; clear groups with Bolt+All."
+  },
+  {
+    "id": "enemy-corneos-lackey",
+    "name": "Corneo’s Lackey",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Wall Market — Don Corneo’s Mansion (Fixed Story Battle)"
+    ],
+    "level": 8,
+    "hp": "42",
+    "mp": "0",
+    "exp": 8,
+    "ap": 0,
+    "gil": 10,
+    "morph": "Potion"
+  },
+  {
+    "id": "enemy-scotch",
+    "name": "Scotch",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Wall Market — Don Corneo’s Mansion (Fixed Story Battle)"
+    ],
+    "level": 11,
+    "hp": "150",
+    "mp": "0",
+    "exp": 22,
+    "ap": 0,
+    "gil": 60,
+    "morph": "Potion",
+    "tactics": "Switches to double-shot gunfire once provoked or when his lackeys fall—burst him down first."
+  },
+  {
+    "id": "enemy-cripshay",
+    "name": "Cripshay",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Midgar - Train Graveyard (South & North)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 8,
+    "hp": "100",
+    "mp": "0",
+    "exp": 26,
+    "ap": 3,
+    "gil": 53,
+    "steal": "Potion (50.8%)",
+    "morph": "Potion",
+    "drop": "Potion (12.7%)"
+  },
+  {
+    "id": "enemy-warning-board",
+    "name": "Warning Board",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Shinra HQ - Floors 67F–68F (Pre- & Post-Escape)"
+    ],
+    "level": 12,
+    "hp": "270",
+    "mp": "0",
+    "exp": 38,
+    "ap": 4,
+    "gil": 75,
+    "resistances": "Immune Lightning",
+    "tactics": "Lightning-immune security panel that deploys Machine Gun and Laser Cannon turrets—use physicals or Fire/Ice to disable it fast."
+  },
+  {
+    "id": "enemy-machine-gun",
+    "name": "Machine Gun",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Shinra HQ - Floors 67F–68F (Summoned by Warning Board)"
+    ],
+    "level": 8,
+    "hp": "155",
+    "mp": "0",
+    "exp": 5,
+    "ap": 0,
+    "gil": 0,
+    "weaknesses": "Lightning",
+    "morph": "Hi-Potion",
+    "tactics": "Turret deployed by Warning Board; weak to Lightning and vanishes if the Warning Board is destroyed."
+  },
+  {
+    "id": "enemy-laser-cannon",
+    "name": "Laser Cannon",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Shinra HQ - Floors 67F–68F (Summoned by Warning Board)"
+    ],
+    "level": 8,
+    "hp": "155",
+    "mp": "0",
+    "exp": 5,
+    "ap": 0,
+    "gil": 0,
+    "weaknesses": "Lightning",
+    "morph": "Hi-Potion",
+    "tactics": "Turret deployed by Warning Board whose Paralaser can inflict Paralysis—destroy with Bolt or defeat the Warning Board directly."
+  },
+  {
+    "id": "enemy-vargid-police",
+    "name": "Vargid Police",
+    "disc": "disc-1",
+    "region": "Midgar",
+    "category": "normal",
+    "locations": [
+      "Shinra HQ - Floors 67F–68F",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 9,
+    "hp": "140",
+    "mp": "28",
+    "exp": 44,
+    "ap": 7,
+    "gil": 40,
+    "steal": "Tranquilizer (50.8%)",
+    "morph": "Tranquilizer",
+    "drop": "Phoenix Down (100.0%)",
+    "tactics": "Guaranteed 100% Phoenix Down drop IF defeated before dropping below 25% HP (otherwise it self-destructs with Suicide, forfeiting its drop!)."
+  },
+  {
+    "id": "enemy-devil-ride",
+    "name": "Devil Ride",
+    "disc": "disc-1",
+    "region": "Grasslands & Midgar Area",
+    "category": "normal",
+    "locations": [
+      "Midgar Area (World Map)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 13,
+    "hp": "240",
+    "mp": "0",
+    "exp": 60,
+    "ap": 6,
+    "gil": 100,
+    "steal": "Hi-Potion (50.8%)",
+    "morph": "Hi-Potion",
+    "drop": "Potion (12.7%)"
+  },
+  {
+    "id": "enemy-prowler",
+    "name": "Prowler",
+    "disc": "disc-1",
+    "region": "Grasslands & Midgar Area",
+    "category": "normal",
+    "locations": [
+      "Midgar Area (World Map)"
+    ],
+    "level": 12,
+    "hp": "150",
+    "mp": "0",
+    "exp": 55,
+    "ap": 5,
+    "gil": 160,
+    "steal": "Ether (50.8%)",
+    "morph": "Hi-Potion",
+    "drop": "Potion (12.7%)",
+    "tactics": "Early World Map Ether steal (50.8%) outside Midgar/Kalm—great for early Gil (750G sell value per Ether)!"
+  },
+  {
+    "id": "enemy-nerosuferoth",
+    "name": "Nerosuferoth",
+    "disc": "disc-1",
+    "region": "Mythril Mine & Junon",
+    "category": "normal",
+    "locations": [
+      "Junon Area (World Map)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 16,
+    "hp": "150",
+    "mp": "20",
+    "exp": 53,
+    "ap": 5,
+    "gil": 146,
+    "drop": "Hi-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-needle-kiss",
+    "name": "Needle Kiss",
+    "disc": "disc-1",
+    "region": "Corel & Mt. Corel",
+    "category": "normal",
+    "locations": [
+      "Corel Area (World Map)",
+      "Mt. Corel",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 17,
+    "hp": "180",
+    "mp": "40",
+    "exp": 75,
+    "ap": 8,
+    "gil": 130,
+    "weaknesses": "Wind",
+    "resistances": "Immune Earth, Lightning",
+    "steal": "Soft (50.8%)",
+    "morph": "Remedy",
+    "drop": "Bolt Plume (12.7%)"
+  },
+  {
+    "id": "enemy-flapbeat",
+    "name": "Flapbeat",
+    "disc": "disc-1",
+    "region": "Gold Saucer & Corel Prison",
+    "category": "normal",
+    "locations": [
+      "Gold Saucer Area (World Map)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 18,
+    "hp": "330",
+    "mp": "60",
+    "exp": 140,
+    "ap": 15,
+    "gil": 186,
+    "weaknesses": "Wind",
+    "resistances": "Immune Earth",
+    "steal": "T/S Bomb (50.8%)",
+    "morph": "T/S Bomb",
+    "drop": "T/S Bomb (12.7%)",
+    "tactics": "Primary source of T/S Bomb (Demi2 battle item) via Steal, Drop, or Morph."
+  },
+  {
+    "id": "enemy-joker",
+    "name": "Joker",
+    "disc": "disc-1",
+    "region": "Gold Saucer & Corel Prison",
+    "category": "normal",
+    "locations": [
+      "Gold Saucer Area (World Map)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 18,
+    "hp": "370",
+    "mp": "0",
+    "exp": 150,
+    "ap": 30,
+    "gil": 260,
+    "weaknesses": "Wind",
+    "resistances": "Immune Earth",
+    "drop": "Hi-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-kimara-bug",
+    "name": "Kimara Bug",
+    "disc": "disc-1",
+    "region": "Gongaga",
+    "category": "normal",
+    "locations": [
+      "Gongaga Area (World Map & Jungle)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 19,
+    "hp": "700",
+    "mp": "25",
+    "exp": 190,
+    "ap": 19,
+    "gil": 278,
+    "resistances": "Immune Gravity",
+    "steal": "Spider Web (50.8%)",
+    "morph": "Hourglass",
+    "drop": "Hi-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-skeeskee",
+    "name": "Skeeskee",
+    "disc": "disc-1",
+    "region": "Cosmo Canyon & Cave of the Gi",
+    "category": "normal",
+    "locations": [
+      "Cosmo Area (World Map)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 20,
+    "hp": "540",
+    "mp": "0",
+    "exp": 222,
+    "ap": 22,
+    "gil": 222,
+    "steal": "Tranquilizer (50.8%)",
+    "morph": "Hyper",
+    "drop": "Hyper (12.7%)"
+  },
+  {
+    "id": "enemy-heg",
+    "name": "Heg",
+    "disc": "disc-1",
+    "region": "Cosmo Canyon & Cave of the Gi",
+    "category": "normal",
+    "locations": [
+      "Cave of the Gi (One-Time)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 22,
+    "hp": "400",
+    "mp": "0",
+    "exp": 250,
+    "ap": 20,
+    "gil": 240,
+    "weaknesses": "Ice",
+    "resistances": "Absorbs Poison",
+    "drop": "Hi-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-valron",
+    "name": "Valron",
+    "disc": "disc-1",
+    "region": "Nibelheim & Mt. Nibel",
+    "category": "normal",
+    "locations": [
+      "Nibel Area (World Map)",
+      "Rocket Launch Pad Area (World Map)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 24,
+    "hp": "950",
+    "mp": "80",
+    "exp": 300,
+    "ap": 30,
+    "gil": 300,
+    "morph": "Hi-Potion",
+    "drop": "Hi-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-bahba-velamyu",
+    "name": "Bahba Velamyu",
+    "disc": "disc-1",
+    "region": "Nibelheim & Mt. Nibel",
+    "category": "normal",
+    "locations": [
+      "Nibel Area (World Map)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 23,
+    "hp": "640",
+    "mp": "40",
+    "exp": 285,
+    "ap": 20,
+    "gil": 280,
+    "morph": "Mute Mask",
+    "drop": "Mute Mask (12.7%)"
+  },
+  {
+    "id": "enemy-velcher-task",
+    "name": "Velcher Task",
+    "disc": "disc-1",
+    "region": "Rocket Town",
+    "category": "normal",
+    "locations": [
+      "Rocket Launch Pad Area (World Map)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 26,
+    "hp": "900",
+    "mp": "28",
+    "exp": 320,
+    "ap": 31,
+    "gil": 350,
+    "resistances": "Absorbs Poison",
+    "steal": "Remedy (50.8%)",
+    "morph": "Remedy",
+    "drop": "Hi-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-mirage",
+    "name": "Mirage",
+    "disc": "disc-1",
+    "region": "Nibelheim & Mt. Nibel",
+    "category": "normal",
+    "locations": [
+      "Shinra Mansion (1F–2F & Basement)"
+    ],
+    "level": 24,
+    "hp": "570",
+    "mp": "0",
+    "exp": 290,
+    "ap": 22,
+    "gil": 280,
+    "drop": "Mirror (12.7%)",
+    "tactics": "Sole enemy source of the Mirror (AoE Reflect) battle item."
+  },
+  {
+    "id": "enemy-sonic-speed",
+    "name": "Sonic Speed",
+    "disc": "disc-1",
+    "region": "Nibelheim & Mt. Nibel",
+    "category": "normal",
+    "locations": [
+      "Mt. Nibel (Trails & Caves)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 26,
+    "hp": "750",
+    "mp": "50",
+    "exp": 370,
+    "ap": 28,
+    "gil": 330,
+    "weaknesses": "Wind",
+    "resistances": "Immune Earth",
+    "steal": "Ether (12.7%)",
+    "morph": "Speed Drink",
+    "drop": "Hi-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-twin-brain",
+    "name": "Twin Brain",
+    "disc": "disc-1",
+    "region": "Nibelheim & Mt. Nibel",
+    "category": "normal",
+    "locations": [
+      "Mt. Nibel (Caves)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 25,
+    "hp": "400",
+    "mp": "20",
+    "exp": 340,
+    "ap": 32,
+    "gil": 320,
+    "steal": "Ether (50.8%)",
+    "morph": "Turbo Ether",
+    "drop": "Ether (12.7%)"
+  },
+  {
+    "id": "enemy-bizarre-bug",
+    "name": "Bizarre Bug",
+    "disc": "disc-1",
+    "region": "Wutai & Da-Chao",
+    "category": "normal",
+    "locations": [
+      "Wutai Area (World Map)",
+      "Mt. Da-Chao",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 28,
+    "hp": "975",
+    "mp": "0",
+    "exp": 420,
+    "ap": 40,
+    "gil": 340,
+    "drop": "X-Potion (100.0%)",
+    "tactics": "Guaranteed 100% X-Potion drop—great Wutai Area healing supply farm."
+  },
+  {
+    "id": "enemy-jayjujayme",
+    "name": "Jayjujayme",
+    "disc": "disc-1",
+    "region": "Wutai & Da-Chao",
+    "category": "normal",
+    "locations": [
+      "Mt. Da-Chao (Wutai)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 28,
+    "hp": "640",
+    "mp": "20",
+    "exp": 410,
+    "ap": 35,
+    "gil": 350,
+    "drop": "Remedy (12.7%), Deadly Waste (12.7%), X-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-tail-vault",
+    "name": "Tail Vault",
+    "disc": "disc-1",
+    "region": "Wutai & Da-Chao",
+    "category": "normal",
+    "locations": [
+      "Wutai Area (World Map)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 28,
+    "hp": "960",
+    "mp": "0",
+    "exp": 440,
+    "ap": 36,
+    "gil": 380,
+    "drop": "Phoenix Down (100.0%)"
+  },
+  {
+    "id": "enemy-kelzmelzer",
+    "name": "Kelzmelzer",
+    "disc": "disc-1",
+    "region": "Woodland & Temple of the Ancients",
+    "category": "normal",
+    "locations": [
+      "Woodlands Area (World Map)",
+      "Temple of the Ancients",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 30,
+    "hp": "800",
+    "mp": "0",
+    "exp": 410,
+    "ap": 35,
+    "gil": 400,
+    "steal": "Antidote (50.8%)",
+    "morph": "Antidote",
+    "drop": "Potion (12.7%)"
+  },
+  {
+    "id": "enemy-slaps",
+    "name": "Slaps",
+    "disc": "disc-1",
+    "region": "Woodland & Temple of the Ancients",
+    "category": "normal",
+    "locations": [
+      "Woodlands Area (World Map)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 29,
+    "hp": "900",
+    "mp": "50",
+    "exp": 370,
+    "ap": 30,
+    "gil": 450,
+    "weaknesses": "Wind",
+    "resistances": "Immune Earth",
+    "morph": "Hyper",
+    "drop": "Hi-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-tonadu",
+    "name": "Tonadu",
+    "disc": "disc-1",
+    "region": "Woodland & Temple of the Ancients",
+    "category": "normal",
+    "locations": [
+      "Woodlands Area (World Map)",
+      "Corel & Icicle Areas (World Map)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 30,
+    "hp": "1,600",
+    "mp": "0",
+    "exp": 600,
+    "ap": 45,
+    "gil": 600,
+    "weaknesses": "Wind",
+    "resistances": "Immune Earth, Water",
+    "steal": "Bird Wing (100.0%)",
+    "drop": "Bird Wing (100.0%)",
+    "tactics": "Easy 100% Steal/Drop source of Bird Wing (AoE Wind damage item)."
+  },
+  {
+    "id": "enemy-under-lizard",
+    "name": "Under Lizard",
+    "disc": "disc-1",
+    "region": "Woodland & Temple of the Ancients",
+    "category": "normal",
+    "locations": [
+      "Woodlands Area (World Map)",
+      "Goblin Island & Cactus Island (World Map)",
+      "Temple of the Ancients"
+    ],
+    "level": 29,
+    "hp": "1,400",
+    "mp": "140",
+    "exp": 440,
+    "ap": 45,
+    "gil": 420,
+    "steal": "Remedy (50.8%)",
+    "morph": "Remedy",
+    "drop": "Remedy (12.7%)"
+  },
+  {
+    "id": "enemy-malldancer",
+    "name": "Malldancer",
+    "disc": "disc-1",
+    "region": "Corel Valley & Forgotten Capital",
+    "category": "normal",
+    "locations": [
+      "Corel Valley",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 32,
+    "hp": "600",
+    "mp": "100",
+    "exp": 500,
+    "ap": 56,
+    "gil": 700,
+    "resistances": "Immune Earth, Water",
+    "steal": "Phoenix Down (12.7%)",
+    "morph": "X-Potion",
+    "drop": "Hi-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-hungry",
+    "name": "Hungry",
+    "disc": "disc-1",
+    "region": "Corel Valley & Forgotten Capital",
+    "category": "normal",
+    "locations": [
+      "Corel Valley",
+      "Corel Valley Cave",
+      "Great Glacier"
+    ],
+    "level": 33,
+    "hp": "2,000",
+    "mp": "100",
+    "exp": 700,
+    "ap": 60,
+    "gil": 600,
+    "drop": "Ether (12.7%)",
+    "tactics": "Shrinks allies with Mini before eating them—carry Cornucopia or White Cape/Ribbon."
+  },
+  {
+    "id": "enemy-grimguard",
+    "name": "Grimguard",
+    "disc": "disc-2",
+    "region": "Icicle, Glacier & Whirlwind Maze",
+    "category": "normal",
+    "locations": [
+      "Corel Valley Cave (Disc 2)"
+    ],
+    "level": 31,
+    "hp": "880",
+    "mp": "120",
+    "exp": 600,
+    "ap": 45,
+    "gil": 560,
+    "steal": "Shrivel (50.8%)",
+    "drop": "Shrivel (12.7%)"
+  },
+  {
+    "id": "enemy-shred",
+    "name": "Shred",
+    "disc": "disc-2",
+    "region": "Icicle, Glacier & Whirlwind Maze",
+    "category": "normal",
+    "locations": [
+      "Great Glacier",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 32,
+    "hp": "900",
+    "mp": "100",
+    "exp": 500,
+    "ap": 40,
+    "gil": 950,
+    "weaknesses": "Fire, Wind",
+    "resistances": "Immune Ice, Earth, Water",
+    "drop": "Ether (3.2%)"
+  },
+  {
+    "id": "enemy-frozen-nail",
+    "name": "Frozen Nail",
+    "disc": "disc-2",
+    "region": "Icicle, Glacier & Whirlwind Maze",
+    "category": "normal",
+    "locations": [
+      "Great Glacier",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 28,
+    "hp": "1,300",
+    "mp": "100",
+    "exp": 520,
+    "ap": 50,
+    "gil": 800
+  },
+  {
+    "id": "enemy-ice-golem",
+    "name": "Ice Golem",
+    "disc": "disc-2",
+    "region": "Icicle, Glacier & Whirlwind Maze",
+    "category": "normal",
+    "locations": [
+      "Great Glacier",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 40,
+    "hp": "4,000",
+    "mp": "300",
+    "exp": 1000,
+    "ap": 70,
+    "gil": 1500,
+    "resistances": "Absorbs Ice",
+    "steal": "Hi-Potion (50.8%)",
+    "drop": "Hi-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-magnade",
+    "name": "Magnade",
+    "disc": "disc-2",
+    "region": "Icicle, Glacier & Whirlwind Maze",
+    "category": "normal",
+    "locations": [
+      "Great Glacier",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 35,
+    "hp": "1,000",
+    "mp": "100",
+    "exp": 980,
+    "ap": 50,
+    "gil": 1200,
+    "weaknesses": "Fire, Gravity",
+    "steal": "Phoenix Down (50.8%)",
+    "drop": "X-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-zolokalter",
+    "name": "Zolokalter",
+    "disc": "disc-2",
+    "region": "Icicle, Glacier & Whirlwind Maze",
+    "category": "normal",
+    "locations": [
+      "Gaea’s Cliff (One-Time)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 30,
+    "hp": "950",
+    "mp": "90",
+    "exp": 700,
+    "ap": 60,
+    "gil": 700,
+    "resistances": "Absorbs Poison",
+    "morph": "Antidote",
+    "drop": "X-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-cuahl",
+    "name": "Cuahl",
+    "disc": "disc-2",
+    "region": "Icicle, Glacier & Whirlwind Maze",
+    "category": "normal",
+    "locations": [
+      "Gaea’s Cliff (One-Time)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 33,
+    "hp": "1,300",
+    "mp": "60",
+    "exp": 720,
+    "ap": 70,
+    "gil": 800,
+    "steal": "Tranquilizer (50.8%)",
+    "morph": "Tranquilizer",
+    "drop": "Hi-Potion (12.7%)"
+  },
+  {
+    "id": "enemy-gremlin",
+    "name": "Gremlin",
+    "disc": "disc-2",
+    "region": "Icicle, Glacier & Whirlwind Maze",
+    "category": "normal",
+    "locations": [
+      "Whirlwind Maze (One-Time)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 36,
+    "hp": "1,500",
+    "mp": "100",
+    "exp": 750,
+    "ap": 60,
+    "gil": 750,
+    "steal": "Tent (50.8%)",
+    "morph": "X-Potion",
+    "drop": "Shrivel (12.7%)"
+  },
+  {
+    "id": "enemy-ironite",
+    "name": "Ironite",
+    "disc": "disc-2",
+    "region": "Icicle, Glacier & Whirlwind Maze",
+    "category": "normal",
+    "locations": [
+      "Whirlwind Maze (One-Time)",
+      "Gold Saucer - Battle Square"
+    ],
+    "level": 30,
+    "hp": "2,400",
+    "mp": "100",
+    "exp": 900,
+    "ap": 48,
+    "gil": 680,
+    "steal": "Phoenix Down (12.7%)",
+    "drop": "Hi-Potion (3.2%)"
+  },
+  {
+    "id": "enemy-roulette-cannon",
+    "name": "Roulette Cannon",
+    "disc": "disc-2",
+    "region": "Mythril Mine & Junon",
+    "category": "normal",
+    "locations": [
+      "Upper Junon — Airport Escape (Disc 2 One-Time)"
+    ],
+    "level": 38,
+    "hp": "3,000",
+    "mp": "200",
+    "exp": 1200,
+    "ap": 100,
+    "gil": 1600,
+    "weaknesses": "Lightning",
+    "resistances": "Immune Poison",
+    "drop": "X-Potion (100.0%)"
+  },
+  {
+    "id": "enemy-slalom",
+    "name": "Slalom",
+    "disc": "disc-2",
+    "region": "Underwater Reactor & Sunken Gelnika",
+    "category": "normal",
+    "locations": [
+      "Junon Path (Disc 2)"
+    ],
+    "level": 37,
+    "hp": "1,600",
+    "mp": "30",
+    "exp": 700,
+    "ap": 70,
+    "gil": 1500,
+    "resistances": "Absorbs Poison",
+    "steal": "Smoke Bomb (12.7%)",
+    "morph": "Hi-Potion",
+    "drop": "Deadly Waste (12.7%)"
+  },
+  {
+    "id": "enemy-guard-system",
+    "name": "Guard System",
+    "disc": "disc-2",
+    "region": "Underwater Reactor & Sunken Gelnika",
+    "category": "normal",
+    "locations": [
+      "Junon Path (Disc 2)"
+    ],
+    "level": 35,
+    "hp": "2,200",
+    "mp": "200",
+    "exp": 1100,
+    "ap": 80,
+    "gil": 1200,
+    "resistances": "Immune Lightning",
+    "drop": "Molotov (3.2%)",
+    "tactics": "Lightning-immune security console that summons Quick Machine Gun turrets—burst with non-Lightning magic or physicals."
+  },
+  {
+    "id": "enemy-quick-machine-gun",
+    "name": "Quick Machine Gun",
+    "disc": "disc-2",
+    "region": "Underwater Reactor & Sunken Gelnika",
+    "category": "normal",
+    "locations": [
+      "Junon Path (Disc 2, Summoned by Guard System)"
+    ],
+    "level": 20,
+    "hp": "1,000",
+    "mp": "0",
+    "exp": 600,
+    "ap": 60,
+    "gil": 300,
+    "weaknesses": "Lightning",
+    "morph": "Hi-Potion",
+    "tactics": "Summoned by Guard System; weak to Lightning and disappears if Guard System is destroyed."
+  },
+  {
+    "id": "enemy-diver-nest",
+    "name": "Diver Nest",
+    "disc": "disc-2",
+    "region": "Underwater Reactor & Sunken Gelnika",
+    "category": "normal",
+    "locations": [
+      "Junon Underwater Reactor (Disc 2)"
+    ],
+    "level": 38,
+    "hp": "2,800",
+    "mp": "100",
+    "exp": 1340,
+    "ap": 60,
+    "gil": 1250,
+    "resistances": "Immune Earth · Halves Water",
+    "drop": "X-Potion (3.2%)"
+  },
+  {
+    "id": "enemy-corvette",
+    "name": "Corvette",
+    "disc": "disc-2",
+    "region": "Underwater Reactor & Sunken Gelnika",
+    "category": "normal",
+    "locations": [
+      "Junon Underwater Reactor (Disc 2)"
+    ],
+    "level": 36,
+    "hp": "3,200",
+    "mp": "260",
+    "exp": 1050,
+    "ap": 60,
+    "gil": 2200,
+    "resistances": "Immune Earth · Halves Water",
+    "steal": "Hyper (12.7%)",
+    "morph": "Light Curtain",
+    "drop": "Loco Weed (12.7%)"
+  },
+  {
+    "id": "enemy-gun-carrier",
+    "name": "Gun Carrier",
+    "disc": "disc-2",
+    "region": "Underwater Reactor & Sunken Gelnika",
+    "category": "normal",
+    "locations": [
+      "Junon Underwater Reactor (Disc 2)"
+    ],
+    "level": 39,
+    "hp": "3,400",
+    "mp": "240",
+    "exp": 860,
+    "ap": 75,
+    "gil": 1600,
+    "weaknesses": "Lightning",
+    "drop": "S-Mine (12.7%)"
+  },
+  {
+    "id": "enemy-hard-attacker",
+    "name": "Hard Attacker",
+    "disc": "disc-2",
+    "region": "Underwater Reactor & Sunken Gelnika",
+    "category": "normal",
+    "locations": [
+      "Junon Underwater Reactor (Disc 2)"
+    ],
+    "level": 32,
+    "hp": "2,500",
+    "mp": "150",
+    "exp": 750,
+    "ap": 58,
+    "gil": 600,
+    "resistances": "Halves Fire, Water",
+    "drop": "Molotov (12.7%)"
+  },
+  {
+    "id": "enemy-guardian",
+    "name": "Guardian",
+    "disc": "disc-2",
+    "region": "Underwater Reactor & Sunken Gelnika",
+    "category": "normal",
+    "locations": [
+      "Junon Underwater Reactor (Disc 2)"
+    ],
+    "level": 40,
+    "hp": "4,000",
+    "mp": "340",
+    "exp": 940,
+    "ap": 60,
+    "gil": 500
+  },
+  {
+    "id": "enemy-manhole",
+    "name": "Manhole",
+    "disc": "disc-2",
+    "region": "Midgar Raid (Disc 2)",
+    "category": "normal",
+    "locations": [
+      "Midgar - Sector 8 Underground (Disc 2 One-Time)"
+    ],
+    "level": 35,
+    "hp": "2,500",
+    "mp": "110",
+    "exp": 900,
+    "ap": 80,
+    "gil": 3000,
+    "drop": "X-Potion (12.7%)",
+    "tactics": "High physical/magic Defense with 3,000 Gil payout; retreats into its lid for temporary defense spikes—strike when open."
   }
 ];
 

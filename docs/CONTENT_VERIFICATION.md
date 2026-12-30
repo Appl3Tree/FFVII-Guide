@@ -118,13 +118,21 @@ Cross-verified across `Jegged`, `Caves of Narshe` (17 pages, 5/page → 83), and
 
 - **PS1 Magic Defense Bug:** In the 1997 PS1 release, armor `MDef` is completely ignored (only `Spirit` and `MDef%` apply). **Fixed** in 2012 PC and all modern HD Remasters (PS4/PS5/Xbox/Switch/Steam 2026).
 - **Glitches Still Unpatched in Modern HD Ports:** `W-Item` battle duplication glitch (select 1st item → confirm → select 2nd item → cancel) and the `Pandora's Box` 1-shot bug remain active. Avoid placing the **Save Crystal** inside Northern Cave's split rooms (known softlock risk on exit).
-- **No In-Game Numbered Bestiary Policy:** *Final Fantasy VII (1997)* has **no in-game numbered Bestiary**. Community rosters count `183–190` regular enemies + `~58` named bosses/appendages (`~248` distinct named entries, `~325+` battle variants). This guide intentionally omits fabricated `#001–#350` numbers and organizes enemies cleanly by **Disc & Chronological Story Region** paired with Boss, Enemy Skill, Steal, and Sunken Gelnika Source Morph quick indexes.
+- **No In-Game Numbered Bestiary Policy & Complete Catalog Coverage:** *Final Fantasy VII (1997)* has **no in-game numbered Bestiary**. This guide intentionally omits fabricated `#001–#350` numbers and organizes all **277 verified enemies** (**226** complete regular field enemies — 100% of Jegged's regular list plus Shinra HQ's `Machine Gun` & `Laser Cannon` turrets — + **48** Story Bosses + **3** WEAPON Superbosses, with **277 / 277** linked chronologically across the 26 walkthrough stops) by **Disc & Chronological Story Region** paired with Boss, Enemy Skill (`40`), Missable Steal (`19`), and Source Morph (`15`) quick indexes. The companion Items Encyclopedia covers **342 verified entries** (**127** Weapons, **32** Armors, **32** Accessories, all **105** Inventory Items [100 consumables/battle items/Chocobo Greens & Nuts/Battle & Speed Square souvenirs/Level 4 Limit Break Manuals + 5 event items], and all **44** unique PS1 Key Items plus `Old Key` & `World Map Fleet`, with **221** verified enemy cross-links), cross-verified across `Gamer Corner` PS1 datamine, `bover_87`, `Jegged`, `Caves of Narshe`, `TFergusson`, and `ff7.info`.
 
 ---
 
 ## 8. Authoritative Source URLs Verified
 
 - **Absolute Steve (GameFAQs Ultimate Strategy Guide):** `https://gamefaqs.gamespot.com/ps/197341-final-fantasy-vii/faqs/45703`
+- **`bover_87` (GameFAQs Complete Walkthrough, Items & Enemy List):**
+  - `https://gamefaqs.gamespot.com/ps/197341-final-fantasy-vii/faqs/71240/enemy-list`
+  - `https://gamefaqs.gamespot.com/ps/197341-final-fantasy-vii/faqs/71240/items`
+- **Gamer Corner (Datamined PS1 FFVII Monsters, Items & Key Items):**
+  - `https://guides.gamercorner.net/ffvii/monsters/`
+  - `https://guides.gamercorner.net/ffvii/items/`
+  - `https://guides.gamercorner.net/ffvii/key-items/`
+- **FF7.info (Complete Original Key Items Reference):** `https://ff7.info/key-items.htm`
 - **PSNProfiles (PS4 32-Trophy List & 100% Guides):**
   - `https://psnprofiles.com/trophies/4126-final-fantasy-vii`
   - `https://psnprofiles.com/guide/19745-final-fantasy-vii-100-platinum-walkthrough`

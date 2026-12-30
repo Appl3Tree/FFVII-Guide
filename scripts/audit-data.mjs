@@ -228,9 +228,9 @@ for (const id of ALL_PROGRESS_IDS) {
 }
 assert.equal(uiCheckboxCoveredIds.size, 309, 'UI checkbox coverage set must match exact 309 canonical IDs');
 
-// 3. Enemies (208) & ENEMIES_META 1:1 Parity
-assert.equal(ENEMIES_ENCYCLOPEDIA.length, 208, `Expected 208 Enemies, got ${ENEMIES_ENCYCLOPEDIA.length}`);
-assert.equal(ENEMY_ID_MAP.size, 208, 'Duplicate Enemy ID detected');
+// 3. Enemies (277) & ENEMIES_META 1:1 Parity
+assert.equal(ENEMIES_ENCYCLOPEDIA.length, 277, `Expected 277 Enemies, got ${ENEMIES_ENCYCLOPEDIA.length}`);
+assert.equal(ENEMY_ID_MAP.size, 277, 'Duplicate Enemy ID detected');
 assert.equal(ENEMIES_META.totalEntries, ENEMIES_ENCYCLOPEDIA.length);
 assert.equal(
   ENEMIES_META.normalCount,
@@ -286,14 +286,15 @@ for (const step of WALKTHROUGH_STEPS) {
     );
   }
 }
-assert.ok(
-  uniqueWalkthroughEnemyIds.size >= 150,
-  `Expected WALKTHROUGH_STEPS to link >= 150 unique enemy IDs, got ${uniqueWalkthroughEnemyIds.size}`,
+assert.equal(
+  uniqueWalkthroughEnemyIds.size,
+  ENEMIES_ENCYCLOPEDIA.length,
+  `Expected 100% of ENEMIES_ENCYCLOPEDIA (${ENEMIES_ENCYCLOPEDIA.length}) linked across WALKTHROUGH_STEPS, got ${uniqueWalkthroughEnemyIds.size}`,
 );
 
-// 4. Items (260), ITEMS_META 1:1 Parity & 125 item.enemyIds Referential Integrity
-assert.equal(ITEMS_ENCYCLOPEDIA.length, 260, `Expected 260 Items, got ${ITEMS_ENCYCLOPEDIA.length}`);
-assert.equal(ITEM_ID_MAP.size, 260, 'Duplicate Item ID detected');
+// 4. Items (342), ITEMS_META 1:1 Parity & 221 item.enemyIds Referential Integrity
+assert.equal(ITEMS_ENCYCLOPEDIA.length, 342, `Expected 342 Items, got ${ITEMS_ENCYCLOPEDIA.length}`);
+assert.equal(ITEM_ID_MAP.size, 342, 'Duplicate Item ID detected');
 assert.equal(ITEMS_META.totalEntries, ITEMS_ENCYCLOPEDIA.length);
 assert.equal(
   ITEMS_META.weaponsCount,
@@ -341,8 +342,8 @@ for (const item of ITEMS_ENCYCLOPEDIA) {
 }
 assert.equal(
   totalItemEnemyLinks,
-  125,
-  `Expected 125 item.enemyIds links, got ${totalItemEnemyLinks}`,
+  221,
+  `Expected 221 item.enemyIds links, got ${totalItemEnemyLinks}`,
 );
 
 // 5. Glued Strings Audit across Items, Enemies, Materia, Enemy Skills & Walkthrough
@@ -441,5 +442,5 @@ if (fs.existsSync(distHtmlPath)) {
 }
 
 console.log(
-  `[audit:data] PASS — 83 Materia, 24 E.Skills, 9 Heroes, 55 Limits, 9 Ultimates, 27 Date choices, 32 Modern Trophies (1,000G), 36 Legacy Steam, 6 Flyers, 4 Huge Materia, 23 Shops, 208 Enemies (${uniqueWalkthroughEnemyIds.size} linked across 26 Stops), 260 Items (125 enemy links), 26 Stops, 309 Canonical IDs, 0 glued strings, 0 inline styles.`,
+  `[audit:data] PASS — 83 Materia, 24 E.Skills, 9 Heroes, 55 Limits, 9 Ultimates, 27 Date choices, 32 Modern Trophies (1,000G), 36 Legacy Steam, 6 Flyers, 4 Huge Materia, 23 Shops, ${ENEMIES_ENCYCLOPEDIA.length} Enemies (${uniqueWalkthroughEnemyIds.size} linked across 26 Stops), ${ITEMS_ENCYCLOPEDIA.length} Items (${totalItemEnemyLinks} enemy links), 26 Stops, 309 Canonical IDs, 0 glued strings, 0 inline styles.`,
 );

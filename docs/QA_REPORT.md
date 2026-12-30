@@ -7,16 +7,16 @@
 
 ## 1. Automated Verification Suite Results
 
-All 8 sequential pre-release verification commands (`typecheck`, `lint`, `test`, `audit:data`, `audit:missables`, `audit:search`, `build`, and post-build `audit:data`) ran end-to-end after the final pre-release polish and inline Area Enemies / Command Palette catalog upgrades, with all 8 commands exiting `0`.
+All 8 sequential pre-release verification commands (`typecheck`, `lint`, `test`, `audit:data`, `audit:missables`, `audit:search`, `build`, and post-build `audit:data`) ran end-to-end after the 100% Bestiary (`277` entries) & Items (`342` entries) completion upgrade, with all 8 commands exiting `0`.
 
 | Gate | Command | Result | Key Metrics Verified |
 | --- | --- | --- | --- |
 | **1. TypeScript** | `npm run typecheck` (`tsc -b`) | **PASS** | `0` type errors across strict TS config (`src/`, `tests/`). |
 | **2. ESLint** | `npm run lint` (`eslint .`) | **PASS** | `0` errors, `0` warnings across all `.ts` / `.tsx` modules. |
 | **3. Unit Tests** | `npm test` (`vitest run`) | **PASS** | **4 / 4** suites, **19 / 19** tests passing (`storage.test.ts`, `syncEngine.test.ts`, `progressAndGate.test.ts`, `search.test.ts` verifying lazy `ensureSearchCatalogsLoaded()` full catalog indexing & spoiler isolation). |
-| **4. Data & Bundle Integrity** | `npm run audit:data` | **PASS** | `83` Materia, `24` E.Skills, `9` Heroes, `55` Limits, `9` Ultimates, `27` Date choices, `32` Modern Trophies (`1,000G`), `36` Legacy Steam, `6` Flyers, `4` Huge Materia, `23` Shops, `208` Enemies (**`208` linked across `26` Stops**), `260` Items (`125` enemy links), `26` Stops, **`309` Canonical IDs** (`136` Story / `245` Platinum / `309` True 100%), `0` glued strings, `0` inline styles, `0` static heavy-encyclopedia imports in `WalkthroughView.tsx`, `CommandPalette.tsx`, or `searchCatalogLoader.ts`. |
+| **4. Data & Bundle Integrity** | `npm run audit:data` | **PASS** | `83` Materia, `24` E.Skills, `9` Heroes, `55` Limits, `9` Ultimates, `27` Date choices, `32` Modern Trophies (`1,000G`), `36` Legacy Steam, `6` Flyers, `4` Huge Materia, `23` Shops, `277` Enemies (**`277` / 100% linked across `26` Stops**), `342` Items (**`221` enemy links**), `26` Stops, **`309` Canonical IDs** (`136` Story / `245` Platinum / `309` True 100%), `0` glued strings, `0` inline styles, `0` static heavy-encyclopedia imports in `WalkthroughView.tsx`, `CommandPalette.tsx`, or `searchCatalogLoader.ts`. |
 | **5. PONR & Missables Audit** | `npm run audit:missables` | **PASS** | All **12** Permanent PONR gates enforced across Story/Platinum/100%, `0` pre-trigger paradoxes, all **18** critical missables guarded. |
-| **6. Search & Spoiler Audit** | `npm run audit:search` | **PASS** | `444` core search documents + on-demand `468`-entry enemy/item catalogs (`208` enemies + `260` items); **46 / 46** queries recalled across core and lazy results, including `#limit-*` and `#uwpn-*` destinations; `0` safe-mode leaks across all **10** protected terms, including `Super Nova` and `Pale Horse`. |
+| **6. Search & Spoiler Audit** | `npm run audit:search` | **PASS** | `444` core search documents + on-demand `619`-entry enemy/item catalogs (`277` enemies + `342` items); **46 / 46** queries recalled across core and lazy results, including `#limit-*` and `#uwpn-*` destinations (plus fresh-session `Ctrl+K` tests for `Mighty Grunt`, `Aero Combatant`, `Fire Fang`, and `1/35 Soldier`); `0` safe-mode leaks across all **10** protected terms, including `Super Nova` and `Pale Horse`. |
 | **7. Production Build + Post-Build Audit** | `npm run build && npm run audit:data` | **PASS** | `dist/404.html` SPA mirror verified; zero static imports or `<link rel="modulepreload">` of `firebase`, `encyclopedia-items`, or `encyclopedia-enemies` in `dist/index.html` and `dist/assets/index-*.js`. Vite notes that the external `theme-init.js` script is not bundled. |
 
 ---
@@ -28,15 +28,15 @@ All 8 sequential pre-release verification commands (`typecheck`, `lint`, `test`,
 | `dist/index.html` | `1.18 KB` | `0.62 KB` | Entry HTML (strict CSP, external `theme-init.js`, `0` heavy modulepreloads) |
 | `dist/assets/index-*.css` | `41.60 KB` | `8.74 KB` | Self-hosted styles (`0` inline `style=`, `127` dead `data-pct` lines pruned) |
 | `dist/assets/vendor-*.js` | `223.08 KB` | `69.17 KB` | Preloaded React 19 runtime |
-| `dist/assets/index-*.js` | `419.61 KB` | `122.17 KB` | Cold-load shell, Hub, core route/search metadata (`0` static imports of heavy chunks; lazy `searchCatalogLoader` triggers only on non-empty `Ctrl+K` query) |
+| `dist/assets/index-*.js` | `420.97 KB` | `122.80 KB` | Cold-load shell, Hub, core route/search metadata (`0` static imports of heavy chunks; lazy `searchCatalogLoader` triggers only on non-empty `Ctrl+K` query) |
 | `dist/assets/WalkthroughView-*.js` | `30.53 KB` | `7.47 KB` | Lazy view chunk (Focus Mode + `useWakeLock` + bottom stop nav + lazy inline Stop Area Enemies & Stop Trophies dossiers; `0` static `enemiesEncyclopedia` imports) |
 | `dist/assets/MateriaAndEnemySkillsView-*.js` | `27.82 KB` | `7.63 KB` | Lazy view chunk |
-| `dist/assets/PartyAndDateView-*.js` | `18.73 KB` | `5.12 KB` | Lazy view chunk (`#limit-*` auto-expand + `#uwpn-*` deep links) |
-| `dist/assets/SidequestsAndItemsView-*.js` | `38.54 KB` | `9.73 KB` | Lazy view chunk |
-| `dist/assets/EnemiesAndSuperbossesView-*.js` | `11.55 KB` | `3.61 KB` | Lazy view chunk |
+| `dist/assets/PartyAndDateView-*.js` | `18.73 KB` | `5.13 KB` | Lazy view chunk (`#limit-*` auto-expand + `#uwpn-*` deep links) |
+| `dist/assets/SidequestsAndItemsView-*.js` | `38.57 KB` | `9.74 KB` | Lazy view chunk |
+| `dist/assets/EnemiesAndSuperbossesView-*.js` | `11.56 KB` | `3.61 KB` | Lazy view chunk |
 | `dist/assets/AchievementsAndEditionsView-*.js` | `12.94 KB` | `4.04 KB` | Lazy view chunk |
-| `dist/assets/encyclopedia-enemies-*.js` | `97.80 KB` | `25.06 KB` | **Pure leaf lazy chunk** (`0` runtime imports; fetched only on Enemies view open, Walkthrough Area Enemies `<details>` expand, or non-empty `Ctrl+K` query) |
-| `dist/assets/encyclopedia-items-*.js` | `108.71 KB` | `23.29 KB` | **Pure leaf lazy chunk** (`0` runtime imports; fetched only on Items tab open or non-empty `Ctrl+K` query) |
+| `dist/assets/encyclopedia-enemies-*.js` | `122.13 KB` | `30.23 KB` | **Pure leaf lazy chunk** (`0` runtime imports; fetched only on Enemies view open, Walkthrough Area Enemies `<details>` expand, or non-empty `Ctrl+K` query) |
+| `dist/assets/encyclopedia-items-*.js` | `146.21 KB` | `31.38 KB` | **Pure leaf lazy chunk** (`0` runtime imports; fetched only on Items tab open or non-empty `Ctrl+K` query) |
 | `dist/assets/firebase-*.js` | `437.21 KB` | `95.12 KB` | **Deferred chunk** (`0 B` on signed-out cold load) |
 | Self-hosted Fonts (`18` files) | `latin` only | — | `@fontsource/rajdhani`, `@fontsource/inter`, `@fontsource/jetbrains-mono` (`0` `latin-ext` / `devanagari`) |
 

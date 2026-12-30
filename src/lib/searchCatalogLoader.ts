@@ -3,7 +3,7 @@ import { registerExtraSearchDocuments } from './search';
 let catalogLoadPromise: Promise<void> | null = null;
 
 /**
- * Lazily loads the 208-entry Enemy Encyclopedia and 260-entry Item Encyclopedia
+ * Lazily loads the complete Enemy Encyclopedia and Item Encyclopedia
  * on demand (e.g. when typing a non-empty query in CommandPalette) and merges
  * both catalogs into the global search index with ZERO cold-load bytes.
  *

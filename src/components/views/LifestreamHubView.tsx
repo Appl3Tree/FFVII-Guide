@@ -675,8 +675,8 @@ export function LifestreamHubView({
               }
             />
             <p className="text-xs text-ink-secondary">
-              Gold Chocobo tree, Fort Condor, 4 Huge Materia, 6 Flyers, Gelnika, 23 Shops &amp; 260
-              Items.
+              Gold Chocobo tree, Fort Condor, 4 Huge Materia, 6 Flyers, Gelnika, 23 Shops &amp;{' '}
+              {ITEMS_META.totalEntries} Items.
             </p>
           </button>
 

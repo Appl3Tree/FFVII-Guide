@@ -13,11 +13,11 @@ export interface ItemsMeta {
 }
 
 export const ITEMS_META: ItemsMeta = {
-  totalEntries: 260,
+  totalEntries: 342,
   weaponsCount: 127,
   armorsCount: 32,
   accessoriesCount: 32,
-  consumablesCount: 39,
-  keyItemsCount: 30,
-  missableCount: 48,
+  consumablesCount: 100,
+  keyItemsCount: 51,
+  missableCount: 69,
 };

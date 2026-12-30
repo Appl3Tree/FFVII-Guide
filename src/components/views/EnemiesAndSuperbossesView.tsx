@@ -51,7 +51,7 @@ export function EnemiesAndSuperbossesView({
   const [currentPage, setCurrentPage] = useState(1);
   const handledJumpNonceRef = useRef<number | undefined>(undefined);
 
-  // Lazy load heavy 208-entry enemy encyclopedia on mount (ZERO cold-load bytes!)
+  // Lazy load full enemy encyclopedia on mount (ZERO cold-load bytes!)
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
@@ -322,7 +322,7 @@ export function EnemiesAndSuperbossesView({
                 setCurrentPage(1);
               }}
               placeholder="Search enemy, region, steal, morph, drop, or Enemy Skill..."
-              aria-label="Search 208 enemies and bosses"
+              aria-label={`Search ${ENEMIES_META.totalEntries} enemies and bosses`}
               className="ff7-input py-1.5 pl-8 text-xs"
             />
           </div>
