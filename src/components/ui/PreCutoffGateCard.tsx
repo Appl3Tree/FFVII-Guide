@@ -1,4 +1,5 @@
 import { AlertTriangle, CheckCircle2, ChevronDown, ShieldAlert } from 'lucide-react';
+import { evaluateGate } from '../../data/progressIds';
 import { resolveSpoilerText } from '../../lib/spoiler';
 import type { GateEvaluation, PlaystyleMode, StepPonrGate } from '../../types/guide';
 import { SpoilerText } from '../SpoilerText';
@@ -15,37 +16,16 @@ export interface PreCutoffGateCardProps {
   onToggleChecked: (id: string) => void;
 }
 
-function defaultEvaluateGate(
-  gate: StepPonrGate,
-  checked: Record<string, boolean>,
-): GateEvaluation {
-  const remainingIds: string[] = [];
-  const completedIds: string[] = [];
-  for (const id of gate.requiredCheckIds) {
-    if (checked[id]) {
-      completedIds.push(id);
-    } else {
-      remainingIds.push(id);
-    }
-  }
-  return {
-    gateId: gate.id,
-    remainingIds,
-    completedIds,
-    totalScoped: gate.requiredCheckIds.length,
-    isSafe: remainingIds.length === 0,
-  };
-}
-
 export function PreCutoffGateCard({
   gate,
+  playstyle,
   checked,
   spoilerSafe = true,
   evaluation,
   resolveLabel,
   onToggleChecked,
 }: PreCutoffGateCardProps) {
-  const resolvedEval = evaluation ?? defaultEvaluateGate(gate, checked);
+  const resolvedEval = evaluation ?? evaluateGate(gate, checked, playstyle);
   const { remainingIds, completedIds, isSafe } = resolvedEval;
   const totalScoped = remainingIds.length + completedIds.length;
   const safeToAdvance = isSafe && remainingIds.length === 0;

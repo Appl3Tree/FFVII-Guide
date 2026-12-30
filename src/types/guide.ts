@@ -124,6 +124,7 @@ export interface StepBossInline {
   spoilerName?: string;
   hp: string;
   weaknesses: string;
+  spoilerWeaknesses?: string;
   resistances?: string;
   steal?: string;
   drop?: string;
@@ -131,6 +132,7 @@ export interface StepBossInline {
   enemySkills?: readonly string[];
   recommendedParty?: string;
   tactics: string;
+  spoilerTactics?: string;
   recovery: RecoveryClass;
   missableWarning?: string;
 }
@@ -411,6 +413,7 @@ export interface EnemyEncyclopediaEntry {
   recovery?: RecoveryClass;
   missableNote?: string;
   tactics?: string;
+  spoilerSafeTactics?: string;
 }
 
 export interface AchievementEntry {

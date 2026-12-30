@@ -47,8 +47,6 @@ export function hasOriginAuthArtifactInLocalStorage(): boolean {
       if (
         key &&
         (key.startsWith('firebase:authUser:') ||
-          key.includes(':uid:') ||
-          key.includes(':user:') ||
           (key.endsWith('.cloudSessionHint.v1') &&
             window.localStorage.getItem(key) === '1'))
       ) {
@@ -72,7 +70,7 @@ export async function shouldAutoBootFirebase(): Promise<boolean> {
         const dbs = await indexedDB.databases();
         return dbs.some((db) => db?.name === 'firebaseLocalStorageDb');
       } catch {
-        return true;
+        return false;
       }
     }
     return true;

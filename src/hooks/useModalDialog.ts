@@ -23,6 +23,20 @@ const FOCUSABLE_SELECTOR = [
 
 let openModalCount = 0;
 const modalStack: HTMLElement[] = [];
+let handoffReturnFocus: FocusableDomElement | null = null;
+let handoffClearScheduled = false;
+
+function stashHandoffReturnFocus(el: FocusableDomElement | null) {
+  handoffReturnFocus = el;
+  if (!el || handoffClearScheduled) return;
+  handoffClearScheduled = true;
+  queueMicrotask(() => {
+    handoffClearScheduled = false;
+    if (modalStack.length === 0) {
+      handoffReturnFocus = null;
+    }
+  });
+}
 
 function lockBodyScroll(): () => void {
   if (typeof document === 'undefined') return () => {};
@@ -107,9 +121,17 @@ export function useModalDialog(
     if (!container) return;
     const activeContainer: HTMLElement = container;
 
-    const previousActive = isFocusableDomElement(document.activeElement)
+    const currentActive = isFocusableDomElement(document.activeElement)
       ? document.activeElement
       : null;
+    const inheritedReturn =
+      handoffReturnFocus &&
+      handoffReturnFocus.isConnected &&
+      (!currentActive || currentActive === document.body)
+        ? handoffReturnFocus
+        : null;
+    handoffReturnFocus = null;
+    const previousActive = inheritedReturn ?? currentActive;
 
     modalStack.push(activeContainer);
     const unlockScroll = lockBodyScroll();
@@ -179,7 +201,9 @@ export function useModalDialog(
         if (
           previousActive &&
           previousActive.isConnected &&
-          topRemaining.contains(previousActive)
+          topRemaining.contains(previousActive) &&
+          (!(previousActive instanceof HTMLElement) ||
+            isElementVisibleForFocus(previousActive))
         ) {
           previousActive.focus({ preventScroll: true });
         } else {
@@ -187,7 +211,16 @@ export function useModalDialog(
           (remainingFocusables[0] ?? topRemaining).focus({ preventScroll: true });
         }
       } else if (previousActive && previousActive.isConnected) {
-        previousActive.focus({ preventScroll: true });
+        const canFocusNow =
+          !(previousActive instanceof HTMLElement) ||
+          isElementVisibleForFocus(previousActive);
+        if (canFocusNow) {
+          previousActive.focus({ preventScroll: true });
+        } else {
+          // Preserve pre-modal trigger across modal-to-modal handoffs (e.g. AuthModal -> SyncConflictModal
+          // while header controls are temporarily disabled during conflict resolution).
+          stashHandoffReturnFocus(previousActive);
+        }
       }
     };
   }, [open, containerRef, initialFocusRef]);

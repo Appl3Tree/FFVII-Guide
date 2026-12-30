@@ -1,13 +1,15 @@
-import { useRef, useState } from 'react';
-import { CloudDownload, GitMerge, HardDrive, ShieldAlert } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { CloudDownload, GitMerge, HardDrive, LogOut, ShieldAlert } from 'lucide-react';
 import { useModalDialog } from '../hooks/useModalDialog';
 import type { SyncConflict } from '../types/guide';
 
 export interface SyncConflictModalProps {
   conflict: SyncConflict | null;
+  syncError?: string | null;
   spoilerSafe?: boolean;
   resolveLabel?: (id: string, spoilerSafe: boolean) => string;
   onResolve: (choice: 'local' | 'cloud' | 'merge') => Promise<void>;
+  onSignOut?: () => Promise<void>;
 }
 
 function formatStamp(ts: number): string {
@@ -21,17 +23,37 @@ function formatStamp(ts: number): string {
 
 export function SyncConflictModal({
   conflict,
+  syncError,
   spoilerSafe = true,
   resolveLabel,
   onResolve,
+  onSignOut,
 }: SyncConflictModalProps) {
   const [busy, setBusy] = useState(false);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
+  const mergeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const wasBusyRef = useRef(false);
 
   useModalDialog({
     open: Boolean(conflict),
     containerRef: dialogRef,
   });
+
+  // Restore focus inside the dialog if a resolution attempt fails and re-enables controls
+  useEffect(() => {
+    if (wasBusyRef.current && !busy && conflict) {
+      const target = mergeBtnRef.current ?? dialogRef.current;
+      target?.focus({ preventScroll: true });
+    }
+    wasBusyRef.current = busy;
+  }, [busy, conflict]);
+
+  useEffect(() => {
+    if (!conflict) {
+      setSignOutError(null);
+    }
+  }, [conflict]);
 
   if (!conflict) return null;
 
@@ -41,6 +63,7 @@ export function SyncConflictModal({
     resolveLabel ? resolveLabel(id, spoilerSafe) : id.replace(/[-_]+/g, ' ');
 
   async function choose(choice: 'local' | 'cloud' | 'merge') {
+    setSignOutError(null);
     setBusy(true);
     try {
       await onResolve(choice);
@@ -48,6 +71,23 @@ export function SyncConflictModal({
       setBusy(false);
     }
   }
+
+  async function handleSignOutOffline() {
+    if (!onSignOut) return;
+    setSignOutError(null);
+    setBusy(true);
+    try {
+      await onSignOut();
+    } catch (err) {
+      setSignOutError(
+        err instanceof Error ? err.message : 'Unable to sign out right now.',
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const displayedError = signOutError ?? syncError;
 
   return (
     <div
@@ -120,8 +160,18 @@ export function SyncConflictModal({
             </div>
           </div>
 
+          {displayedError && (
+            <p
+              role="alert"
+              className="rounded-md border border-rose-700/60 bg-rose-600/15 px-3 py-2 text-xs font-semibold text-rose-950 dark:border-rose-400/60 dark:text-rose-100"
+            >
+              {displayedError}
+            </p>
+          )}
+
           <div className="flex flex-col gap-2 pt-1 sm:flex-row">
             <button
+              ref={mergeBtnRef}
               type="button"
               disabled={busy}
               onClick={() => choose('merge')}
@@ -149,6 +199,20 @@ export function SyncConflictModal({
               <span>Use Cloud</span>
             </button>
           </div>
+
+          {onSignOut && (
+            <div className="border-t pt-3 ff7-divider">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={handleSignOutOffline}
+                className="ff7-btn w-full text-xs"
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                <span>Sign Out &amp; Continue Offline (Keeps Local Progress)</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -16,6 +16,7 @@ import {
   isSafeCheckedKey,
   loadLocalState,
   MAX_CHECKED_KEYS,
+  readLocalState,
   sanitizeNotes,
   sanitizePreferences,
   sanitizeState,
@@ -88,6 +89,31 @@ export function buildResetGuideState(
     notes: prev.notes,
     updatedAt: now,
   });
+}
+
+export function isExpectedSessionUid(
+  expectedUid: string | null,
+  activeUid: string | null,
+): boolean {
+  return expectedUid === activeUid;
+}
+
+export function readCrossTabGuideState(
+  event: Pick<StorageEvent, 'key' | 'newValue'>,
+  persistUid: string | null,
+  activeUid: string | null,
+): GuideState | null {
+  const targetKey = getScopedStorageKey(persistUid);
+  const isMatchingGuestFallback =
+    persistUid === null && event.key === STORAGE_KEY;
+  if (event.key !== targetKey && !isMatchingGuestFallback) {
+    return null;
+  }
+  if (activeUid === null) return loadLocalState(persistUid);
+
+  // A deleted cache is not an empty save. An earlier write event may also arrive after
+  // sign-out cleanup removed the key; in both cases leave state to the auth transition.
+  return event.newValue === null ? null : readLocalState(persistUid);
 }
 
 function parseCloudDoc(data: DocumentData | undefined): GuideState {
@@ -187,8 +213,8 @@ export function useGuideProgress(): {
   setManyChecked: (ids: readonly string[], value: boolean) => void;
   updatePreferences: (patch: Partial<GuidePreferences>) => void;
   updateNotes: (notes: string) => void;
-  replaceState: (next: GuideState) => void;
-  resetProgress: () => void;
+  replaceState: (next: GuideState, expectedUid: string | null) => boolean;
+  resetProgress: (expectedUid: string | null) => boolean;
   resolveConflict: (choice: 'local' | 'cloud' | 'merge') => Promise<void>;
   signInWithGoogle: () => Promise<void>;
   signInWithEmail: (email: string, password: string) => Promise<void>;
@@ -512,6 +538,18 @@ export function useGuideProgress(): {
     const gen = authGenRef.current;
     if (uid && cloudReadyRef.current && conflictRef.current === null) {
       await flushCloudWrite(uid, gen).catch(() => undefined);
+      if (gen === authGenRef.current && activeUidRef.current === uid) {
+        const syncedCleanly =
+          (lastSyncedHashRef.current !== null &&
+            hashState(stateRef.current) === lastSyncedHashRef.current) ||
+          (lastSyncedHashRef.current === null &&
+            !hasMeaningfulProgress(stateRef.current) &&
+            !progressDirtyBeforeCloudLoadRef.current &&
+            !prefDirtyBeforeCloudLoadRef.current);
+        if (syncedCleanly) {
+          clearLocalState(uid);
+        }
+      }
     }
   }, [clearDebounceTimer, flushCloudWrite]);
 
@@ -548,14 +586,12 @@ export function useGuideProgress(): {
     }
 
     const onStorage = (event: StorageEvent) => {
-      const targetKey = getScopedStorageKey(persistUidRef.current);
-      const isMatchingGuestFallback =
-        persistUidRef.current === null && event.key === STORAGE_KEY;
-      if (event.key !== targetKey && !isMatchingGuestFallback) {
-        return;
-      }
-      const reloaded = loadLocalState(persistUidRef.current);
-      if (!statesDiffer(stateRef.current, reloaded)) return;
+      const reloaded = readCrossTabGuideState(
+        event,
+        persistUidRef.current,
+        activeUidRef.current,
+      );
+      if (!reloaded || !statesDiffer(stateRef.current, reloaded)) return;
       stateRef.current = reloaded;
       setState(reloaded);
     };
@@ -668,21 +704,32 @@ export function useGuideProgress(): {
   );
 
   const replaceState = useCallback(
-    (next: GuideState) => {
+    (next: GuideState, expectedUid: string | null): boolean => {
+      if (!isExpectedSessionUid(expectedUid, activeUidRef.current)) {
+        return false;
+      }
       const clean = sanitizeState(next);
       commitLocalState({
         ...clean,
         updatedAt: Date.now(),
       });
+      return true;
     },
     [commitLocalState],
   );
 
-  const resetProgress = useCallback(() => {
-    const prev = stateRef.current;
-    setResetNonce((prevNonce) => prevNonce + 1);
-    commitLocalState(buildResetGuideState(prev));
-  }, [commitLocalState]);
+  const resetProgress = useCallback(
+    (expectedUid: string | null): boolean => {
+      if (!isExpectedSessionUid(expectedUid, activeUidRef.current)) {
+        return false;
+      }
+      const prev = stateRef.current;
+      setResetNonce((prevNonce) => prevNonce + 1);
+      commitLocalState(buildResetGuideState(prev));
+      return true;
+    },
+    [commitLocalState],
+  );
 
   const resolveConflict = useCallback(
     async (choice: 'local' | 'cloud' | 'merge'): Promise<void> => {

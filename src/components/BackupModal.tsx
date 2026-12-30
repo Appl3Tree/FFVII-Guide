@@ -16,9 +16,9 @@ export interface BackupModalProps {
   sessionUid: string | null;
   state: GuideState;
   onClose: () => void;
-  onReplaceState: (next: GuideState) => void;
+  onReplaceState: (next: GuideState, expectedUid: string | null) => boolean;
   onUpdateNotes: (notes: string) => void;
-  onResetProgress: () => void;
+  onResetProgress: (expectedUid: string | null) => boolean;
 }
 
 export function BackupModal({
@@ -134,13 +134,20 @@ export function BackupModal({
     }
   }
 
-  function applyBackup(raw: string) {
+  function applyBackup(raw: string, expectedUid: string | null = sessionUidRef.current) {
     const parsed = parseBackupJson(raw);
     if (!parsed.ok) {
       setFeedback({ kind: 'err', text: parsed.error });
       return;
     }
-    onReplaceState(parsed.state);
+    const applied = onReplaceState(parsed.state, expectedUid);
+    if (!applied) {
+      setFeedback({
+        kind: 'err',
+        text: 'Backup restore cancelled because the active account session changed. Please retry.',
+      });
+      return;
+    }
     setImportText('');
     setFeedback({
       kind: 'ok',
@@ -186,7 +193,7 @@ export function BackupModal({
         return;
       }
       if (typeof reader.result === 'string') {
-        applyBackup(reader.result);
+        applyBackup(reader.result, startedUid);
       }
     };
     reader.onerror = () => {
@@ -336,8 +343,15 @@ export function BackupModal({
                 <button
                   type="button"
                   onClick={() => {
-                    onResetProgress();
+                    const applied = onResetProgress(sessionUidRef.current);
                     setConfirmReset(false);
+                    if (!applied) {
+                      setFeedback({
+                        kind: 'err',
+                        text: 'Checklist reset cancelled because the active account session changed. Please retry.',
+                      });
+                      return;
+                    }
                     setFeedback({ kind: 'ok', text: 'Checklist progress cleared.' });
                   }}
                   className="ff7-btn-danger text-xs"

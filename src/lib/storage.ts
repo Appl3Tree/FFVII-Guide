@@ -16,10 +16,10 @@ export const GUIDE_SLUG_ID = 'ff7' as const;
 export const SCHEMA_VERSION = 2 as const;
 const MAX_KEY_LENGTH = 64;
 
-const FORBIDDEN_KEYS: Readonly<Record<string, true>> = Object.assign(
+export const FORBIDDEN_KEYS: Readonly<Record<string, true>> = Object.assign(
   Object.create(null) as Record<string, true>,
   {
-    __proto__: true,
+    ['__proto__']: true,
     constructor: true,
     prototype: true,
   },
@@ -235,9 +235,9 @@ export function clearLocalState(uid?: string | null): void {
   }
 }
 
-export function loadLocalState(uid?: string | null): GuideState {
+export function readLocalState(uid?: string | null): GuideState | null {
   const storage = getSafeLocalStorage();
-  if (!storage) return createDefaultState();
+  if (!storage) return null;
 
   const trimmedUid = typeof uid === 'string' ? uid.trim() : '';
   const scopedKey = getScopedStorageKey(trimmedUid || null);
@@ -253,10 +253,14 @@ export function loadLocalState(uid?: string | null): GuideState {
         return sanitizeState(JSON.parse(legacyRaw));
       }
     }
-    return createDefaultState();
+    return null;
   } catch {
-    return createDefaultState();
+    return null;
   }
+}
+
+export function loadLocalState(uid?: string | null): GuideState {
+  return readLocalState(uid) ?? createDefaultState();
 }
 
 export function saveLocalState(state: GuideState, uid?: string | null): void {

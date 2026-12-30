@@ -73,10 +73,24 @@ export function AuthModal({
   });
 
   useEffect(() => {
-    if (!open) return;
     setNotice(null);
     setLocalError(null);
+    if (!open) {
+      setEmail('');
+      setPassword('');
+    }
   }, [open]);
+
+  useEffect(() => {
+    setPassword('');
+    setLocalError(null);
+    setNotice(null);
+  }, [mode]);
+
+  useEffect(() => {
+    setEmail('');
+    setPassword('');
+  }, [user]);
 
   function handleTabKeyDown(e: KeyboardEvent<HTMLButtonElement>, idx: number) {
     let nextIdx: number | null = null;
@@ -142,9 +156,12 @@ export function AuthModal({
   async function handleGoogle() {
     setLocalError(null);
     setNotice(null);
+    setPassword('');
     setBusy(true);
     try {
       await onSignInGoogle();
+      setEmail('');
+      setPassword('');
       setNotice('Connected with Google.');
     } catch (err) {
       setLocalError(err instanceof Error ? err.message : 'Google sign-in did not complete.');
@@ -156,10 +173,14 @@ export function AuthModal({
   async function handleSignOut() {
     setLocalError(null);
     setNotice(null);
+    setEmail('');
+    setPassword('');
     setBusy(true);
     try {
       await onSignOut();
-      setNotice('Signed out. Progress remains saved locally in this browser.');
+      setEmail('');
+      setPassword('');
+      setNotice('Signed out. Guest progress remains saved locally in this browser.');
     } catch (err) {
       setLocalError(err instanceof Error ? err.message : 'Unable to sign out.');
     } finally {
@@ -221,7 +242,7 @@ export function AuthModal({
               <div className="ff7-panel space-y-1.5 p-3.5 text-sm">
                 <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300">
                   <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="font-semibold">Connected Account (Shared Suite SSO)</span>
+                  <span className="font-semibold">Connected FF-Guides Account</span>
                 </div>
                 <p className="font-mono text-xs text-ink">
                   {user.email ?? user.displayName ?? user.uid}

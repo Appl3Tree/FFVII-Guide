@@ -11,6 +11,8 @@ export interface CheckBoxRowProps {
   badge?: ReactNode;
   monoTag?: string;
   compact?: boolean;
+  disabled?: boolean;
+  disabledReason?: string;
   className?: string;
 }
 
@@ -23,6 +25,8 @@ export function CheckBoxRow({
   badge,
   monoTag,
   compact = false,
+  disabled = false,
+  disabledReason,
   className = '',
 }: CheckBoxRowProps) {
   const labelId = `${id}-label`;
@@ -33,31 +37,41 @@ export function CheckBoxRow({
 
   return (
     <div
+      title={disabled ? disabledReason : undefined}
       onClick={(e) => {
+        if (disabled) return;
         const target = e.target as HTMLElement | null;
         if (target?.closest('button, a, input, label, select, textarea, summary')) {
           return;
         }
         onToggle();
       }}
-      className={`group flex cursor-pointer items-start gap-3 rounded-md border transition-colors ${
-        compact ? 'px-2.5 py-2' : 'px-3 py-2.5'
-      } ${
+      className={`group flex items-start gap-3 rounded-md border transition-colors ${
+        disabled ? 'cursor-not-allowed opacity-85' : 'cursor-pointer'
+      } ${compact ? 'px-2.5 py-2' : 'px-3 py-2.5'} ${
         checked
-          ? 'border-emerald-700/60 bg-emerald-500/12 dark:border-emerald-400/55 dark:bg-emerald-500/18'
-          : 'ff7-panel hover:border-blue-900/70 dark:hover:border-emerald-300/75'
+          ? 'border-emerald-700 bg-emerald-500/15 dark:border-emerald-400/55 dark:bg-emerald-500/20'
+          : disabled
+            ? 'ff7-ponr-card'
+            : 'ff7-panel hover:border-blue-900/70 dark:hover:border-emerald-300/75'
       } ${className}`}
     >
       <label
         htmlFor={id}
-        className="relative mt-0.5 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center"
+        className={`relative mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center ${
+          disabled ? 'cursor-not-allowed' : 'cursor-pointer'
+        }`}
       >
         <input
           id={id}
           type="checkbox"
           checked={checked}
-          onChange={onToggle}
+          disabled={disabled}
+          onChange={() => {
+            if (!disabled) onToggle();
+          }}
           aria-labelledby={labelId}
+          aria-description={disabled ? disabledReason : undefined}
           className="peer sr-only"
         />
         <span
@@ -65,7 +79,9 @@ export function CheckBoxRow({
           className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-slate-900 peer-focus-visible:ring-offset-1 dark:peer-focus-visible:ring-emerald-300 ${
             checked
               ? 'border-emerald-700 bg-emerald-700 text-white dark:border-emerald-400 dark:bg-emerald-400 dark:text-slate-950'
-              : 'border-slate-700 bg-white dark:border-blue-200/80 dark:bg-slate-950'
+              : disabled
+                ? 'border-rose-700 bg-rose-100 dark:border-rose-400 dark:bg-rose-950'
+                : 'border-slate-700 bg-white dark:border-blue-200/80 dark:bg-slate-950'
           }`}
         >
           {checked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -95,6 +111,9 @@ export function CheckBoxRow({
           <div className="mt-0.5 text-xs leading-relaxed text-ink-secondary dark:text-blue-100/90">
             {subtitle}
           </div>
+        )}
+        {disabled && disabledReason && (
+          <p className="mt-1 text-xs font-semibold text-meteor">{disabledReason}</p>
         )}
       </div>
     </div>

@@ -11,6 +11,7 @@ export interface CommandPaletteProps {
   onClose: () => void;
   onSelect: (item: SearchDocument) => void;
   searchFn?: (query: string, spoilerSafe: boolean, limit: number) => SearchDocument[];
+  onEnsureFullCatalog?: () => Promise<void>;
 }
 
 const KIND_LABELS: Record<SearchDocument['kind'], string> = {
@@ -34,19 +35,66 @@ export function CommandPalette({
   onClose,
   onSelect,
   searchFn,
+  onEnsureFullCatalog,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [catalogVersion, setCatalogVersion] = useState(0);
+  const [indexingCatalogs, setIndexingCatalogs] = useState(false);
+  const catalogLoadedRef = useRef(false);
+  const catalogInFlightRef = useRef(false);
+  const catalogAttemptedThisOpenRef = useRef(false);
+  const mountedRef = useRef(true);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const optionRefs = useRef<(HTMLLIElement | null)[]>([]);
   const listboxId = useId();
 
-  const results = useMemo(
-    () => (searchFn ? searchFn(deferredQuery, spoilerSafe, 24) : EMPTY_RESULTS),
-    [searchFn, deferredQuery, spoilerSafe],
-  );
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) {
+      catalogAttemptedThisOpenRef.current = false;
+      return;
+    }
+    if (
+      !onEnsureFullCatalog ||
+      deferredQuery.trim().length === 0 ||
+      catalogLoadedRef.current ||
+      catalogInFlightRef.current ||
+      catalogAttemptedThisOpenRef.current
+    ) {
+      return;
+    }
+    catalogAttemptedThisOpenRef.current = true;
+    catalogInFlightRef.current = true;
+    setIndexingCatalogs(true);
+    void Promise.resolve(onEnsureFullCatalog())
+      .then(() => {
+        catalogLoadedRef.current = true;
+      })
+      .catch(() => {
+        // Leave catalogLoadedRef false so reopening the palette retries cleanly
+      })
+      .finally(() => {
+        catalogInFlightRef.current = false;
+        if (mountedRef.current) {
+          setIndexingCatalogs(false);
+          setCatalogVersion((v) => v + 1);
+        }
+      });
+  }, [open, deferredQuery, onEnsureFullCatalog]);
+
+  const results = useMemo(() => {
+    void catalogVersion;
+    return searchFn ? searchFn(deferredQuery, spoilerSafe, 24) : EMPTY_RESULTS;
+  }, [searchFn, deferredQuery, spoilerSafe, catalogVersion]);
 
   const safeIndex = results.length === 0 ? -1 : Math.min(selectedIndex, results.length - 1);
   const activeOptionId = safeIndex >= 0 ? `${listboxId}-opt-${safeIndex}` : undefined;
@@ -134,10 +182,12 @@ export function CommandPalette({
         </div>
 
         <div className="flex items-center justify-between border-b ff7-divider px-4 py-2 text-xs text-ink-muted">
-          <span>
-            {deferredQuery.trim()
-              ? `${results.length} matching entries`
-              : 'Quick jumps across Walkthrough, 83 Materia & 24 Enemy Skills, Party & Date, Sidequests, Enemies & Items, and Trophies'}
+          <span role="status" aria-live="polite">
+            {indexingCatalogs
+              ? 'Indexing full 468-entry enemy & item catalogs...'
+              : deferredQuery.trim()
+                ? `${results.length} matching entries`
+                : 'Quick jumps across Walkthrough, 83 Materia & 24 Enemy Skills, Party & Date, Sidequests, Enemies & Items, and Trophies'}
           </span>
           <span className="hidden font-mono sm:inline">↑↓ Navigate · Enter Jump · Esc Close</span>
         </div>
@@ -145,11 +195,17 @@ export function CommandPalette({
         <div className="overflow-y-auto p-2">
           {results.length === 0 && (
             <p role="status" className="px-4 py-10 text-center text-sm text-ink-muted">
-              No guide entries matched &ldquo;{deferredQuery}&rdquo;. Try searching{' '}
-              <span className="font-mono">Trine</span>,{' '}
-              <span className="font-mono">Pandora&apos;s Box</span>,{' '}
-              <span className="font-mono">Gold Chocobo</span>, or{' '}
-              <span className="font-mono">Missing Score</span>.
+              {indexingCatalogs ? (
+                'Indexing full 468-entry enemy & item catalogs...'
+              ) : (
+                <>
+                  No guide entries matched &ldquo;{deferredQuery}&rdquo;. Try searching{' '}
+                  <span className="font-mono">Trine</span>,{' '}
+                  <span className="font-mono">Pandora&apos;s Box</span>,{' '}
+                  <span className="font-mono">Gold Chocobo</span>, or{' '}
+                  <span className="font-mono">Missing Score</span>.
+                </>
+              )}
             </p>
           )}
           <ul
