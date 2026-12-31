@@ -379,7 +379,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Barret · Gun-Arm",
     "stats": "ATK +98 · Hit 108% · MAG +49 · 8 linked (4 pairs) · No AP growth",
     "cost": "Not sold (Disc 2 Sister Ray)",
-    "effect": "Barret’s Ultimate Weapon (Long Range)! Power = [BasePower × (Total Slotted AP / 10,000) / 16] + 1. Loaded with 8× mastered Knights of the Round (4M AP), triggers 32-bit damage overflow to 1-shot superbosses!",
+    "effect": "Barret’s long-range ultimate weapon. Power = [Base Power × (Total AP on Equipped Materia / 10,000) / 16] + 1. With eight mastered Knights of the Round (4,000,000 AP), a damage glitch can defeat even the hardest bosses in one hit.",
     "sources": "Chest on the Sister Ray stairwell right before Hojo during the Disc 2 Midgar Raid (Barret MUST be in active party!).",
     "recovery": "permanent-missable",
     "cutoffNote": "PERMANENTLY MISSABLE! Chest on Sister Ray stairs ONLY spawns if Barret is in your active 3-person party during the Disc 2 Midgar Raid!",
@@ -1312,7 +1312,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Vincent · Gun",
     "stats": "ATK +99 · Hit 115% · MAG +34 · 8 linked (4 pairs) · No AP growth",
     "cost": "Not sold (Lucrecia’s Cave)",
-    "effect": "Vincent’s Ultimate Weapon (Long Range)! Power = [BasePower × (10 + LifetimeKills / 128)] / 16. KILL-OVERFLOW GLITCH: At massive kill counts (or lower w/ Hero Drinks/Berserk), overflows 32-bit int to 1-shot ANY superboss! Zero AP growth.",
+    "effect": "Vincent’s long-range ultimate weapon. Power = [Base Power × (10 + Enemies Vincent Has Defeated / 128)] / 16. With enough kills, a damage glitch can defeat any boss in one hit. Hero Drinks or Berserk lower the number of kills needed. Gives no AP.",
     "sources": "Lucrecia’s Crystal Cave second visit (Submarine or Green/Black/Gold Chocobo; view scene, fight ~10 battles, return).",
     "recovery": "revisitable",
     "checkId": "uwpn-death-penalty"
@@ -2698,7 +2698,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "Permanent STR +1",
     "cost": "Not sold (Morph / Reward)",
     "effect": "Permanently increases one character’s Strength by +1 (up to 255).",
-    "sources": "Morph Unknown (Sunken Gelnika Research Room — #1 farm w/ Yuffie Conformer!), Heavy Tank (Gongaga), or Screamer (Mt. Nibel); Lifeform-HOJO N drop; Turtle’s Paradise reward.",
+    "sources": "Morph Heavy Tank in Gongaga (the earliest reliable enemy for this), Screamer on Mt. Nibel, or Unknown in Sunken Gelnika’s Research Room (fastest with Yuffie’s Conformer). Also drops from Lifeform-HOJO N and comes as a reward from Turtle’s Paradise.",
     "enemyIds": [
       "enemy-unknown",
       "enemy-heavy-tank",
@@ -3294,7 +3294,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Battle Item",
     "stats": "1,600 Base Damage (All Enemies)",
     "cost": "500 BP (Battle Square) or Steal/Morph",
-    "effect": "Deals ~1,600 non-elemental Shoot-type explosive damage to all enemies—strong Disc 1/2 boss nuke (carry for Materia-less Wutai fights!).",
+    "effect": "Deals about 1,600 non-elemental Shoot damage to all enemies. Useful against Disc 1 and 2 bosses, especially when you are without Materia in Wutai.",
     "sources": "Steal (12.7%) from Bomb (Mt. Corel); Steal/Drop/Morph Grenade (Whirlwind Maze); Battle Square prize (500 BP post-Highwind).",
     "enemyIds": [
       "enemy-bomb",

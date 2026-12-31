@@ -11,27 +11,27 @@ const RECOVERY_CONFIG: Record<
   { label: string; shortLabel: string; hint: string; className: string }
 > = {
   'permanent-missable': {
-    label: 'Permanent Missable',
+    label: 'Permanently Missable',
     shortLabel: 'Missable',
-    hint: 'Locked out forever after its one-time dungeon, story boss, shop upgrade, or cutoff closes.',
+    hint: 'You cannot get this after its last chance passes.',
     className: 'recovery-permanent-missable',
   },
   'conditional-missable': {
-    label: 'Conditional Missable',
-    shortLabel: 'Conditional',
-    hint: 'Can be permanently lost under specific conditions (e.g., full 200-slot Materia inventory, missing prerequisite item, or failing a Huge Materia quest).',
+    label: 'Can Be Missed',
+    shortLabel: 'Can Be Missed',
+    hint: 'Check the instructions for what can make you miss this.',
     className: 'recovery-conditional-missable',
   },
   revisitable: {
     label: 'Revisitable',
     shortLabel: 'Revisitable',
-    hint: 'Accessible later in the run right up to the Northern Cave final descent.',
+    hint: 'You can come back for this later.',
     className: 'recovery-revisitable',
   },
   automatic: {
-    label: 'Story / Automatic',
+    label: 'From the Story',
     shortLabel: 'Automatic',
-    hint: 'Awarded automatically through mandatory story progression.',
+    hint: 'You get this as part of the story.',
     className: 'recovery-automatic',
   },
 };

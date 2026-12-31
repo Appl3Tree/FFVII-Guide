@@ -173,9 +173,9 @@ export function EnemiesAndSuperbossesView({
                 Enemies, Story Bosses &amp; Weapon Superbosses ({ENEMIES_META.totalEntries})
               </h1>
               <p className="text-xs text-blue-100">
-                Disc 1–3 Regional Field Guide · {ENEMIES_META.bossCount} Bosses ·{' '}
+                Enemies across Discs 1–3 · {ENEMIES_META.bossCount} Bosses ·{' '}
                 {ENEMIES_META.superbossCount} Weapon Superbosses ·{' '}
-                {ENEMIES_META.enemySkillLearnerCount} E.Skill Learners
+                {ENEMIES_META.enemySkillLearnerCount} Enemy Skill Sources
               </p>
             </div>
           </div>
@@ -271,7 +271,7 @@ export function EnemiesAndSuperbossesView({
               ['all', `All ${ENEMIES_META.totalEntries}`],
               ['boss', `Story Bosses (${ENEMIES_META.bossCount})`],
               ['superboss', `Superbosses (${ENEMIES_META.superbossCount})`],
-              ['eskill', `E.Skill Learners (${ENEMIES_META.enemySkillLearnerCount})`],
+              ['eskill', `Enemy Skill Sources (${ENEMIES_META.enemySkillLearnerCount})`],
               ['missable-steal', `Missable Steals (${ENEMIES_META.missableStealCount})`],
               ['source-morph', `Source Morphs (${ENEMIES_META.sourceMorphCount})`],
             ] as const
@@ -346,8 +346,7 @@ export function EnemiesAndSuperbossesView({
             aria-hidden="true"
           />
           <p className="font-semibold text-ink">
-            Could not load the {ENEMIES_META.totalEntries}-entry Enemies, Bosses &amp; Superbosses
-            Field Guide. Check your connection and retry.
+            Could not load the enemy list. Check your connection and try again.
           </p>
           <button
             type="button"
@@ -360,8 +359,7 @@ export function EnemiesAndSuperbossesView({
         </div>
       ) : loading || !enemies ? (
         <div className="ff7-window p-6 text-center text-sm text-ink-secondary">
-          Loading {ENEMIES_META.totalEntries}-entry Enemies, Bosses &amp; Superbosses Field
-          Guide...
+          Loading enemies...
         </div>
       ) : (
         <>

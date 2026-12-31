@@ -318,7 +318,7 @@ export default function App() {
       : 'All 26 Walkthrough Stops Cleared';
     const nextCutoff = nextGate
       ? `${nextGate.title} (${nextGate.remaining} remaining)`
-      : 'All 12 Cutoff Gates Cleared';
+      : 'All 12 Cutoff Checklists Complete';
     publishTelemetry(currentLabel, nextCutoff);
   }, [currentStep, nextGate, publishTelemetry]);
 
@@ -342,7 +342,7 @@ export default function App() {
     return [
       { id: 'hub', label: 'Lifestream Hub', badge: `${playstyleSummary.percent}%` },
       { id: 'walkthrough', label: 'Walkthrough', badge: `${stepsDone}/${orderedSteps.length}` },
-      { id: 'materia', label: 'Materia & E.Skills', badge: `${matDone + esDone}/107` },
+      { id: 'materia', label: 'Materia & Enemy Skills', badge: `${matDone + esDone}/107` },
       { id: 'party', label: 'Party & Date', badge: `${heroesDone}/${PARTY_CHARACTERS.length}` },
       {
         id: 'sidequests',
@@ -394,12 +394,12 @@ export default function App() {
   );
 
   const syncBadgeLabel = useMemo(() => {
-    if (!firebaseEnabled) return 'Local';
-    if (syncStatus === 'conflict') return 'Conflict';
+    if (!firebaseEnabled) return 'Saved on This Device';
+    if (syncStatus === 'conflict') return 'Choose a Save';
     if (syncStatus === 'syncing') return 'Syncing';
     if (syncStatus === 'synced' && user) return 'Synced';
-    if (syncStatus === 'error') return 'Error';
-    return 'Cloud Sync';
+    if (syncStatus === 'error') return 'Could Not Sync';
+    return 'Cloud Account';
   }, [firebaseEnabled, syncStatus, user]);
 
   function renderNavIcon(id: ViewId) {
@@ -430,7 +430,7 @@ export default function App() {
             htmlFor={`${idPrefix}-playstyle`}
             className="block font-display text-[11px] font-bold uppercase tracking-widest text-mako"
           >
-            Playstyle Scope
+            Playstyle
           </label>
           <select
             id={`${idPrefix}-playstyle`}
@@ -470,10 +470,9 @@ export default function App() {
         </div>
       </div>
 
-      {/* 7-View Command Ledger */}
       <nav aria-label="Guide sections" className="border-t ff7-divider p-2.5">
         <p className="px-2 pb-2 font-display text-[11px] font-bold uppercase tracking-widest text-mako">
-          Midgar Mako Ledger
+          Guide Sections
         </p>
         <ul className="space-y-1">
           {navItems.map((item) => {
@@ -524,7 +523,7 @@ export default function App() {
                   aria-hidden="true"
                 />
               )}
-              <span>Next Cutoff Gate</span>
+              <span>Next Cutoff</span>
             </p>
             <p className="leading-snug text-ink-secondary">
               Stop #{String(nextGate.stepOrder).padStart(2, '0')}: {nextGate.title}
@@ -536,7 +535,7 @@ export default function App() {
               }
               className="ff7-btn-danger w-full py-1.5 text-xs"
             >
-              Jump ({nextGate.remaining} Remaining)
+              View Checklist ({nextGate.remaining} left)
             </button>
           </div>
         ) : (
@@ -545,7 +544,7 @@ export default function App() {
               className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300"
               aria-hidden="true"
             />
-            <span className="font-semibold">All 12 Cutoff Gates Cleared</span>
+            <span className="font-semibold">All 12 Cutoff Checklists Complete</span>
           </div>
         )}
       </div>
@@ -585,10 +584,10 @@ export default function App() {
             <a
               href={PORTAL_HUB_URL}
               className="ff7-rail-btn"
-              title="Return to FF-Guides Portal Hub"
+              title="Return to FF-Guides"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Portal Hub</span>
+              <span className="hidden sm:inline">All Guides</span>
             </a>
 
             <button
@@ -615,7 +614,7 @@ export default function App() {
               disabled={Boolean(conflict)}
               onClick={openSearchModal}
               className="ff7-rail-btn"
-              title="Open Command Palette (Ctrl+K)"
+              title="Search the guide (Ctrl+K)"
             >
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
@@ -631,8 +630,8 @@ export default function App() {
               className={`ff7-rail-btn ${spoilerSafe ? 'ff7-rail-btn-active' : ''}`}
               title={
                 spoilerSafe
-                  ? 'Spoiler-Safe Mode ON (story twists redacted)'
-                  : 'Spoiler-Safe Mode OFF (full plot names shown)'
+                  ? 'Story spoilers are hidden'
+                  : 'Story spoilers are shown'
               }
             >
               {spoilerSafe ? (
@@ -653,13 +652,13 @@ export default function App() {
               className="ff7-rail-btn"
               aria-label={
                 theme === 'dark'
-                  ? 'Switch to Cosmo Canyon Parchment light theme'
-                  : 'Switch to Midgar Mako Terminal dark theme'
+                  ? 'Switch to light theme'
+                  : 'Switch to dark theme'
               }
               title={
                 theme === 'dark'
-                  ? 'Switch to Cosmo Canyon Parchment (Light)'
-                  : 'Switch to Midgar Mako Terminal (Dark)'
+                  ? 'Switch to light theme'
+                  : 'Switch to dark theme'
               }
             >
               {theme === 'dark' ? (
@@ -677,7 +676,7 @@ export default function App() {
               disabled={Boolean(conflict)}
               onClick={openBackupModal}
               className="ff7-rail-btn"
-              title="Backup, Restore JSON, Notes & Reset"
+              title="Save or load a backup, edit notes, or reset the checklist"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Backup</span>
@@ -690,7 +689,7 @@ export default function App() {
               className={`ff7-rail-btn ${
                 syncStatus === 'synced' && user ? 'ff7-rail-btn-active' : ''
               }`}
-              title="Cloud & Local Sync Settings"
+              title="Cloud account and saved progress"
             >
               {firebaseEnabled && user ? (
                 <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
@@ -836,7 +835,7 @@ export default function App() {
               <div className="flex items-center gap-2">
                 <MeteorBusterCrest className="h-7 w-7" />
                 <span className="font-display text-base font-bold text-ink">
-                  Midgar Mako Menu
+                  Guide Menu
                 </span>
               </div>
               <button

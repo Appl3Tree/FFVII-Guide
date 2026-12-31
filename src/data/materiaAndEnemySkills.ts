@@ -274,7 +274,7 @@ export const MATERIA_CATALOG: readonly MateriaEntry[] = [
     acquisition: 'Sold in Rocket Town (Disc 1) and Mideel (10,000 Gil).',
     recovery: 'revisitable',
     disc: 'disc-1',
-    notes: 'Often overlooked as the 21st standard Magic Materia—required for Master Magic synthesis.',
+    notes: 'Exit is one of the 21 standard Magic Materia you need to master for Master Magic.',
     checkId: 'mat-exit',
   },
   {
@@ -512,7 +512,7 @@ export const MATERIA_CATALOG: readonly MateriaEntry[] = [
     apLevels: [0, 20000, 40000, 60000, 100000],
     maxAp: 100000,
     statMods: 'None',
-    abilities: ['Counter w/ linked Command: 30%', '40%', '60%', '80%', '100%'],
+    abilities: ['Counter with the linked command: 30%', '40%', '60%', '80%', '100%'],
     acquisition:
       'Northern Cave (Left → Upper swamp path); Yuffie also gives a duplicate if sent Left → Upper.',
     recovery: 'revisitable',
@@ -527,7 +527,7 @@ export const MATERIA_CATALOG: readonly MateriaEntry[] = [
     apLevels: [0, 40000, 80000, 160000, 300000],
     maxAp: 300000,
     statMods: 'None',
-    abilities: ['Counter w/ linked Magic or Summon: 20–30%', '40%', '60%', '80%', '100%'],
+    abilities: ['Counter with the linked spell or summon: 20–30% at Lv. 1', '40%', '60%', '80%', '100%'],
     acquisition:
       'Hidden in a glowing wall inside Northern Cave (Left → Lower path); also repeatable as an S-Class Chocobo Racing prize.',
     recovery: 'revisitable',
@@ -757,11 +757,11 @@ export const MATERIA_CATALOG: readonly MateriaEntry[] = [
     statMods: 'None',
     abilities: ['W-Item (use two items per turn; enables battle-item duplication glitch)'],
     acquisition:
-      'Far southern end of the Sector 8 Winding Tunnel during the Disc 2 Midgar Raid (Bone Village dig fallback if missed).',
+      'At the far south end of the Sector 8 Winding Tunnel during the Disc 2 Midgar Raid. If you miss it, try digging in Bone Village later.',
     recovery: 'conditional-missable',
-    cutoffNote: 'Grab it during the Disc 2 Midgar Raid so you never rely on Bone Village RNG.',
+    cutoffNote: 'Pick it up in Midgar to be sure you get it.',
     disc: 'disc-2',
-    notes: 'W-Item duplication trick (confirm 1st item → select 2nd item → cancel) remains active on PS4/Xbox/Switch/Steam HD ports.',
+    notes: 'The W-Item duplication trick still works on PS4, Xbox, Switch, and Steam HD. Confirm the first item, select a second item, and cancel the second selection.',
     checkId: 'mat-w-item',
   },
   {
@@ -777,7 +777,7 @@ export const MATERIA_CATALOG: readonly MateriaEntry[] = [
     recovery: 'conditional-missable',
     cutoffNote: 'Copy #1 in Shinra HQ 68F is permanently missable; copies #2–#4 remain revisitable.',
     disc: 'disc-1',
-    notes: 'Does not gain AP; track all 24 learned skills in the Enemy Skills tab.',
+    notes: 'Does not gain AP. Equip it and finish a battle after an enemy uses a learnable move on the wearer.',
     checkId: 'mat-enemy-skill',
   },
   {
@@ -823,7 +823,7 @@ export const MATERIA_CATALOG: readonly MateriaEntry[] = [
     statMods: 'None',
     abilities: ['Physical counterattack: 30%', '40%', '60%', '80%', '100%'],
     acquisition:
-      'Floor pickup in Mt. Nibel after defeating Materia Keeper; also repeatable via Chocobo Racing A/S-Class and Ester’s 10 S-Class wins bonus.',
+      'Floor pickup in Mt. Nibel after defeating Materia Keeper; also repeatable via Chocobo Racing A/S-Class and Ester’s S-Class wins bonus package.',
     recovery: 'revisitable',
     disc: 'disc-1',
     notes: 'Multiple Counter Attack orbs stack up to 8 consecutive counters per hit.',
@@ -998,7 +998,7 @@ export const MATERIA_CATALOG: readonly MateriaEntry[] = [
     statMods: 'Luck +1',
     abilities: ['Meet Chocobos on tracks (×2)', '×4', '×8', 'Master (spawns fresh copy)'],
     acquisition:
-      'Buy from Choco Billy at Chocobo Farm for 2,000 Gil (pre-Highwind); free 2nd copy spawns on the ground by the right fence on Disc 2–3.',
+      'Buy from Choco Billy at Chocobo Farm for 2,000 Gil before you have the Highwind. A second copy appears for free on the ground by the right fence on Discs 2 and 3.',
     recovery: 'conditional-missable',
     cutoffNote: 'Never sell or discard both copies—doing so locks out Chocobo catching and the Chocobuckle Enemy Skill.',
     disc: 'disc-1',
@@ -1015,7 +1015,7 @@ export const MATERIA_CATALOG: readonly MateriaEntry[] = [
     acquisition:
       'Morph Ghost Ship in the Junon Underwater Reactor glass tube into a Guide Book, then trade it to the Kalm Traveler (top floor, east house).',
     recovery: 'conditional-missable',
-    cutoffNote: 'INVENTORY OVERFLOW TRAP: Lowest internal deletion priority—keep Underwater equipped or inventory < 195 when mastering Materia, or it is silently deleted!',
+    cutoffNote: 'When mastering Materia with a full inventory, the game discards Underwater first unless it is equipped. Keep it equipped or stay below 195 Materia to be safe.',
     disc: 'disc-2',
     checkId: 'mat-underwater',
   },
@@ -1044,7 +1044,7 @@ export const MATERIA_CATALOG: readonly MateriaEntry[] = [
     apLevels: [0, 2000, 14000, 25000, 35000],
     maxAp: 35000,
     statMods: 'Mag +1, Max HP -2%, Max MP +2%',
-    abilities: ['Deathblow!! (14 MP, Stop chance)', 'Fat Chocobo (1/16 rare proc)'],
+    abilities: ['Deathblow!! (14 MP, chance to inflict Stop)', 'Fat Chocobo (6.25% chance, 1/16)'],
     acquisition: 'Speak to the Chocobos in the Chocobo Farm pen and choose "Wark" to watch their dance.',
     recovery: 'revisitable',
     disc: 'disc-1',
@@ -1185,7 +1185,7 @@ export const MATERIA_CATALOG: readonly MateriaEntry[] = [
     acquisition:
       'Pick up outside at the top of Fort Condor immediately after the mandatory Disc 2 Huge Materia battle.',
     recovery: 'conditional-missable',
-    cutoffNote: 'Win the Disc 2 Huge Materia battle (or defeat CMD. Grand Horn) and step outside to grab Phoenix; Bone Village fallback is unconfirmed across all sources.',
+    cutoffNote: 'After winning the Disc 2 Huge Materia battle or beating CMD. Grand Horn, step outside and collect Phoenix. Don’t count on finding it later.',
     disc: 'disc-2',
     notes: 'Link with Final Attack for near-immortality against Emerald and Ruby Weapon.',
     checkId: 'mat-phoenix',
@@ -1296,7 +1296,7 @@ export const ENEMY_SKILLS: readonly EnemySkillEntry[] = [
     location: 'Gongaga forests (Disc 1+)',
     needsManipulate: false,
     recovery: 'revisitable',
-    notes: 'Touch Me casts Frog Song naturally; wear White Cape only if you do not want Frog—being hit still teaches the skill if alive (not immune to Toad? Actually you still learn even if blocked by Ribbon!).',
+    notes: 'Let Touch Me use Frog Song on the character wearing Enemy Skill. Finish the battle with that character still in the party. White Cape blocks Frog; you can still learn this move while wearing Ribbon.',
     checkId: 'eskill-frog-song',
   },
   {
@@ -1397,7 +1397,7 @@ export const ENEMY_SKILLS: readonly EnemySkillEntry[] = [
     location: 'Wutai beaches (Disc 1+)',
     needsManipulate: true,
     recovery: 'revisitable',
-    notes: 'Adamantaimai IS vulnerable to Manipulate (disregard outdated guides claiming immunity). Use Death Force when learning L5 Death and Roulette!',
+    notes: 'Use Manipulate to make Adamantaimai cast Death Force. It protects your party while you learn L5 Death and Roulette.',
     checkId: 'eskill-death-force',
   },
   {
@@ -1427,7 +1427,7 @@ export const ENEMY_SKILLS: readonly EnemySkillEntry[] = [
     location: 'Corel Prison desert (Disc 1) / Northern Cave (Disc 3)',
     needsManipulate: true,
     recovery: 'revisitable',
-    notes: 'Death Claw casts it rarely on its own, so Manipulate makes it instant. Actual game data uses 16 MP.',
+    notes: 'Death Claw rarely casts this on its own. Use Manipulate to make it cast Laser on the character wearing Enemy Skill.',
     checkId: 'eskill-laser',
   },
   {
@@ -1543,7 +1543,7 @@ export const ENEMY_SKILLS: readonly EnemySkillEntry[] = [
     effect: 'Zero-MP physical blow; deals 8× damage if caster’s Level equals the target’s Level.',
     target: '1 Enemy',
     earliestLearner: 'Goblin',
-    location: 'Goblin Island (northeast forested island, Disc 1+ with Tiny Bronco/Highwind)',
+    location: 'Goblin Island (forested island in the northeast; fly there in the Highwind)',
     needsManipulate: false,
     recovery: 'revisitable',
     notes: 'Also steal Zeio Nuts from Goblins here for Gold Chocobo breeding.',
@@ -1637,9 +1637,9 @@ export const ENEMY_SKILLS: readonly EnemySkillEntry[] = [
     needsManipulate: false,
     recovery: 'permanent-missable',
     cutoffNote:
-      'EXTREME PERMANENT MISSABLE! Due to a save-file flag bug, ONLY THE VERY FIRST Dragon Zombie killed in your entire playthrough casts Pandora’s Box on death!',
+      'Only the first Dragon Zombie you defeat in a playthrough casts Pandora’s Box. If you miss that chance, reload an earlier save.',
     notes:
-      'Equip ALL 4 Enemy Skill Materia across living party members BEFORE entering Northern Cave’s right path. Kill the first Dragon Zombie quickly (do not drain its 400 MP, and do not Reflect/KO your carriers). Petrifying it with Break defers the flag to the next Dragon Zombie.',
+      'Equip all four Enemy Skill Materia on living party members before taking the right path in Northern Cave. Do not drain the Dragon Zombie’s 400 MP or put Reflect on the characters learning the skill. If you petrify it with Break, the next Dragon Zombie can still cast the spell.',
     checkId: 'eskill-pandoras-box',
   },
 ];
@@ -1647,27 +1647,27 @@ export const ENEMY_SKILLS: readonly EnemySkillEntry[] = [
 export const MATERIA_SYNERGY_COMBOS: readonly MateriaSynergyCombo[] = [
   {
     id: 'combo-final-phoenix',
-    title: 'Immortal Phoenix Insurance',
+    title: 'Revive With Phoenix',
     pairing: 'Final Attack = Phoenix',
     slotType: 'Either',
     useCase: 'Emerald Weapon, Ruby Weapon, Battle Square Special Battle',
     breakdown:
-      'When the wearer is KO’d, Phoenix auto-triggers for up to 5 times per battle (at Master), nuking foes with Fire and reviving the entire party at 100% HP.',
+      'When the wearer falls, they automatically cast Phoenix to hit enemies with Fire and revive the party at full HP. A mastered Final Attack can do this up to five times per battle.',
     caveat: 'Requires 180 MP available at the moment of KO—keep MP topped off or pair with MP Turbo only if MP allows.',
   },
   {
     id: 'combo-kotr-mp-absorb',
-    title: 'Infinite Knights of the Round Loop',
+    title: 'Cast Knights of the Round Again',
     pairing: 'Knights of the Round = MP Absorb (+ W-Summon + Mime)',
     slotType: 'Either',
-    useCase: 'Emerald Weapon & Ruby Weapon rapid clears',
+    useCase: 'Keep casting against Emerald and Ruby Weapon without running out of MP',
     breakdown:
       'MP Absorb restores 1% of ~120,000 damage (~1,200 MP), completely refunding the 250 MP cost. Follow up with Mime on allies for zero MP cost.',
     caveat: 'Against Ruby Weapon, cast Hades first via W-Summon so Ruby stays Paralyzed and cannot counter with Ultima.',
   },
   {
     id: 'combo-kotr-hp-absorb',
-    title: 'Full-Heal Ultimate End',
+    title: 'Heal With Knights of the Round',
     pairing: 'Knights of the Round = HP Absorb (+ MP Turbo on 2nd copy)',
     slotType: 'Either',
     useCase: 'Solo Ruby Weapon / Battle Square endurance',
@@ -1676,27 +1676,27 @@ export const MATERIA_SYNERGY_COMBOS: readonly MateriaSynergyCombo[] = [
   },
   {
     id: 'combo-counter-mime',
-    title: 'Auto-Counter Omnislash / KotR',
-    pairing: 'Counter = Mime (stack multiple Counter = Mime pairs)',
+    title: 'Repeat Omnislash or Knights of the Round on a Counter',
+    pairing: 'Link Counter with Mime. Multiple pairs can work together.',
     slotType: 'Either',
-    useCase: 'Passive DPS shred vs. Emerald Weapon',
+    useCase: 'Hit back automatically against Emerald Weapon',
     breakdown:
       'Whenever the wearer takes damage, they automatically Mime the last action—including their own Omnislash or W-Summon Knights of the Round.',
     caveat: 'Only the character who owns a Limit Break can Mime that Limit Break.',
   },
   {
     id: 'combo-quadra-gravity',
-    title: 'Quadra Demi3 Weapon Shredder',
+    title: 'Cast Demi3 Eight Times',
     pairing: 'W-Magic + Quadra Magic = Gravity (or Comet2 / Bahamut ZERO)',
     slotType: 'Either',
-    useCase: 'Emerald Weapon 1,000,000 HP melt',
+    useCase: 'Chip away at Emerald Weapon’s 1,000,000 HP',
     breakdown:
       'W-Magic fires two sets of Quadra-cast Demi3 (8 hits × 9,999 = 79,992 HP in one turn) while bypassing high Magic Defense.',
     caveat: 'Quadra Magic cannot link with Knights of the Round or All/Mega All.',
   },
   {
     id: 'combo-hades-added-effect',
-    title: 'Six-Ailment Status Blade / Ribbon Lite',
+    title: 'Inflict or Block Six Ailments',
     pairing: 'Added Effect = Hades',
     slotType: 'Weapon',
     useCase: 'Random encounters & Battle Square crowd control',
@@ -1705,19 +1705,19 @@ export const MATERIA_SYNERGY_COMBOS: readonly MateriaSynergyCombo[] = [
   },
   {
     id: 'combo-conformer-morph',
-    title: 'Sunken Gelnika Source Factory',
+    title: 'Get Sources From Groups in Sunken Gelnika',
     pairing: 'Yuffie Conformer + Mega All + Morph (+ Sneak Attack = Morph)',
     slotType: 'Weapon',
     useCase: 'Power/Guard/Magic/Mind/Speed/Luck Source & Master Tonberry Ribbon farming',
     breakdown:
-      'Conformer ignores Morph’s 1/8th damage penalty; Mega All turns Morph into a full-party sweep that converts every Gelnika monster into +1 permanent stat Sources.',
+      'Conformer deals full damage with Morph instead of the usual one-eighth damage. Mega All lets Morph hit every enemy at once to turn Gelnika enemies into Sources, which raise a stat by one point for good.',
   },
   {
     id: 'combo-cover-counter',
-    title: 'Tank & Limit Charge Engine',
+    title: 'Cover Allies and Charge Limit Breaks',
     pairing: 'Cover + 2–4× Counter Attack (+ Fury via Hyper)',
     slotType: 'Either',
-    useCase: 'Disc 1–3 Limit Break unlock grinding & physical boss punishment',
+    useCase: 'Learn Limit Breaks and counter physical attacks across all three discs',
     breakdown:
       'Wearer absorbs allies’ physical hits, rapidly fills their Limit gauge under Fury, and immediately retaliates with stacked physical strikes.',
   },
@@ -1726,25 +1726,25 @@ export const MATERIA_SYNERGY_COMBOS: readonly MateriaSynergyCombo[] = [
     title: 'Guaranteed 2× Criticals + Follow-Up',
     pairing: 'Deathblow = Added Cut (on God’s Hand or Sniper CR)',
     slotType: 'Weapon',
-    useCase: 'Zero-MP mid-to-late-game single-target burst',
+    useCase: 'Hit one enemy hard without spending MP',
     breakdown:
       '255% accuracy weapons force Deathblow to land 100% of the time for guaranteed double damage, followed instantly by a free Added Cut strike.',
   },
   {
     id: 'combo-elemental-absorb',
-    title: 'Elemental Boss Nullifier',
+    title: 'Protect Against Elemental Attacks',
     pairing: 'Elemental (Lv.2–3) = Fire / Ice / Lightning / Hades / Gravity',
     slotType: 'Armor',
     useCase: 'Midgar Zolom (Fire), Schizo (Fire/Ice), Carry Armor / Emerald Weapon',
     breakdown:
-      'Halves (Lv.1), nullifies (Lv.2), or absorbs (Lv.3) matching elemental attacks. Linking a non-elemental Materia in armor also mitigates select hidden-element enemy attacks.',
+      'This halves matching elemental attacks at Lv. 1, blocks them at Lv. 2, or absorbs them at Lv. 3. Linking non-elemental Materia in armor can also protect you from certain enemy attacks with a hidden element.',
   },
 ];
 
 export const MATERIA_OVERFLOW_WARNINGS: readonly MateriaOverflowWarning[] = [
   {
     id: 'overflow-kujata',
-    title: 'Kujata Silent Deletion (200/200 Cap)',
+    title: 'Make Room Before Picking Up Kujata',
     severity: 'critical',
     trigger: 'Catching the roaming Kujata orb in the Sleeping Forest while holding 200 Materia.',
     consequence: 'The orb vanishes and Kujata is permanently deleted from your save file.',
@@ -1752,7 +1752,7 @@ export const MATERIA_OVERFLOW_WARNINGS: readonly MateriaOverflowWarning[] = [
   },
   {
     id: 'overflow-final-attack',
-    title: 'Final Attack Silent Deletion (200/200 Cap)',
+    title: 'Make Room Before Winning Final Attack',
     severity: 'critical',
     trigger: 'Winning your 1st Gold Saucer Special Battle while holding 200 Materia.',
     consequence: 'You receive nothing and can NEVER earn Final Attack again on that save.',
@@ -1760,18 +1760,18 @@ export const MATERIA_OVERFLOW_WARNINGS: readonly MateriaOverflowWarning[] = [
   },
   {
     id: 'overflow-underwater',
-    title: 'Underwater Materia Auto-Deletion on Mastery',
+    title: 'Keep Underwater Equipped',
     severity: 'critical',
-    trigger: 'Mastering ANY Materia (spawning a 0-AP child orb) when inventory is at 200/200.',
-    consequence: 'FFVII silently deletes the unequipped Materia with the lowest internal priority—which is Underwater Materia first!',
+    trigger: 'Mastering Materia creates a fresh copy at 0 AP, even if all 200 slots are full.',
+    consequence: 'With a full inventory, the game discards unequipped Underwater Materia first without warning.',
     prevention: 'Always keep Underwater equipped on a character or maintain at least 10 free Materia inventory slots.',
   },
   {
     id: 'overflow-trash-bin',
-    title: 'Automatic Trash Purge at Forced Party Joins',
+    title: 'Make Room Before New Party Members Join',
     severity: 'high',
-    trigger: 'Story auto-gifts or mandatory character equipment merges near 200 Materia.',
-    consequence: 'Newly spawned or unequipped Materia can be overwritten without confirmation.',
-    prevention: 'Use Sort → Arrange periodically and sell extra shop-bought Materia well before reaching 180 slots.',
+    trigger: 'Getting Materia through the story or adding a party member when you already hold nearly 200 Materia.',
+    consequence: 'The game can replace new or unequipped Materia without asking.',
+    prevention: 'Use Arrange in the Sort menu and sell spare shop-bought Materia while you are still below 180 slots.',
   },
 ];

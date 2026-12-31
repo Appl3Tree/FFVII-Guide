@@ -1,4 +1,7 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { WalkthroughView } from '../src/components/views/WalkthroughView';
 import {
   BARRET_DATE_ROUTE,
   DATE_STARTING_SCORES,
@@ -147,5 +150,35 @@ describe('FF7 canonical 309 trackables, evaluateGate, and Barret Date math', () 
     );
     expect(finalTotals.barret).toBeGreaterThan(highestRival);
     expect(finalTotals.barret - highestRival).toBeGreaterThanOrEqual(10);
+  });
+});
+
+describe('walkthrough unlock order in Focus Mode', () => {
+  it('keeps future mechanics off early cards and explains Enemy Skill at Shinra HQ', () => {
+    const checked: Record<string, boolean> = {};
+    for (const step of WALKTHROUGH_STEPS.slice(0, 5)) {
+      const page = renderToStaticMarkup(createElement(WalkthroughView, {
+        checked,
+        onToggleChecked: () => {},
+        playstyle: 'story',
+        focusMode: true,
+        onToggleFocusMode: () => {},
+        spoilerSafe: true,
+        onNavigate: () => {},
+      }));
+      if (step.order < 5) expect(page).not.toMatch(/\bEnemy Skills?\b|\bE\.Skill\b/);
+      if (step.order < 4) expect(page).not.toContain('Steal Materia');
+      expect(page).not.toMatch(/Ultimate Weapons|Chocobo Breeding|Knights of the Round|Ruby Weapon|Emerald Weapon/);
+      if (step.order === 1) {
+        expect(page).toMatch(/Magic in battle to cast Ice or Bolt/);
+        expect(page).toContain('Limit gauge');
+        expect(page).not.toContain('Max AP:');
+      }
+      if (step.order === 5) {
+        expect(page).toContain('Enemy Skill Materia from inside the sample tank');
+        expect(page).toContain('E.Skill in combat');
+      }
+      checked[step.checkId] = true;
+    }
   });
 });

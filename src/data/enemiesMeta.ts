@@ -24,7 +24,7 @@ export const ENEMIES_META: EnemiesMeta = {
   missableStealCount: 19,
   sourceMorphCount: 15,
   noInGameBestiaryNote:
-    'Final Fantasy VII (1997) has no in-game numbered Bestiary. Entries are organized chronologically by Disc, story region, and encounter category rather than fabricated Bestiary numbers.',
+    'The original Final Fantasy VII doesn’t have a numbered bestiary. Use the disc and area to find the enemies you’re facing.',
 };
 
 /**

@@ -54,7 +54,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     recovery: 'permanent-missable',
     cutoffNote: 'Disc 1 Wall Market—permanently missed if Don Corneo picks Tifa or Aeris.',
     roadmapTip:
-      'Collect the optimal Wall Market disguise set: Silk Dress (Soft + Shimmers), Blonde Wig (beat Big Bro in Squats), Sexy Cologne (eat at Diner → "It was all right" → Pharmacy Coupon → Digestive → woman in Bar bathroom), Diamond Tiara (Materia Shop owner’s 200 Gil Inn vending machine errand), and Bikini Briefs/Lingerie (Honey Bee Inn).',
+      'Ask the tailor for something "Soft" that "Shimmers" to get the Silk Dress, then beat Big Bro at squats for the Blonde Wig. At the diner, say "It was all right" for a Pharmacy Coupon. Trade it for Digestive and give it to the woman in the bar restroom for Sexy Cologne. Spend 200 Gil on the Materia shop owner’s vending machine errand for the Diamond Tiara. Bikini Briefs or Lingerie from the Honey Bee Inn are optional.',
     linkedView: 'walkthrough',
     checkId: 'ach-consummate-cross-dresser',
   },
@@ -90,7 +90,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     recovery: 'permanent-missable',
     cutoffNote: 'Disc 1 Gold Saucer 2nd Visit—Barret MUST hold the highest hidden affection score before entering.',
     roadmapTip:
-      'Follow the verified Barret Date Route in Party & Date (gives Barret 53 vs. Aeris 37 / Tifa 35 / Yuffie 22) and keep Wutai for AFTER the Date.',
+      'Follow the choices in Party & Date. Barret ends with 53 points, Aeris with 37, Tifa with 35, and Yuffie with 22. Save the Wutai quest until after the date.',
     linkedView: 'party',
     checkId: 'ach-best-bromance',
   },
@@ -163,7 +163,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     recovery: 'permanent-missable',
     cutoffNote: 'Disc 1 Temple of the Ancients—pick up Bahamut on the floor immediately after defeating Red Dragon!',
     roadmapTip:
-      'Do NOT leave the mural room after Red Dragon without grabbing the glowing red orb on the floor; required for Bahamutype-0 as well.',
+      'After beating Red Dragon, pick up the red orb before you leave the mural room. You won’t get another chance.',
     linkedView: 'materia',
     checkId: 'ach-waiting-in-the-wings',
   },
@@ -238,7 +238,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     xboxGamerscore: 35,
     recovery: 'revisitable',
     roadmapTip:
-      'CRITICAL EDITION DELTA: Unlike Legacy Steam 2013, the scripted final duel does NOT pop this on PS4/Xbox/Steam 2026! Buy Omnislash in Battle Square (32,000 BP w/ Highwind), unlock all 6 prior Limits, and teach the manual to Cloud.',
+      'On PS4, Xbox, and Steam 2026, the last duel does not count for this trophy. Buy Omnislash at Battle Square (32,000 BP once you have the Highwind), learn all six earlier Limit Breaks, and teach the manual to Cloud. The 2013 Steam achievement does unlock in the last duel.',
     linkedView: 'party',
     checkId: 'ach-the-slash-to-end-all-slashes',
   },
@@ -423,7 +423,7 @@ export const LEGACY_STEAM_2013_ACHIEVEMENTS: readonly LegacySteamAchievement[] =
   { id: 'legacy-ach-dice', name: 'Dice', description: "Use Cait Sith's 1st Limit Break.", category: 'limit-lv1', checkId: 'legacy-ach-dice' },
   { id: 'legacy-ach-galian-beast', name: 'Galian Beast', description: "Use Vincent's 1st Limit Break.", category: 'limit-lv1', checkId: 'legacy-ach-galian-beast' },
   { id: 'legacy-ach-boost-jump', name: 'Boost Jump', description: "Use Cid's 1st Limit Break.", category: 'limit-lv1', checkId: 'legacy-ach-boost-jump' },
-  { id: 'legacy-ach-omnislash', name: 'Omnislash', description: "Get Cloud's last Limit Break (auto-pops at final scripted duel on App 39140).", category: 'completion', modernEquivalent: 'The Slash to End All Slashes', checkId: 'legacy-ach-omnislash' },
+  { id: 'legacy-ach-omnislash', name: 'Omnislash', description: "Get Cloud's last Limit Break. On Steam 2013, this unlocks in the final duel even if you never bought the manual.", category: 'completion', modernEquivalent: 'The Slash to End All Slashes', checkId: 'legacy-ach-omnislash' },
   { id: 'legacy-ach-catastrophe', name: 'Catastrophe', description: "Get Barret's last Limit Break.", category: 'completion', modernEquivalent: 'Loose Cannon', checkId: 'legacy-ach-catastrophe' },
   { id: 'legacy-ach-final-heaven', name: 'Final Heaven', description: "Get Tifa's last Limit Break.", category: 'completion', modernEquivalent: 'Packing a Punch', checkId: 'legacy-ach-final-heaven' },
   { id: 'legacy-ach-great-gospel', name: 'Great Gospel', description: "Get Aeris's last Limit Break.", category: 'completion', missableNote: 'PERMANENTLY MISSABLE before Temple of the Ancients!', modernEquivalent: 'See the Light', checkId: 'legacy-ach-great-gospel' },
@@ -434,7 +434,7 @@ export const LEGACY_STEAM_2013_ACHIEVEMENTS: readonly LegacySteamAchievement[] =
   { id: 'legacy-ach-highwind', name: 'Highwind', description: "Get Cid's last Limit Break.", category: 'completion', modernEquivalent: 'Gale Warning', checkId: 'legacy-ach-highwind' },
   { id: 'legacy-ach-yuffie', name: 'Yuffie', description: 'Get Yuffie on your team.', category: 'story', modernEquivalent: 'Shuriken Join Us', checkId: 'legacy-ach-yuffie' },
   { id: 'legacy-ach-vincent', name: 'Vincent', description: 'Get Vincent on your team.', category: 'story', modernEquivalent: "Won't You be My Valentine?", checkId: 'legacy-ach-vincent' },
-  { id: 'legacy-ach-master-materia', name: 'Master Materia', description: 'Reach the maximum level of any Materia (avoid Seal due to a known App 39140 bug).', category: 'completion', modernEquivalent: 'Materia Mastermind', checkId: 'legacy-ach-master-materia' },
+  { id: 'legacy-ach-master-materia', name: 'Master Materia', description: 'Master a Materia. Pick one other than Seal, since mastering Seal alone can fail to unlock this achievement on Steam 2013.', category: 'completion', modernEquivalent: 'Materia Mastermind', checkId: 'legacy-ach-master-materia' },
   { id: 'legacy-ach-bahamut-zero', name: 'Bahamut ZERO', description: 'Obtain the Bahamut ZERO Materia.', category: 'completion', missableNote: 'Requires Bahamut + Neo Bahamut + Blue Huge Materia.', modernEquivalent: 'Bahamutype-0', checkId: 'legacy-ach-bahamut-zero' },
   { id: 'legacy-ach-golden-feather', name: 'Gold Chocobo', description: 'Get a Gold Chocobo.', category: 'minigame', checkId: 'legacy-ach-golden-feather' },
   { id: 'legacy-ach-knights-of-the-round', name: 'Knights of the Round', description: 'Obtain the Knights of the Round Materia.', category: 'completion', modernEquivalent: 'Roundtable Destruction', checkId: 'legacy-ach-knights-of-the-round' },
@@ -445,7 +445,7 @@ export const LEGACY_STEAM_2013_ACHIEVEMENTS: readonly LegacySteamAchievement[] =
   { id: 'legacy-ach-emerald-weapon', name: 'Emerald Weapon', description: 'Defeat the Emerald Weapon.', category: 'completion', modernEquivalent: 'Emerald Eviscerator', checkId: 'legacy-ach-emerald-weapon' },
   { id: 'legacy-ach-master-of-gil', name: 'Master of Gil', description: 'Reach 99,999,999 Gil.', category: 'completion', modernEquivalent: 'Coming Up All Nines', checkId: 'legacy-ach-master-of-gil' },
   { id: 'legacy-ach-top-level', name: 'Top Level', description: 'Reach Level 99 with any character.', category: 'completion', modernEquivalent: 'Liege of Leveling', checkId: 'legacy-ach-top-level' },
-  { id: 'legacy-ach-materia-overlord', name: 'Materia Overlord', description: 'Master every Materia type across the save file (except pre-mastered Underwater; includes 1 complete 24-skill Enemy Skill orb — save-file mastery flags persist even after trading orbs into Bugenhagen’s Huge Materia!).', category: 'completion', missableNote: 'EXTREMELY MISSABLE—missing ANY unique Materia or Trine/Pandora’s Box locks this out permanently!', checkId: 'legacy-ach-materia-overlord' },
+  { id: 'legacy-ach-materia-overlord', name: 'Materia Overlord', description: 'Master every type of Materia except Underwater, which is already mastered. Learn all 24 Enemy Skills on a single orb. Materia you have mastered still count after you trade them to Bugenhagen’s Huge Materia.', category: 'completion', missableNote: 'Missing a unique Materia, Trine, or Pandora’s Box can lock you out permanently.', checkId: 'legacy-ach-materia-overlord' },
 ];
 
 /**
@@ -456,11 +456,11 @@ export const EDITION_DELTAS: readonly EditionDelta[] = [
     id: 'delta-achievements',
     topic: 'Trophy / Achievement Roster',
     modernHd:
-      'PS4/PS5: 32 Trophies (1 Plat, 5 Gold, 13 Silver, 13 Bronze). Xbox One/Series, Win10, GOG & Steam 2026 (App 3837340): 31 Achievements (1,000G). Switch: 0.',
+      'PS4/PS5: 32 trophies (1 Platinum, 5 Gold, 13 Silver, 13 Bronze). Xbox One/Series, Windows 10, GOG, and Steam 2026: 31 achievements (1,000 Gamerscore on Xbox). Switch: none.',
     legacySteam2013:
-      'Steam 2013 (App 39140): 36 legacy achievements—includes Materia Overlord, all 9 Lv.1 Limits, Gold Chocobo, Battle Square, Ultimate Weapon; lacks Best Bromance & Consummate Cross-dresser.',
+      'Steam 2013 has 36 achievements, including Materia Overlord, all nine first Limit Breaks, Gold Chocobo, Battle Square, and Ultimate Weapon. It does not have Best Bromance or Consummate Cross-dresser.',
     ps1Original: 'No platform trophies/achievements.',
-    impactNote: 'Track Modern HD (32/31) by default; switch to Legacy Steam 2013 only if playing App 39140.',
+    impactNote: 'Check which Steam release you’re playing. Use the 2013 list for the old PC release and the Modern HD list for Steam 2026.',
   },
   {
     id: 'delta-boosters',
@@ -503,9 +503,9 @@ export const EDITION_DELTAS: readonly EditionDelta[] = [
     id: 'delta-unpatched-glitches',
     topic: 'Unpatched Classic Glitches (W-Item, Pandora’s Box, Save Crystal)',
     modernHd:
-      'W-Item battle duplication glitch and Pandora’s Box 1-shot-per-save-file bug remain ACTIVE. Northern Cave Save Crystal can still softlock if placed in split rooms!',
-    legacySteam2013: 'All three classic behaviors remain unpatched.',
-    ps1Original: 'Original source of W-Item duplication, Pandora’s Box single-cast flag, and Save Crystal softlock.',
-    impactNote: 'Place Save Crystal ONLY in the first safe room (or skip placing it) and equip all 4 Enemy Skill orbs before your 1st Dragon Zombie kill.',
+      'The W-Item trick for copying items still works. You still only get one chance to learn Pandora’s Box. Placing the Save Crystal in a split room in Northern Cave can leave you stuck inside.',
+    legacySteam2013: 'All three work the same way in the 2013 release.',
+    ps1Original: 'All three work the same way on the original PlayStation.',
+    impactNote: 'Place the Save Crystal before the Northern Cave paths split, or skip it. Equip all four Enemy Skill Materia before beating your first Dragon Zombie.',
   },
 ];

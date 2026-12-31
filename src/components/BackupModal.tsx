@@ -86,7 +86,7 @@ export function BackupModal({
       if ((hadActiveRead || hadPendingAction) && openRef.current) {
         setFeedback({
           kind: 'err',
-          text: 'Pending backup action cancelled because the active account session changed. Please retry.',
+          text: 'Your account changed before this could finish. Please try again.',
         });
       }
     }
@@ -117,7 +117,9 @@ export function BackupModal({
     } catch (err) {
       setFeedback({
         kind: 'err',
-        text: err instanceof Error ? err.message : 'Unable to export backup JSON.',
+        text: err instanceof Error && err.message.startsWith('This save exceeds the 1 MB')
+          ? 'Your backup is too large. Shorten your notes and try again.'
+          : 'Could not save the backup file. Try copying the backup instead.',
       });
     }
   }
@@ -125,11 +127,11 @@ export function BackupModal({
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(exportBackupJson(state));
-      setFeedback({ kind: 'ok', text: 'Backup JSON copied to clipboard.' });
+      setFeedback({ kind: 'ok', text: 'Backup copied to the clipboard.' });
     } catch {
       setFeedback({
         kind: 'err',
-        text: 'Clipboard unavailable in this browser context. Use Download Backup instead.',
+        text: 'Could not copy your backup. Use Save Backup File instead.',
       });
     }
   }
@@ -137,21 +139,26 @@ export function BackupModal({
   function applyBackup(raw: string, expectedUid: string | null = sessionUidRef.current) {
     const parsed = parseBackupJson(raw);
     if (!parsed.ok) {
-      setFeedback({ kind: 'err', text: parsed.error });
+      const text = parsed.error === 'This backup file contains disallowed properties and cannot be imported.'
+        ? 'This backup file is invalid. Try an unmodified backup file.'
+        : parsed.error === 'This backup file uses an unsupported save version.'
+          ? 'This backup file is not compatible with this guide.'
+          : parsed.error;
+      setFeedback({ kind: 'err', text });
       return;
     }
     const applied = onReplaceState(parsed.state, expectedUid);
     if (!applied) {
       setFeedback({
         kind: 'err',
-        text: 'Backup restore cancelled because the active account session changed. Please retry.',
+        text: 'Your account changed before the backup could load. Please try again.',
       });
       return;
     }
     setImportText('');
     setFeedback({
       kind: 'ok',
-      text: `Restored backup with ${Object.values(parsed.state.checked).filter(Boolean).length} checked entries.`,
+      text: `Backup loaded. ${Object.values(parsed.state.checked).filter(Boolean).length} items checked.`,
     });
   }
 
@@ -188,7 +195,7 @@ export function BackupModal({
       if (sessionUidRef.current !== startedUid) {
         setFeedback({
           kind: 'err',
-          text: 'Backup restore cancelled because the active account session changed. Please retry.',
+          text: 'Your account changed before the backup could load. Please try again.',
         });
         return;
       }
@@ -219,7 +226,7 @@ export function BackupModal({
       className="ff7-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Backup, Restore, and Midgar Terminal Notes"
+      aria-label="Backups and Notes"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -231,13 +238,13 @@ export function BackupModal({
       >
         <div className="ff7-window-header flex items-center justify-between px-4 py-3">
           <h2 className="font-display text-lg font-bold text-white">
-            Save Backup &amp; Materia Run Notes
+            Backups &amp; Notes
           </h2>
           <button
             type="button"
             onClick={onClose}
             className="ff7-rail-btn px-2 py-1"
-            aria-label="Close backup modal"
+            aria-label="Close backups and notes"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -247,17 +254,17 @@ export function BackupModal({
           {/* Export */}
           <section className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-base font-bold text-ink">Export Progress</h3>
+              <h3 className="font-display text-base font-bold text-ink">Save a Backup</h3>
               <span className="font-mono text-xs text-ink-muted">{checkedCount} items checked</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={handleDownload} className="ff7-btn-primary">
                 <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download JSON Backup</span>
+                <span>Save Backup File</span>
               </button>
               <button type="button" onClick={handleCopy} className="ff7-btn">
                 <Copy className="h-4 w-4" aria-hidden="true" />
-                <span>Copy JSON</span>
+                <span>Copy Backup</span>
               </button>
             </div>
           </section>
@@ -268,7 +275,7 @@ export function BackupModal({
             <div className="flex flex-wrap items-center gap-2">
               <label className="ff7-btn cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-slate-900 dark:focus-within:outline-emerald-300">
                 <FileUp className="h-4 w-4" aria-hidden="true" />
-                <span>Choose JSON File</span>
+                <span>Load Backup File</span>
                 <input
                   type="file"
                   accept="application/json,.json"
@@ -281,9 +288,9 @@ export function BackupModal({
               rows={3}
               value={importText}
               onChange={handleImportTextChange}
-              placeholder="Or paste exported backup JSON here..."
+              placeholder="Or paste a copied backup here..."
               className="ff7-input font-mono text-xs"
-              aria-label="Paste backup JSON"
+              aria-label="Paste backup"
             />
             <button
               type="button"
@@ -291,7 +298,7 @@ export function BackupModal({
               onClick={() => applyBackup(importText)}
               className="ff7-btn-secondary"
             >
-              Restore Pasted JSON
+              Load Pasted Backup
             </button>
           </section>
 
@@ -303,7 +310,7 @@ export function BackupModal({
                 className="flex items-center gap-1.5 font-display text-base font-bold text-ink"
               >
                 <StickyNote className="h-4 w-4 text-mako" aria-hidden="true" />
-                <span>Materia AP, Barret Date &amp; Chocobo Breeding Notes</span>
+                <span>Your Notes</span>
               </label>
               <span className="font-mono text-xs text-ink-muted">
                 {state.notes.length} / {MAX_NOTES_LENGTH}
@@ -315,7 +322,7 @@ export function BackupModal({
               maxLength={MAX_NOTES_LENGTH}
               value={state.notes}
               onChange={(e) => onUpdateNotes(e.target.value)}
-              placeholder="Track your 4 Enemy Skill copies (hold Godo for Trine!), Barret affection count, Sleeping Man odd battle digits, or Gold Chocobo stall genders..."
+              placeholder="Write down anything you want to remember for your playthrough..."
               className="ff7-input text-xs"
             />
           </section>
@@ -332,13 +339,13 @@ export function BackupModal({
                 className="ff7-btn text-rose-800 dark:text-rose-300"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>Clear All Checked Progress...</span>
+                <span>Clear Checklist...</span>
               </button>
             ) : (
               <div className="flex flex-wrap items-center gap-2 rounded-md border border-rose-600/60 bg-rose-600/15 p-3">
                 <p className="w-full text-xs font-medium text-ink">
-                  This clears every checked walkthrough stop, Materia, Enemy Skill, party member,
-                  Limit Break, sidequest, and trophy. Preferences and notes stay intact.
+                  This unchecks every item in the guide. It does not change your notes, your
+                  settings, or your in-game save.
                 </p>
                 <button
                   type="button"
@@ -348,7 +355,7 @@ export function BackupModal({
                     if (!applied) {
                       setFeedback({
                         kind: 'err',
-                        text: 'Checklist reset cancelled because the active account session changed. Please retry.',
+                        text: 'Your account changed before the checklist could reset. Please try again.',
                       });
                       return;
                     }

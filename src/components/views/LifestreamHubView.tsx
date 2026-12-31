@@ -74,12 +74,12 @@ const CRITICAL_WATCH_CARDS: readonly CriticalWatchCard[] = [
     cutoff: 'Gold Saucer 2nd Visit (Disc 1 Stop 13 Cutoff)',
     ids: ['ach-best-bromance'],
     target: { view: 'party', subTab: 'date', targetId: 'date-route' },
-    ctaLabel: 'Open 27-Choice Date Route',
+    ctaLabel: 'See Which Answers to Pick',
   },
   {
     id: 'watch-midgar-uwpn',
     title: 'Midgar Raid Ultimate Weapons',
-    cutoff: 'Disc 2 Midgar Raid (Stop 23 — Barret MUST be in party!)',
+    cutoff: 'Bring Barret to the Sister Ray stairs during the Disc 2 Midgar Raid (Stop 23).',
     ids: ['uwpn-missing-score', 'uwpn-hp-shout'],
     target: { view: 'walkthrough', targetId: 'step-23' },
     ctaLabel: 'Jump to Stop 23 Raid',
@@ -87,15 +87,15 @@ const CRITICAL_WATCH_CARDS: readonly CriticalWatchCard[] = [
   {
     id: 'watch-eskills',
     title: 'Missable Enemy Skills',
-    cutoff: 'Trine (3 bosses only) & Pandora’s Box (1st Dragon Zombie kill ONLY!)',
+    cutoff: 'Only three enemies teach Trine. You get just one chance to learn Pandora’s Box.',
     ids: ['eskill-trine', 'eskill-pandoras-box'],
     target: { view: 'materia', subTab: 'enemy-skills', targetId: 'eskill-pandoras-box' },
     ctaLabel: 'Open 24 Enemy Skills',
   },
   {
     id: 'watch-flyers-huge',
-    title: 'Flyers (#2 & #6) & 4 Huge Materia',
-    cutoff: 'Shinra HQ 1F, Wutai pre-Raid & all 4 Disc 2 Huge Materia missions',
+    title: 'Turtle’s Paradise Flyers & Huge Materia',
+    cutoff: 'Read Flyers #2 and #6 before leaving Shinra HQ and Wutai. Complete all four Huge Materia missions on Disc 2.',
     ids: [
       'flyer-2',
       'flyer-6',
@@ -304,7 +304,7 @@ export function LifestreamHubView({
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#be123c] px-2.5 py-0.5 text-xs font-bold text-white">
                       <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>
-                        NEXT POINT OF NO RETURN ·{' '}
+                        NEXT CUTOFF ·{' '}
                         {nextPonrGate.evalRes.remainingIds.length} REMAINING
                       </span>
                     </span>
@@ -330,7 +330,7 @@ export function LifestreamHubView({
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-2.5 ff7-divider">
                   <span className="font-mono text-xs font-semibold text-ink-secondary">
                     {nextPonrGate.evalRes.completedIds.length} /{' '}
-                    {nextPonrGate.evalRes.totalScoped} gate checks cleared
+                    {nextPonrGate.evalRes.totalScoped} items checked
                   </span>
                   <button
                     type="button"
@@ -343,7 +343,7 @@ export function LifestreamHubView({
                     className="ff7-btn-danger py-1.5 text-xs"
                   >
                     <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Inspect Gate</span>
+                    <span>Open Checklist</span>
                   </button>
                 </div>
               </div>
@@ -359,8 +359,7 @@ export function LifestreamHubView({
                   </h2>
                 </div>
                 <p className="text-xs text-ink-secondary">
-                  Zero permanently missable items, Enemy Skills, flyers, or Huge Materia remain
-                  unchecked across Disc 1, Disc 2, and Disc 3.
+                  You’ve checked everything on the cutoff checklists across all three discs.
                 </p>
               </div>
             )}
@@ -371,16 +370,15 @@ export function LifestreamHubView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-display text-base font-bold uppercase tracking-wide text-ink">
-                  Active Playstyle Scope
+                  Choose a Playstyle
                 </h2>
                 <p className="text-xs text-ink-secondary">
-                  Permanent Point of No Return missable gates stay enforced across every mode —
-                  choose your completion target.
+                  Every playstyle reminds you what to get before you lose access for good.
                 </p>
               </div>
               <span className="font-mono text-xs font-bold text-mako">
                 {activeSummary.done} / {activeSummary.total} ({activeSummary.percent}%) ·{' '}
-                {TOTAL_TRACKABLES} Tracked Checks
+                {TOTAL_TRACKABLES} items in the full checklist
               </span>
             </div>
 
@@ -438,12 +436,12 @@ export function LifestreamHubView({
           <div className="ff7-panel flex flex-wrap items-center justify-between gap-3 p-3.5">
             <div className="space-y-0.5">
               <p className="font-display text-sm font-bold uppercase tracking-wide text-ink">
-                Edition Emphasis
+                Your Game Edition
               </p>
               <p className="text-xs text-ink-secondary">
                 {editionFocus === 'modern-hd'
-                  ? 'Modern HD (PS4/PS5, Xbox, Switch, Steam 2026 App 3837340): L3 3× Speed, R3 Battle Enhancement & L3+R3 No Encounters are 100% trophy-safe. Use Krakka Green for Chocobo RNG.'
-                  : 'Legacy Steam 2013 (App 39140 · 36 Achievements) & PS1 Original: Separate 36-achievement table (includes Lv.1 Limit & 99,999,999 Gil grinds) + original PS1 MDef armor bug notes.'}
+                  ? 'Use this for the modern HD remaster, including the 2026 Steam release. Its built-in boosts don’t block trophies or achievements.'
+                  : 'Use this for the 2013 Steam release’s 36 achievements or to check differences in the original PlayStation game.'}
               </p>
             </div>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Edition focus">
@@ -482,12 +480,9 @@ export function LifestreamHubView({
           <div className="flex items-center gap-2">
             <ShieldAlert className="h-5 w-5 text-emerald-300" aria-hidden="true" />
             <h2 className="font-display text-lg font-bold text-white">
-              4 Critical Permanent-Missable Watch Cards
+              Easy-to-Miss Items and Trophies
             </h2>
           </div>
-          <span className="font-mono text-xs text-emerald-200">
-            Synced with Master Checklist
-          </span>
         </div>
 
         <div className="grid gap-4 p-5 md:grid-cols-2">
@@ -556,7 +551,7 @@ export function LifestreamHubView({
             </h2>
           </div>
           <span className="text-xs text-blue-100">
-            Click any Disc band or cutoff card to jump directly to its Walkthrough stop
+            Choose a disc or cutoff to jump to that part of the walkthrough.
           </span>
         </div>
         <div className="p-4">
@@ -575,7 +570,7 @@ export function LifestreamHubView({
       <section className="ff7-window overflow-hidden">
         <div className="ff7-window-header px-5 py-3">
           <h2 className="font-display text-lg font-bold text-white">
-            Companion Sections &amp; Live Trackers
+            Browse the Guide
           </h2>
         </div>
         <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -599,8 +594,7 @@ export function LifestreamHubView({
               value={sectionStats.stepsDone}
             />
             <p className="text-xs text-ink-secondary">
-              Disc 1–3 chronological route, inline shops, bosses, pickups &amp; 12 permanent cutoff
-              gates.
+              Follow the story with directions, shop and boss tips, and 12 cutoff checklists.
             </p>
           </button>
 
@@ -624,7 +618,7 @@ export function LifestreamHubView({
               value={sectionStats.matDone + sectionStats.esDone}
             />
             <p className="text-xs text-ink-secondary">
-              All 83 Materia, 3 Master paths, 24 Enemy Skills, Godo orb rule &amp; 200-cap warnings.
+              Where to find all 83 Materia and how to learn all 24 Enemy Skills.
             </p>
           </button>
 
@@ -639,7 +633,7 @@ export function LifestreamHubView({
                 Party, Limits &amp; Date
               </span>
               <span className="font-mono text-xs font-bold text-mako">
-                {sectionStats.heroesDone}/9 · {sectionStats.uwpnDone}/9 UW
+                {sectionStats.heroesDone}/9 joined
               </span>
             </div>
             <progress
@@ -648,7 +642,7 @@ export function LifestreamHubView({
               value={sectionStats.heroesDone + sectionStats.uwpnDone}
             />
             <p className="text-xs text-ink-secondary">
-              9 heroes, 55 Limit Breaks, 9 Ultimate Weapon formulas &amp; 27-choice Barret Date route.
+              Meet all 9 party members, learn 55 Limit Breaks, find 9 ultimate weapons, and see which answers to pick for Barret’s date.
             </p>
           </button>
 
@@ -676,8 +670,7 @@ export function LifestreamHubView({
               }
             />
             <p className="text-xs text-ink-secondary">
-              Gold Chocobo tree, Fort Condor, 4 Huge Materia, 6 Flyers, Gelnika, 23 Shops &amp;{' '}
-              {ITEMS_META.totalEntries} Items.
+              Sidequest guides, stock lists for 23 shops, and locations for {ITEMS_META.totalEntries} items.
             </p>
           </button>
 
@@ -700,11 +693,10 @@ export function LifestreamHubView({
               <span>·</span>
               <span>{ENEMIES_META.superbossCount} Weapons</span>
               <span>·</span>
-              <span>{ENEMIES_META.enemySkillLearnerCount} E.Skills</span>
+              <span>{ENEMIES_META.enemySkillLearnerCount} Enemy Skill Sources</span>
             </div>
             <p className="text-xs text-ink-secondary">
-              Field guide with Emerald, Ruby &amp; Ultimate Weapon guides, steals &amp; Source
-              Morphs.
+              Find enemy stats, boss strategies, and which items each enemy drops or carries.
             </p>
           </button>
 
@@ -733,7 +725,7 @@ export function LifestreamHubView({
               value={sectionStats.achDone}
             />
             <p className="text-xs text-ink-secondary">
-              32 PS Trophies / 31 Xbox (1,000G), Legacy Steam 2013 (36), &amp; 6 Edition Deltas.
+              32 PlayStation trophies, 31 Xbox achievements (1,000 Gamerscore), 36 Steam 2013 achievements, and 6 edition differences.
             </p>
           </button>
         </div>
@@ -745,11 +737,11 @@ export function LifestreamHubView({
           <div className="flex items-center gap-2">
             <StickyNote className="h-5 w-5 text-emerald-300" aria-hidden="true" />
             <h2 className="font-display text-lg font-bold text-white">
-              Personal Run Scratchpad
+              Your Notes
             </h2>
           </div>
           <span className="font-mono text-xs text-blue-100">
-            {notes.length.toLocaleString()} / {MAX_NOTES_LENGTH.toLocaleString()} chars · Auto-saved
+            {notes.length.toLocaleString()} / {MAX_NOTES_LENGTH.toLocaleString()} characters
           </span>
         </div>
         <div className="space-y-2 p-5">
@@ -762,13 +754,13 @@ export function LifestreamHubView({
             onChange={(e) => onUpdateNotes(e.target.value)}
             maxLength={MAX_NOTES_LENGTH}
             rows={4}
-            placeholder="Track your current party, Materia AP goals, Chocobo parent genders, or Enemy Skill orb assignments..."
+            placeholder="Write down anything you want to remember for your playthrough..."
             className="ff7-input font-mono text-xs"
           />
           <p className="flex items-center gap-1.5 text-xs text-ink-muted">
             <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>
-              Notes sync with your local save, JSON backups, and optional cloud profile. Active stop:{' '}
+              Notes are saved on this device and included in backup files. They sync if you sign in. Current stop:{' '}
               {activeStop
                 ? resolveSpoilerText(activeStop.title, activeStop.spoilerTitle, spoilerSafe, false)
                 : 'Complete'}

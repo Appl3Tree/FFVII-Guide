@@ -17,8 +17,8 @@ import type { SyncStatus } from '../types/guide';
 
 const AUTH_MODES: readonly { id: 'signin' | 'signup' | 'reset'; label: string }[] = [
   { id: 'signin', label: 'Sign In' },
-  { id: 'signup', label: 'Create' },
-  { id: 'reset', label: 'Reset' },
+  { id: 'signup', label: 'Create Account' },
+  { id: 'reset', label: 'Reset Password' },
 ];
 
 export interface AuthModalProps {
@@ -36,12 +36,12 @@ export interface AuthModalProps {
 }
 
 const STATUS_LABELS: Record<SyncStatus, string> = {
-  'local-only': 'Local Browser Storage Only',
-  'signed-out': 'Signed Out (Local Storage Active)',
-  syncing: 'Syncing with Cloud...',
+  'local-only': 'Saved on This Device',
+  'signed-out': 'Signed Out · Saved on This Device',
+  syncing: 'Syncing Progress...',
   synced: 'Synced Across Devices',
-  conflict: 'Sync Conflict Needs Resolution',
-  error: 'Sync Error',
+  conflict: 'Choose Which Progress to Keep',
+  error: 'Could Not Sync',
 };
 
 export function AuthModal({
@@ -136,7 +136,7 @@ export function AuthModal({
         }
         await onCreateAccount(trimmedEmail, password);
         setPassword('');
-        setNotice('Account created and cloud sync connected.');
+        setNotice('Account created. Your progress can now sync across devices.');
       } else {
         if (!password) {
           setLocalError('Enter your password.');
@@ -180,7 +180,7 @@ export function AuthModal({
       await onSignOut();
       setEmail('');
       setPassword('');
-      setNotice('Signed out. Guest progress remains saved locally in this browser.');
+      setNotice('Signed out. Guest progress is still saved on this device.');
     } catch (err) {
       setLocalError(err instanceof Error ? err.message : 'Unable to sign out.');
     } finally {
@@ -193,7 +193,7 @@ export function AuthModal({
       className="ff7-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Cloud Sync and Account"
+      aria-label="Cloud Account"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -210,13 +210,13 @@ export function AuthModal({
             ) : (
               <CloudOff className="h-5 w-5 text-emerald-300" aria-hidden="true" />
             )}
-            <h2 className="font-display text-lg font-bold text-white">Cloud Progress Sync</h2>
+            <h2 className="font-display text-lg font-bold text-white">Cloud Account</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="ff7-rail-btn px-2 py-1"
-            aria-label="Close cloud sync modal"
+            aria-label="Close cloud account settings"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -230,11 +230,10 @@ export function AuthModal({
 
           {!firebaseEnabled ? (
             <div className="ff7-panel-muted space-y-2 p-4 text-sm text-ink-secondary">
-              <p className="font-semibold text-ink">Local Browser Save Active</p>
+              <p className="font-semibold text-ink">Saved on This Device</p>
               <p className="text-xs leading-relaxed">
-                Every checklist item, preference, and Materia note is saved automatically on this
-                device. You can also move progress between devices anytime using the Backup &amp;
-                Export window.
+                Your progress, settings, and notes are saved here automatically. Use Backup to
+                save a file you can load on another device.
               </p>
             </div>
           ) : user ? (
@@ -244,12 +243,12 @@ export function AuthModal({
                   <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="font-semibold">Connected FF-Guides Account</span>
                 </div>
-                <p className="font-mono text-xs text-ink">
-                  {user.email ?? user.displayName ?? user.uid}
-                </p>
+                {(user.email || user.displayName) && (
+                  <p className="font-mono text-xs text-ink">{user.email || user.displayName}</p>
+                )}
                 <p className="text-xs text-ink-muted">
-                  Checklist progress, theme, Spoiler-Safe mode, edition focus, and notes sync
-                  automatically across devices. Focus mode and playstyle stay tailored per device.
+                  Your checklist, notes, theme, spoiler setting, and edition choice sync across
+                  devices. Your playstyle and Focus Mode settings stay on this device.
                 </p>
               </div>
 
@@ -284,7 +283,7 @@ export function AuthModal({
               <div
                 className="grid grid-cols-3 gap-1.5"
                 role="tablist"
-                aria-label="Authentication mode"
+                aria-label="Account options"
               >
                 {AUTH_MODES.map((tab, idx) => {
                   const selected = mode === tab.id;
@@ -331,7 +330,7 @@ export function AuthModal({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="ff7-input"
-                      placeholder="avalanche@midgar.example"
+                      placeholder="Your email address"
                     />
                   </div>
 

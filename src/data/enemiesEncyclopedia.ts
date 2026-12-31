@@ -28,7 +28,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "weaknesses": "Lightning (200%)",
     "drop": "Assault Gun (100%)",
     "recovery": "automatic",
-    "tactics": "Put Barret in the Back Row and hammer it with Cloud’s Bolt + Limit Breaks. HOLD ALL ATTACKS whenever its tail lifts—the PS1 text mistranslates this cue, and attacking while raised triggers a punishing Tail Laser counter."
+    "tactics": "Put Barret in the back row. Use Cloud’s Bolt and your Limit Breaks while the tail is down. When the tail lifts, stop attacking and heal or wait. Attacking then triggers Tail Laser, despite what the English warning says."
   },
   {
     "id": "enemy-air-buster",
@@ -49,7 +49,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "resistances": "Halves Fire",
     "drop": "Titan Bangle (100%)",
     "recovery": "automatic",
-    "tactics": "Starts in a Pincer Attack—physical hits and physical Limits against its exposed back deal 5× damage! Cast Bolt from the front and heal through Big Bomber (used at most 4× before switching to Energy Ball / Rear Gun)."
+    "tactics": "You start on both sides of Air Buster. Physical attacks and physical Limit Breaks deal 5× damage from behind. Use Bolt from the front and heal through Big Bomber. It can fire that at most four times before switching to Energy Ball or Rear Gun."
   },
   {
     "id": "enemy-aps",
@@ -151,7 +151,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "resistances": "Immune Earth, Poison",
     "drop": "Mythril Armlet (100%)",
     "recovery": "automatic",
-    "tactics": "Immediately follows Hundred Gunner with no menu break. Also airborne (Long Range / Magic only)—nuke with Bolt and cure Poison/Sleep from its C-Gun and AB Cannon."
+    "tactics": "This battle starts right after Hundred Gunner with no time to change gear. Use ranged attacks and spells like Bolt, and heal Poison or Sleep from C-Gun and AB Cannon."
   },
   {
     "id": "enemy-rufus",
@@ -330,7 +330,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "drop": "Wizer Staff (100%)",
     "recovery": "automatic",
     "missableNote": "Cave of the Gi seals permanently after this battle—confirm you collected Added Effect Materia before crossing the boss door!",
-    "tactics": "UNDEAD INSTANT-KILL: Throw a single X-Potion at Gi Nattak for a 100% 1-hit KO (Phoenix Down only has a 25% [1/4] success rate!). Ignore its two Soul Fire adds, which vanish once Gi Nattak falls."
+    "tactics": "Use an X-Potion on Gi Nattak for a guaranteed one-hit win. A Phoenix Down only has a 25% (1/4) chance. Ignore the two Soul Fires; they vanish when Gi Nattak falls."
   },
   {
     "id": "enemy-lost-number",
@@ -590,15 +590,15 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "locations": [
       "Great Glacier — Eastern Ice Cave (after touching Hot Spring)"
     ],
-    "level": 34,
+    "level": 32,
     "hp": "4,000",
     "mp": "160",
-    "exp": 900,
-    "ap": 90,
-    "gil": 1000,
+    "exp": 500,
+    "ap": 42,
+    "gil": 700,
     "weaknesses": "Fire (200%)",
     "resistances": "Absorbs Ice",
-    "steal": "Circlet (rare slot [8])",
+    "steal": "Circlet (~14.1% (9/64) at 10 levels above Snow)",
     "drop": "Ice Crystal (14.06% — disabled if you Steal Circlet!)",
     "recovery": "revisitable",
     "tactics": "Touch the Great Glacier Hot Spring first (and do not pass out!), then confront Snow in the eastern cave for Alexander. Wear Ribbon/Peace Ring against her Fascination (100% Confuse) counter! STEAL Circlet (+30 Mag/Spr) FIRST (which cancels her 14.06% Ice Crystal drop), then finish with L4 Suicide + Fire3 / Beta / Ifrit."
@@ -619,7 +619,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "ap": 240,
     "gil": 3000,
     "resistances": "Right Head absorbs Fire · Left Head absorbs Ice (neither head has an elemental weakness!)",
-    "steal": "Protect Ring (Right Head, rare slot [8])",
+    "steal": "Protect Ring (Right Head; ~14.1% (9/64) at 10 levels above it)",
     "drop": "Dragon Fang (100%)",
     "recovery": "permanent-missable",
     "missableNote": "Gaea’s Cliff is one-time only—steal Protect Ring from the Right Head (Mover in Northern Cave can also Morph Protect Ring later).",
@@ -685,7 +685,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "gil": 6000,
     "drop": "Imperial Guard (100% on Mandatory Disc 2 battle!)",
     "recovery": "permanent-missable",
-    "missableNote": "MISSABLE LIMITED ARMOR (1 of 2 natural copies; 3 w/ Northern Cave split dupe): During the mandatory Disc 2 Fort Condor battle, place 0 units and let the enemy reach the shack to fight Lv.37 CMD. Grand Horn—defeating it awards Imperial Guard, Huge Materia #2, AND Phoenix Materia!",
+    "missableNote": "During the final Fort Condor battle, let the enemy reach the shack to fight Lv. 37 CMD. Grand Horn. It drops Imperial Guard, one of two regular copies (you can get a third by splitting up in Northern Cave). Collect Phoenix outside and talk to the old man for the Huge Materia after winning.",
     "tactics": "Intentionally skip placing tower-defense units on the mandatory Disc 2 battle to trigger this quick 8,000 HP fight. Blast it with Bahamut/Neo Bahamut/Limits, then step outside to collect Phoenix Materia!"
   },
   {
@@ -724,7 +724,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "exp": 2700,
     "ap": 250,
     "gil": 4000,
-    "steal": "Touph Ring (rare slot [8] — Copy #1 of 2 max!)",
+    "steal": "Touph Ring (~14.1% (9/64) at 10 levels above Reno; first of 2 copies)",
     "recovery": "permanent-missable",
     "missableNote": "PERMANENTLY MISSABLE STEAL: Visit Sunken Gelnika BEFORE parachuting into Midgar on Disc 2, or Reno & Rude vanish from Gelnika and Touph Ring #1 is lost forever!",
     "tactics": "Wear Ribbon against Neo Turk Light (100% Confuse) and steal Touph Ring (+50 Vit, +50 Spr) from Reno and Ziedrich from Rude. Both are vulnerable to Stop/Slow, and unlike Gongaga/Midgar, defeating one here does NOT make the other flee."
@@ -744,7 +744,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "exp": 5500,
     "ap": 360,
     "gil": 5000,
-    "steal": "Ziedrich (rare slot [8] — Copy #1 of 3 max!)",
+    "steal": "Ziedrich (~14.1% (9/64) at 10 levels above Rude; first of 3 copies)",
     "drop": "Elixir (100% if not stolen)",
     "recovery": "permanent-missable",
     "missableNote": "PERMANENTLY MISSABLE STEAL: Must dive to Sunken Gelnika BEFORE Disc 2 Midgar Raid to steal Ziedrich #1 (+100 DEF, +98 MDEF, halves all elements!).",
@@ -791,7 +791,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "steal": "Rising Sun (100% — PERMANENTLY MISSABLE Yuffie Double-AP Shuriken!)",
     "recovery": "permanent-missable",
     "missableNote": "PERMANENTLY MISSABLE WEAPON STEAL: This mandatory battle is the SOLE source of Yuffie’s Rising Sun! Steal it before dealing killing blows.",
-    "tactics": "Unlocks Diamond Disintegrator trophy. Weak to Lightning (200%) from Turn 1 even while physically immune! Equip Double-AP gear (35,000 EXP / 3,500 AP!), STEAL Rising Sun immediately, keep Big Guard up, and hammer it with Bolt3, Trine, Bahamut ZERO, and Limits (after 2–3 Summons/Limits it starts a 3-turn Countdown ending in Diamond Flash: 7/8 current HP + 100% Silence, never lethal on its own)."
+    "tactics": "Unlocks Diamond Disintegrator. Weak to Lightning (200%) from Turn 1 even while normal physical hits do nothing. Wear double-AP gear (35,000 EXP and 3,500 AP), steal Rising Sun right away, keep Big Guard up, and attack with Bolt3, Trine, Bahamut ZERO, and Limit Breaks. After 2 or 3 summons or Limits, it starts a 3-turn countdown ending in Diamond Flash, which cuts current HP by 87.5% (7/8) and inflicts Silence (never lethal on its own)."
   },
   {
     "id": "enemy-turks-reno-midgar",
@@ -994,7 +994,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
       "Shadow Flare"
     ],
     "recovery": "automatic",
-    "tactics": "Final boss of FFVII (unlocks A Feat of Meteoric Proportions). Always opens with Wall (strip with DeBarrier/DeSpell/Holy Torch → cast Slow!), ascends OUT OF MELEE RANGE on Turns 4–8 (use Long Range/Magic/Summons/Limits), and cycles Pale Horse (Sadness/Frog/Small—Ribbon blocks!), Shadow Flare, DeSpell, Break/Heartless Angel, and Super Nova (15/16 current HP + Confuse/Silence/Slow, never lethal on its own). Gains +30k HP per Lv.99 hero (excl. Aeris) and +80k if KotR was used on Phase 1.",
+    "tactics": "Win this battle for A Feat of Meteoric Proportions. Remove the opening Wall with DeBarrier, DeSpell, or Holy Torch, then cast Slow. On turns 4 through 8, use ranged attacks, Magic, Summons, or Limit Breaks while the boss is out of melee range. Ribbon blocks Pale Horse (Sadness, Frog, Small). Also brace for Shadow Flare, DeSpell, Break, Heartless Angel, and Super Nova, which cuts current HP by 93.75% (15/16) with Confuse, Silence, and Slow, but cannot KO you on its own. The boss gains 30,000 HP per Lv. 99 party member except Aeris, and another 80,000 if you used Knights of the Round in Phase 1.",
     "spoilerSafeTactics": "Final confrontation of FFVII (unlocks A Feat of Meteoric Proportions). Always opens with a defensive barrier (dispel and cast Slow!), ascends out of melee range mid-cycle (use Long Range/Magic/Summons/Limits), and cycles heavy ailments + percentage-HP attacks. Equip Ribbons on all 3 allies, keep Megalixirs/White Wind ready, and finish with Lv.4 Limits, 4×-Cut, or Knights of the Round."
   },
   {
@@ -1046,7 +1046,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
       "Shadow Flare"
     ],
     "recovery": "revisitable",
-    "tactics": "Unlocks Ruby Render trophy. Starts invulnerable and ejects party members permanently with Whirlsand whenever >1 ally is alive! CRITICAL ENTRY TRICK: Enter battle with 2 party members ALREADY KO’d so Ruby immediately plants its 2 Tentacles in the sand without casting Whirlsand, then revive allies (or solo it). VULNERABLE TO PARALYSIS: Use Dazers (steal from Boundfat) or W-Summon Hades + Knights of the Round → Mime loop to keep Ruby permanently paralyzed so it NEVER counters KotR with Ultima! Equip Ribbon + Final Attack=Phoenix as backup, and trade Desert Rose to the Kalm Traveler for a Gold Chocobo."
+    "tactics": "Ruby Weapon starts invulnerable and can remove party members from the fight with Whirlsand. Start with two party members knocked out so Ruby plants both tentacles at once without using Whirlsand. Then revive your allies or fight with one character. Keep Ruby paralyzed with Dazers (steal them from Boundfat) or use W-Summon to cast Hades and Knights of the Round, then repeat with Mime. It cannot counter with Ultima while paralyzed. Wear Ribbon and link Final Attack with Phoenix for backup. Defeating Ruby earns Ruby Render and a Desert Rose you can trade for a Gold Chocobo in Kalm."
   },
   {
     "id": "enemy-emerald-weapon",
@@ -1640,7 +1640,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "enemySkills": [
       "L4 Suicide"
     ],
-    "tactics": "Immune to Manipulate—bring an Enemy Skill carrier whose Level is a multiple of 4 so L4 Suicide connects. Essential trigger for learning Chocobuckle later."
+    "tactics": "Wait for Mu to cast L4 Suicide. Give Enemy Skill Materia to a character whose level is a multiple of 4 so it hits them. Use it to learn Chocobuckle."
   },
   {
     "id": "enemy-kalm-fang",
@@ -1788,7 +1788,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "enemySkills": [
       "Flame Thrower"
     ],
-    "tactics": "Found in the northwest chamber of Mythril Mine; casts Flame Thrower (10 MP Fire) naturally without needing Manipulate."
+    "tactics": "In the northwest room of Mythril Mine, wait for Ark Dragon to cast Flame Thrower (Fire, 10 MP) on the character wearing Enemy Skill."
   },
   {
     "id": "enemy-madouge",
@@ -1893,7 +1893,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "enemySkills": [
       "White Wind"
     ],
-    "tactics": "Return to Junon plains once you have Manipulate Materia, Manipulate Zemzelett, and cast White Wind (full current-HP AoE heal + status cure) onto your party."
+    "tactics": "Come back to the Junon plains after Cait Sith joins. Use his Manipulate Materia on Zemzelett, then have the enemy cast White Wind on your party. It heals the party by the caster’s current HP and clears status ailments."
   },
   {
     "id": "enemy-capparwire",
@@ -2239,7 +2239,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "gil": 175,
     "steal": "Saraha Nut (12.7%)",
     "drop": "Saraha Nut (12.7%)",
-    "tactics": "Identifies Good Chocobos on Gold Saucer World Map tracks (look for 2× Spencer escorts ONLY when catching Good breeding parents!)."
+    "tactics": "On the tracks near Gold Saucer, two Spencers accompany a Good chocobo."
   },
   {
     "id": "enemy-land-worm",
@@ -2325,7 +2325,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "steal": "Phoenix Down (50.8%)",
     "morph": "Power Source",
     "drop": "Hi-Potion (12.7%)",
-    "tactics": "Encountered in Gongaga’s ruined Mako Reactor. Earliest reliable Morph target for Power Source (Strength +1), though Sunken Gelnika’s Unknown is faster with Conformer."
+    "tactics": "Look for Heavy Tank in Gongaga’s ruined reactor."
   },
   {
     "id": "enemy-flower-prong",
@@ -2808,7 +2808,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "enemySkills": [
       "Death Force"
     ],
-    "tactics": "Found on Wutai beaches. Vulnerable to Manipulate (disregard outdated guides)—Manipulate to cast Death Force (3 MP Instant Death immunity) and steal Adaman Bangle (+93 DEF)."
+    "tactics": "Look for Adamantaimai on Wutai beaches. Use Manipulate to make it cast Death Force (3 MP) to block instant death. Steal Adaman Bangle for 93 Defense."
   },
   {
     "id": "enemy-razor-weed",
@@ -3074,7 +3074,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "enemySkills": [
       "Death Sentence"
     ],
-    "tactics": "Revisitable learner for Death Sentence if skipped in Cave of the Gi, and the easiest farmable source to steal Dazers (for paralyzing Ruby Weapon!)."
+    "tactics": "Learn Death Sentence here if you missed it in the Cave of the Gi. Boundfat is also an easy enemy to steal Dazers from more than once."
   },
   {
     "id": "enemy-vlakorados",
@@ -3095,7 +3095,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "steal": "Carob Nut (50.8%)",
     "morph": "Elixir",
     "drop": "Carob Nut (50.8%)",
-    "tactics": "Primary source of Carob Nuts (50.8% Steal AND 50.8% Drop) for breeding Blue, Green, and Black Chocobos! Has 33,333 HP—steal Carob Nut and flee, or nuke with Aqualung/Beta/Morph for an Elixir."
+    "tactics": "With 33,333 HP, this enemy takes a while to beat. You can steal a Carob Nut and run, or defeat it normally for a chance at a nut. Cast Aqualung or Beta to weaken it, then finish with Morph if you want an Elixir instead."
   },
   {
     "id": "enemy-trickplay",
@@ -3164,7 +3164,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "gil": 50,
     "morph": "Antarctic Wind",
     "drop": "Hi-Potion (12.7%)",
-    "tactics": "Identifies Wonderful Chocobos on Icicle Area tracks (look for 1–2× Jumping escorts with NO Bandersnatches when catching your Wonderful parent for Gold Chocobo!)."
+    "tactics": "On the tracks around Icicle Inn, a chocobo with one or two Jumping enemies and no Bandersnatches is a Wonderful chocobo."
   },
   {
     "id": "enemy-blue-dragon",
@@ -3485,7 +3485,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "enemySkills": [
       "Goblin Punch"
     ],
-    "tactics": "Found on Goblin Island (NE forested island). Teaches 0-MP Goblin Punch (8× damage when Lv matches target) and steals/drops Zeio Nuts required for Gold Chocobo breeding!"
+    "tactics": "Look for Goblins on the forested island in the northeast. Let one cast Goblin Punch on your Enemy Skill wearer. The move costs 0 MP and deals 8× damage when the caster and target are the same level. You can steal a Zeio Nut or wait for one to drop."
   },
   {
     "id": "enemy-cactuer",
@@ -4517,7 +4517,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "gil": 386,
     "steal": "Dazers (50.8%)",
     "drop": "Eye Drop (12.7%)",
-    "tactics": "Earliest revisitable Dazers source on Disc 1 (50.8% Steal)—stock up early for Ruby Weapon paralysis lockdown! Watch for Paralysis from its Stun Needle."
+    "tactics": "This is the earliest enemy you can return to for Dazers on Disc 1 (50.8% Steal). Stock up; Dazers can paralyze some tough enemies. Its Stun Needle can also paralyze you."
   },
   {
     "id": "enemy-nibel-wolf",
@@ -5013,7 +5013,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "steal": "T/S Bomb (50.8%)",
     "morph": "T/S Bomb",
     "drop": "T/S Bomb (12.7%)",
-    "tactics": "Primary source of T/S Bomb (Demi2 battle item) via Steal, Drop, or Morph."
+    "tactics": "Flapbeat carries T/S Bomb, an item that casts Demi2."
   },
   {
     "id": "enemy-joker",

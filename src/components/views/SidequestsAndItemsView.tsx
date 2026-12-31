@@ -305,11 +305,11 @@ export function SidequestsAndItemsView({
             <Package className="h-5 w-5 text-emerald-300" aria-hidden="true" />
             <div>
               <h1 className="font-display text-xl font-bold text-white">
-                Sidequests, Shops (23) &amp; Items Encyclopedia ({ITEMS_META.totalEntries})
+                Sidequests, Shops (23) &amp; Items ({ITEMS_META.totalEntries})
               </h1>
               <p className="text-xs text-blue-100">
-                Gold Chocobo lineage, Fort Condor, 4 Huge Materia, 6 Flyers, Battle Square,
-                Gelnika Sources &amp; Ancient Forest
+                Chocobo breeding, Fort Condor, Huge Materia, Turtle’s Paradise flyers, Battle
+                Square, Sunken Gelnika, and the Ancient Forest.
               </p>
             </div>
           </div>
@@ -383,7 +383,7 @@ export function SidequestsAndItemsView({
             }
           >
             <Trees className="h-4 w-4" aria-hidden="true" />
-            <span>Flyers ({counts.flyersDone}/6), Battle Sq &amp; Gelnika</span>
+            <span>Flyers ({counts.flyersDone}/6), Battle Square &amp; Gelnika</span>
           </button>
           <button
             id="ff7-sq-tab-shops"
@@ -454,11 +454,11 @@ export function SidequestsAndItemsView({
                 Modern HD · Krakka Green RNG Fix
               </h2>
               <p className="text-ink-secondary">
-                Modern HD ports use a deterministic seed that makes old PS1 soft-reset RNG loops
-                unreliable. Always save <strong>OUTSIDE</strong> the barn before moving or breeding
-                a Chocobo. If the wrong gender or color hatches, reload, feed{' '}
-                <strong>1× Krakka Green</strong> (or exit/re-enter the barn) to advance the RNG
-                table, and try again!
+                On modern HD versions, reloading a save gives the same chocobo outcome unless you
+                shift the RNG first. Save <strong>outside</strong> the barn before moving or
+                breeding a chocobo. If you get the wrong gender or color, reload, feed{' '}
+                <strong>one Krakka Green</strong> (or step out and back into the barn), and try
+                again.
               </p>
             </div>
             <div className="ff7-panel space-y-1.5 p-3.5 text-xs">
@@ -595,10 +595,10 @@ export function SidequestsAndItemsView({
 
             <div className="space-y-2 p-4">
               <p className="text-xs text-ink-secondary">
-                All <strong>15 playable Fort Condor windows</strong> are tracked in True 100%.
-                For <strong>Imperial Guard</strong> on the Mandatory Disc 2 battle, let one enemy
-                reach the shack to fight <strong>CMD. Grand Horn</strong> directly in normal
-                battle — then climb outside to claim <strong>Phoenix</strong> Materia!
+                All <strong>15 playable Fort Condor fights</strong> are tracked in True 100%. On
+                the mandatory Disc 2 battle, place no units and let an enemy reach the shack so you
+                can beat <strong>CMD. Grand Horn</strong> for <strong>Imperial Guard</strong>, then
+                step outside for <strong>Phoenix</strong> Materia.
               </p>
 
               <div className="space-y-2 pt-1">
@@ -659,7 +659,7 @@ export function SidequestsAndItemsView({
                       className="ff7-panel-muted scroll-mt-36 flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs text-ink-muted lg:scroll-mt-24"
                     >
                       <span>
-                        <strong className="font-mono">{tag} (Unplayable Story Window):</strong>{' '}
+                        <strong className="font-mono">{tag} (Story-Locked):</strong>{' '}
                         <SpoilerText
                           safeText={fc.window}
                           spoilerText={fc.spoilerWindow}
@@ -833,7 +833,7 @@ export function SidequestsAndItemsView({
                 </h2>
               </div>
               <span className="font-mono text-xs text-blue-100">
-                Press Square / X / Y anytime to reset to entrance
+                Press Square (X on Xbox, Y on Switch) to reset the puzzles without losing loot
               </span>
             </div>
             <div className="space-y-3 p-5">
@@ -1076,8 +1076,7 @@ export function SidequestsAndItemsView({
                 aria-hidden="true"
               />
               <p className="font-semibold text-ink">
-                Could not load the {ITEMS_META.totalEntries}-entry Items &amp; Equipment
-                Encyclopedia. Check your connection and retry.
+                Could not load the items list. Check your connection and try again.
               </p>
               <button
                 type="button"
@@ -1090,7 +1089,7 @@ export function SidequestsAndItemsView({
             </div>
           ) : itemsLoading || !itemsCatalog ? (
             <div className="ff7-window p-6 text-center text-sm text-ink-secondary">
-              Loading {ITEMS_META.totalEntries}-entry Items &amp; Equipment Encyclopedia...
+              Loading items list...
             </div>
           ) : (
             <>

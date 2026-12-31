@@ -201,13 +201,12 @@ export function MateriaAndEnemySkillsView({
                 Materia (83) &amp; Enemy Skills (24)
               </h1>
               <p className="text-xs text-blue-100">
-                5-color catalog, 3 Master synthesis paths, 4 Enemy Skill orbs, linked combos &amp;
-                Triple-AP farms
+                Find all five types of Materia, get the three Master Materia, and learn which orbs to link.
               </p>
             </div>
           </div>
           <span className="font-mono text-xs font-bold text-emerald-300">
-            {materiaCounts.owned}/83 Materia · {eskillCounts.learned}/24 E.Skills
+            {materiaCounts.owned}/83 Materia · {eskillCounts.learned}/24 Enemy Skills
           </span>
         </div>
 
@@ -273,7 +272,7 @@ export function MateriaAndEnemySkillsView({
             }
           >
             <Flame className="h-4 w-4" aria-hidden="true" />
-            <span>Linked Combos &amp; AP Farms (10)</span>
+            <span>Materia Combos &amp; Leveling Tips</span>
           </button>
         </div>
       </section>
@@ -301,15 +300,14 @@ export function MateriaAndEnemySkillsView({
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
               <div className="space-y-0.5 text-xs">
                 <p className="font-display text-sm font-bold uppercase tracking-wide">
-                  200-Slot Materia Cap Warning — Silent Permanent Deletion!
+                  Make Room for Rare Materia
                 </p>
                 <p>
-                  Keep Materia inventory below <strong>180/200</strong> before catching{' '}
-                  <strong>Kujata</strong> or winning <strong>Final Attack</strong> in Battle Square
-                  — at 200/200, both are silently deleted forever! Note:{' '}
-                  <strong>Underwater</strong> comes pre-MASTERED at 0 AP and never spawns a second
-                  copy (and is silently deleted first if you master another Materia at 200/200 while
-                  unequipped).
+                  Keep fewer than <strong>180 of 200 slots</strong> filled before picking up{' '}
+                  <strong>Kujata</strong> or winning <strong>Final Attack</strong> in Battle Square.
+                  If all 200 slots are full, you lose either orb for good. <strong>Underwater</strong>{' '}
+                  is already mastered at 0 AP and never makes another copy. Keep it equipped so the
+                  game doesn’t discard it first if you master another Materia with a full inventory.
                 </p>
               </div>
             </div>
@@ -318,7 +316,7 @@ export function MateriaAndEnemySkillsView({
               onClick={() => switchTab('synergies')}
               className="ff7-btn-danger py-1.5 text-xs"
             >
-              Read 4 Overflow Rules
+              See How to Keep Your Materia
             </button>
           </div>
 
@@ -364,7 +362,7 @@ export function MateriaAndEnemySkillsView({
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search Materia name, spell, stat mod, or location..."
+                  placeholder="Search Materia, spells, stats, or locations..."
                   aria-label="Search 83 Materia catalog"
                   className="ff7-input py-1.5 pl-8 text-xs"
                 />
@@ -417,10 +415,10 @@ export function MateriaAndEnemySkillsView({
                     {mat.maxAp.toLocaleString()} AP)
                   </p>
                   <p className="text-ink-secondary">
-                    <strong className="text-ink">Stat Mods:</strong> {mat.statMods}
+                    <strong className="text-ink">Stat Changes:</strong> {mat.statMods}
                   </p>
                   <p className="text-ink-secondary">
-                    <strong className="text-ink">Acquisition:</strong>{' '}
+                    <strong className="text-ink">Where to Find It:</strong>{' '}
                     <SpoilerText
                       safeText={mat.spoilerSafeAcquisition ?? mat.acquisition}
                       spoilerText={mat.spoilerSafeAcquisition ? mat.acquisition : undefined}
@@ -457,14 +455,12 @@ export function MateriaAndEnemySkillsView({
               />
               <div className="space-y-1 text-xs leading-relaxed">
                 <h2 className="font-display text-base font-bold text-ink">
-                  CRITICAL: Already-Learned Orb Blocking &amp; Godo’s Pagoda Trine Rule!
+                  How to Teach Trine to All Four Copies
                 </h2>
                 <p className="text-ink-secondary">
-                  In FF VII (1997), if a character equips <strong>two</strong> Enemy Skill Materia
-                  and <strong>Orb #1 already knows a skill</strong> (e.g., <strong>Trine</strong>{' '}
-                  from Materia Keeper), <strong>Orb #2 is BLOCKED from learning it</strong> on that
-                  character! Always equip unlearned Enemy Skill orbs on characters who are NOT
-                  wearing an orb that already knows the skill.
+                  If a character has an Enemy Skill Materia that already knows a move, none of the
+                  other copies they wear can learn that move. Put copies that need to learn it on
+                  a character who isn’t wearing a copy that knows it.
                 </p>
                 <p className="text-ink-secondary">
                   To get <strong>Trine</strong> on all 4 Enemy Skill orbs: grab Copy #1 (Shinra HQ
@@ -481,7 +477,7 @@ export function MateriaAndEnemySkillsView({
           <section className="ff7-window overflow-hidden">
             <div className="ff7-window-header px-5 py-3">
               <h2 className="font-display text-base font-bold text-white">
-                All 4 Enemy Skill Materia Orb Copy Locations
+                Where to Find All 4 Enemy Skill Materia
               </h2>
             </div>
             <div className="grid gap-3 p-4 sm:grid-cols-2">
@@ -590,12 +586,12 @@ export function MateriaAndEnemySkillsView({
                     <strong className="text-ink">Effect:</strong> {es.effect}
                   </p>
                   <p className="text-ink-secondary">
-                    <strong className="text-mako">Earliest Learner:</strong> {es.earliestLearner} (
+                    <strong className="text-mako">First Enemy to Learn From:</strong> {es.earliestLearner} (
                     {es.location})
                   </p>
                   {es.otherLearners && es.otherLearners.length > 0 && (
                     <p className="text-ink-secondary">
-                      <strong className="text-ink">Other Learners:</strong>{' '}
+                      <strong className="text-ink">Other Enemies That Teach It:</strong>{' '}
                       {es.otherLearners.join(', ')}
                     </p>
                   )}
@@ -632,7 +628,7 @@ export function MateriaAndEnemySkillsView({
           <section className="ff7-window overflow-hidden">
             <div className="ff7-window-header px-5 py-3">
               <h2 className="font-display text-lg font-bold text-white">
-                Endgame Triple-AP &amp; Lv.99 Farm · Northern Cave Swamp
+                Northern Cave: Level Up Party Members and Materia
               </h2>
             </div>
             <div className="grid gap-4 p-5 md:grid-cols-2">
@@ -664,7 +660,7 @@ export function MateriaAndEnemySkillsView({
 
               <div className="ff7-panel space-y-2 p-4 text-xs">
                 <h3 className="font-display text-base font-bold text-mako">
-                  2. Magic Pot &amp; Mover Loop (Northern Cave Left → Up Swamp)
+                  2. Fight Magic Pots and Movers on the Left/Upper Path
                 </h3>
                 <ul className="list-disc space-y-1.5 pl-4 text-ink-secondary">
                   <li>
@@ -691,7 +687,7 @@ export function MateriaAndEnemySkillsView({
           <section className="ff7-window overflow-hidden">
             <div className="ff7-window-header px-5 py-3">
               <h2 className="font-display text-lg font-bold text-white">
-                Top 10 Linked-Slot Materia Synergies
+                10 Useful Materia Combos
               </h2>
             </div>
             <div className="grid gap-3 p-5 md:grid-cols-2">
@@ -712,7 +708,7 @@ export function MateriaAndEnemySkillsView({
                   <p className="text-xs leading-relaxed text-ink-secondary">{combo.breakdown}</p>
                   {combo.caveat && (
                     <p className="text-[11px] font-semibold text-meteor">
-                      Caveat: {combo.caveat}
+                      Watch out: {combo.caveat}
                     </p>
                   )}
                 </article>
@@ -724,7 +720,7 @@ export function MateriaAndEnemySkillsView({
           <section className="ff7-window overflow-hidden">
             <div className="ff7-window-header px-5 py-3">
               <h2 className="font-display text-lg font-bold text-white">
-                200-Slot Inventory Overflow &amp; Auto-Deletion Traps (4)
+                How to Avoid Losing Materia When Your Inventory Is Full
               </h2>
             </div>
             <div className="grid gap-3 p-5 md:grid-cols-2">
@@ -741,13 +737,13 @@ export function MateriaAndEnemySkillsView({
                     </span>
                   </div>
                   <p className="text-ink-secondary">
-                    <strong className="text-ink">Trigger:</strong> {warn.trigger}
+                    <strong className="text-ink">When it happens:</strong> {warn.trigger}
                   </p>
                   <p className="text-ink-secondary">
-                    <strong className="text-meteor">Consequence:</strong> {warn.consequence}
+                    <strong className="text-meteor">What happens:</strong> {warn.consequence}
                   </p>
                   <p className="text-ink-secondary">
-                    <strong className="text-mako">Prevention:</strong> {warn.prevention}
+                    <strong className="text-mako">How to avoid it:</strong> {warn.prevention}
                   </p>
                 </article>
               ))}

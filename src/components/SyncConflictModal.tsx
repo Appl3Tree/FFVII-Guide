@@ -13,7 +13,7 @@ export interface SyncConflictModalProps {
 }
 
 function formatStamp(ts: number): string {
-  if (!ts) return 'No timestamp';
+  if (!ts) return 'Save time not available';
   try {
     return new Date(ts).toLocaleString();
   } catch {
@@ -59,8 +59,6 @@ export function SyncConflictModal({
 
   const localCount = Object.values(conflict.localState.checked).filter(Boolean).length;
   const cloudCount = Object.values(conflict.cloudState.checked).filter(Boolean).length;
-  const labelFor = (id: string) =>
-    resolveLabel ? resolveLabel(id, spoilerSafe) : id.replace(/[-_]+/g, ' ');
 
   async function choose(choice: 'local' | 'cloud' | 'merge') {
     setSignOutError(null);
@@ -94,7 +92,7 @@ export function SyncConflictModal({
       className="ff7-modal-backdrop ff7-modal-backdrop-conflict z-[60]"
       role="dialog"
       aria-modal="true"
-      aria-label="Resolve Cloud Sync Conflict"
+      aria-label="Choose Which Progress to Keep"
     >
       <div
         ref={dialogRef}
@@ -103,13 +101,13 @@ export function SyncConflictModal({
       >
         <div className="ff7-window-header flex items-center gap-2 px-4 py-3">
           <ShieldAlert className="h-5 w-5 text-emerald-300" aria-hidden="true" />
-          <h2 className="font-display text-lg font-bold text-white">Sync Conflict Detected</h2>
+          <h2 className="font-display text-lg font-bold text-white">Choose Which Progress to Keep</h2>
         </div>
 
         <div className="space-y-4 overflow-y-auto p-5 text-sm">
           <p className="text-ink-secondary">
-            Your browser and cloud save both have different checklist items marked. Choose how you
-            want to reconcile them.
+            The checklist on this device and the one in your cloud account have different items
+            checked. You can combine them or keep just one.
           </p>
 
           <div className="grid gap-3 sm:grid-cols-2">
@@ -126,7 +124,7 @@ export function SyncConflictModal({
                   </p>
                   <ul className="mt-1 max-h-28 list-disc space-y-0.5 overflow-y-auto pl-4 text-xs text-ink-muted">
                     {conflict.onlyLocalIds.slice(0, 12).map((id) => (
-                      <li key={id}>{labelFor(id)}</li>
+                      <li key={id}>{resolveLabel?.(id, spoilerSafe) ?? 'Checklist item'}</li>
                     ))}
                     {conflict.onlyLocalIds.length > 12 && (
                       <li>+{conflict.onlyLocalIds.length - 12} more</li>
@@ -145,11 +143,11 @@ export function SyncConflictModal({
               {conflict.onlyCloudIds.length > 0 && (
                 <div className="pt-1">
                   <p className="text-[11px] font-semibold text-ink-secondary">
-                    Only in cloud ({conflict.onlyCloudIds.length}):
+                    Only in your cloud account ({conflict.onlyCloudIds.length}):
                   </p>
                   <ul className="mt-1 max-h-28 list-disc space-y-0.5 overflow-y-auto pl-4 text-xs text-ink-muted">
                     {conflict.onlyCloudIds.slice(0, 12).map((id) => (
-                      <li key={id}>{labelFor(id)}</li>
+                      <li key={id}>{resolveLabel?.(id, spoilerSafe) ?? 'Checklist item'}</li>
                     ))}
                     {conflict.onlyCloudIds.length > 12 && (
                       <li>+{conflict.onlyCloudIds.length - 12} more</li>
@@ -178,7 +176,7 @@ export function SyncConflictModal({
               className="ff7-btn-primary flex-1"
             >
               <GitMerge className="h-4 w-4" aria-hidden="true" />
-              <span>Merge Both</span>
+              <span>Combine Progress</span>
             </button>
             <button
               type="button"
@@ -187,7 +185,7 @@ export function SyncConflictModal({
               className="ff7-btn flex-1"
             >
               <HardDrive className="h-4 w-4" aria-hidden="true" />
-              <span>Keep Device</span>
+              <span>Keep This Device’s Progress</span>
             </button>
             <button
               type="button"
@@ -196,7 +194,7 @@ export function SyncConflictModal({
               className="ff7-btn flex-1"
             >
               <CloudDownload className="h-4 w-4" aria-hidden="true" />
-              <span>Use Cloud</span>
+              <span>Use Cloud Progress</span>
             </button>
           </div>
 
@@ -209,7 +207,7 @@ export function SyncConflictModal({
                 className="ff7-btn w-full text-xs"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
-                <span>Sign Out &amp; Continue Offline (Keeps Local Progress)</span>
+                <span>Sign Out and Keep This Device’s Progress</span>
               </button>
             </div>
           )}

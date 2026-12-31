@@ -57,6 +57,9 @@ type DiscFilter = 'all' | DiscEra;
 
 const MATERIA_BY_ID = new Map(MATERIA_CATALOG.map((m) => [m.id, m]));
 const ESKILL_BY_ID = new Map(ENEMY_SKILLS.map((e) => [e.id, e]));
+const SKILLS_NEEDING_MANIPULATE = new Set(
+  ENEMY_SKILLS.filter((skill) => skill.needsManipulate).map((skill) => skill.name),
+);
 const CHARACTER_BY_ID = new Map(PARTY_CHARACTERS.map((c) => [c.id, c]));
 const ACHIEVEMENT_BY_ID = new Map(ACHIEVEMENTS.map((a) => [a.id, a]));
 
@@ -67,9 +70,9 @@ const PRIORITY_CLASS: Record<'essential' | 'recommended' | 'optional', string> =
 };
 
 const DISC_JUMP_GROUPS: readonly { disc: DiscEra; label: string }[] = [
-  { disc: 'disc-1', label: 'Disc 1 · Midgar to Forgotten Capital' },
-  { disc: 'disc-2', label: 'Disc 2 · Huge Materia & Midgar Raid' },
-  { disc: 'disc-3', label: 'Disc 3 · Northern Cave & Weapons' },
+  { disc: 'disc-1', label: 'Disc 1' },
+  { disc: 'disc-2', label: 'Disc 2' },
+  { disc: 'disc-3', label: 'Disc 3' },
 ];
 
 export function WalkthroughView({
@@ -233,11 +236,10 @@ export function WalkthroughView({
             <Compass className="h-5 w-5 text-emerald-300" aria-hidden="true" />
             <div>
               <h1 className="font-display text-xl font-bold text-white">
-                Disc 1–3 Chronological Walkthrough (26 Stops)
+                Walkthrough: 26 Stops Across Discs 1–3
               </h1>
               <p className="text-xs text-blue-100">
-                Zero-missable route with inline shops, boss tactics, stop checklists &amp; 12
-                Permanent Cutoff Gates
+                Follow the story, find gear and shops, and check what you might miss before moving on.
               </p>
             </div>
           </div>
@@ -284,14 +286,14 @@ export function WalkthroughView({
               }
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{focusMode ? 'Focus Mode: ON (1 Stop)' : 'Focus Mode'}</span>
+              <span>{focusMode ? 'Focus Mode: One Stop' : 'Focus Mode'}</span>
             </button>
 
             {focusMode && wakeLock.status === 'active' && (
               <span
                 role="status"
                 className="ff7-pill recovery-revisitable inline-flex items-center gap-1"
-                title="Screen Wake Lock is active while Focus Mode is on"
+                title="Focus Mode is keeping your screen on"
               >
                 <Sun className="h-3 w-3" aria-hidden="true" />
                 <span>Screen Awake</span>
@@ -302,9 +304,8 @@ export function WalkthroughView({
               <span
                 role="status"
                 className="ff7-pill recovery-conditional-missable"
-                title={wakeLock.error}
               >
-                Wake Lock Unavailable
+                This device may turn off its screen while you play
               </span>
             )}
 
@@ -368,7 +369,7 @@ export function WalkthroughView({
                     const statusSuffix = done
                       ? ' — Done'
                       : step.gate?.isPermanentPonr && !gateSafe
-                        ? ' — Cutoff Pending'
+                        ? ' — Cutoff Items Left'
                         : '';
                     const safeTitle = resolveSpoilerText(
                       step.title,
@@ -413,6 +414,10 @@ export function WalkthroughView({
         </div>
       ) : (
         visibleSteps.map((step) => {
+          const canSteal = step.order >= 4; // Pick up Steal in the sewers.
+          const canLearnEnemySkills = step.order >= 5; // Pick up Enemy Skill at Shinra HQ.
+          const canManipulate = step.order >= 9; // Cait Sith joins with Manipulate at Gold Saucer.
+          const canMorph = step.order >= 14; // Pick up Morph at the Temple of the Ancients.
           const linkedMateria = (step.linkedMateriaIds ?? [])
             .map((id) => MATERIA_BY_ID.get(id))
             .filter((m): m is NonNullable<typeof m> => Boolean(m));
@@ -482,7 +487,7 @@ export function WalkthroughView({
                   }
                   disabledReason={
                     gateEval && !gateEval.isSafe
-                      ? `Blocked by Permanent Cutoff Gate below (${gateEval.remainingIds.length} required ${gateEval.remainingIds.length === 1 ? 'check' : 'checks'} remaining).`
+                      ? `Check the ${gateEval.remainingIds.length} remaining ${gateEval.remainingIds.length === 1 ? 'item' : 'items'} in the cutoff checklist below before marking this stop complete.`
                       : undefined
                   }
                   onToggle={() => handleToggleStepComplete(step)}
@@ -510,7 +515,7 @@ export function WalkthroughView({
                 {/* Step-by-Step Directions */}
                 <div className="ff7-panel-muted space-y-2 p-3.5">
                   <h3 className="font-display text-sm font-bold uppercase tracking-wide text-mako">
-                    Step-by-Step Route Directions
+                    What to Do
                   </h3>
                   <ol className="list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-ink-secondary">
                     {step.directions.map((dir, i) => (
@@ -530,7 +535,7 @@ export function WalkthroughView({
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="font-display text-sm font-bold uppercase tracking-wide text-ink">
-                        Route Pickups &amp; Missables ({pickupsCleared}/{step.pickups.length})
+                        Pickups &amp; Missables ({pickupsCleared}/{step.pickups.length})
                       </h3>
                     </div>
                     <div className="grid gap-2 md:grid-cols-2">
@@ -577,7 +582,7 @@ export function WalkthroughView({
                       <span className="flex items-center gap-2">
                         <ShoppingBag className="h-4 w-4 text-mako" aria-hidden="true" />
                         <span>
-                          Inline Town Shops &amp; Priority Buys ({step.inlineShops.length})
+                          Shops &amp; What to Buy ({step.inlineShops.length})
                         </span>
                       </span>
                       <ChevronDown
@@ -656,7 +661,7 @@ export function WalkthroughView({
                       <span className="flex items-center gap-2">
                         <Swords className="h-4 w-4 text-meteor" aria-hidden="true" />
                         <span>
-                          Boss Tactics, Steals &amp; Enemy Skills ({step.bosses.length})
+                          Boss Fights ({step.bosses.length})
                         </span>
                       </span>
                       <ChevronDown
@@ -698,7 +703,7 @@ export function WalkthroughView({
                                 {boss.resistances}
                               </p>
                             )}
-                            {boss.steal && (
+                            {canSteal && boss.steal && (
                               <p className="text-ink-secondary">
                                 <strong className="text-mako">Steal:</strong> {boss.steal}
                               </p>
@@ -708,12 +713,12 @@ export function WalkthroughView({
                                 <strong className="text-ink">Drop:</strong> {boss.drop}
                               </p>
                             )}
-                            {boss.morph && (
+                            {canMorph && boss.morph && (
                               <p className="text-ink-secondary">
                                 <strong className="text-ink">Morph:</strong> {boss.morph}
                               </p>
                             )}
-                            {boss.enemySkills && boss.enemySkills.length > 0 && (
+                            {canLearnEnemySkills && boss.enemySkills && boss.enemySkills.length > 0 && (
                               <p className="text-ink-secondary">
                                 <strong className="text-mako">Enemy Skills:</strong>{' '}
                                 {boss.enemySkills.join(', ')}
@@ -758,8 +763,7 @@ export function WalkthroughView({
                       <span className="flex items-center gap-2">
                         <ShieldAlert className="h-4 w-4 text-mako" aria-hidden="true" />
                         <span>
-                          Stop Area Enemies &amp; Encounters ({linkedEnemyIds.length}{' '}
-                          {linkedEnemyIds.length === 1 ? 'foe' : 'foes'} here)
+                          Enemies in This Area ({linkedEnemyIds.length})
                         </span>
                       </span>
                       <ChevronDown
@@ -870,13 +874,13 @@ export function WalkthroughView({
                                         {enemy.weaknesses}
                                       </p>
                                     )}
-                                    {enemy.steal && (
+                                    {canSteal && enemy.steal && (
                                       <p>
                                         <strong className="text-mako">Steal:</strong>{' '}
                                         {enemy.steal}
                                       </p>
                                     )}
-                                    {enemy.morph && (
+                                    {canMorph && enemy.morph && (
                                       <p>
                                         <strong className="text-mako">Morph:</strong>{' '}
                                         {enemy.morph}
@@ -887,33 +891,36 @@ export function WalkthroughView({
                                         <strong className="text-ink">Drop:</strong> {enemy.drop}
                                       </p>
                                     )}
-                                    {enemy.enemySkills && enemy.enemySkills.length > 0 && (
-                                      <div className="flex flex-wrap items-center gap-1 pt-0.5">
-                                        <strong className="text-ink">Enemy Skills:</strong>
-                                        {enemy.enemySkills.map((sk) => (
-                                          <span
-                                            key={sk}
-                                            className="ff7-pill ff7-materia-magic"
-                                          >
-                                            {sk}
-                                          </span>
-                                        ))}
-                                      </div>
-                                    )}
-                                    {enemy.tactics && (
-                                      <p className="leading-relaxed">
-                                        <strong className="text-ink">Tactics:</strong>{' '}
-                                        <SpoilerText
-                                          safeText={enemy.spoilerSafeTactics ?? enemy.tactics}
-                                          spoilerText={
-                                            enemy.spoilerSafeTactics
-                                              ? enemy.tactics
-                                              : undefined
-                                          }
-                                          spoilerSafe={spoilerSafe}
-                                        />
-                                      </p>
-                                    )}
+                                    {canLearnEnemySkills &&
+                                      enemy.enemySkills?.some((skill) =>
+                                        canManipulate || !SKILLS_NEEDING_MANIPULATE.has(skill)
+                                      ) && (
+                                        <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                                          <strong className="text-ink">Enemy Skills:</strong>
+                                          {enemy.enemySkills.map((skill) =>
+                                            (canManipulate || !SKILLS_NEEDING_MANIPULATE.has(skill)) && (
+                                              <span key={skill} className="ff7-pill ff7-materia-magic">
+                                                {skill}
+                                              </span>
+                                            )
+                                          )}
+                                        </div>
+                                      )}
+                                    {enemy.tactics &&
+                                      (canManipulate || !enemy.enemySkills?.some((skill) => SKILLS_NEEDING_MANIPULATE.has(skill))) && (
+                                        <p className="leading-relaxed">
+                                          <strong className="text-ink">Tactics:</strong>{' '}
+                                          <SpoilerText
+                                            safeText={enemy.spoilerSafeTactics ?? enemy.tactics}
+                                            spoilerText={
+                                              enemy.spoilerSafeTactics
+                                                ? enemy.tactics
+                                                : undefined
+                                            }
+                                            spoilerSafe={spoilerSafe}
+                                          />
+                                        </p>
+                                      )}
                                   </div>
                                 </div>
 
@@ -941,7 +948,7 @@ export function WalkthroughView({
                       <span className="flex items-center gap-2">
                         <Sparkles className="h-4 w-4 text-mako" aria-hidden="true" />
                         <span>
-                          Stop Materia ({linkedMateria.length} linked at this stop)
+                          Materia at This Stop ({linkedMateria.length})
                         </span>
                       </span>
                       <ChevronDown
@@ -992,21 +999,6 @@ export function WalkthroughView({
                               <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                             </button>
                           </div>
-                          <p className="text-xs text-ink-secondary">
-                            <strong className="text-ink">Acquisition:</strong>{' '}
-                            <SpoilerText
-                              safeText={mat.spoilerSafeAcquisition ?? mat.acquisition}
-                              spoilerText={
-                                mat.spoilerSafeAcquisition ? mat.acquisition : undefined
-                              }
-                              spoilerSafe={spoilerSafe}
-                            />
-                            {mat.cutoffNote && (
-                              <span className="ml-1.5 font-semibold text-meteor">
-                                ({mat.cutoffNote})
-                              </span>
-                            )}
-                          </p>
                         </div>
                       ))}
                     </div>
@@ -1020,7 +1012,7 @@ export function WalkthroughView({
                       <span className="flex items-center gap-2">
                         <Zap className="h-4 w-4 text-mako" aria-hidden="true" />
                         <span>
-                          Stop Enemy Skills ({linkedEskills.length} learnable here)
+                          Enemy Skills You Can Learn Here ({linkedEskills.length})
                         </span>
                       </span>
                       <ChevronDown
@@ -1052,8 +1044,7 @@ export function WalkthroughView({
                                 }
                                 subtitle={
                                   <span>
-                                    <strong>Effect:</strong> {es.effect} ·{' '}
-                                    <strong>Learner:</strong> {es.earliestLearner} ({es.location})
+                                    <strong>Effect:</strong> {es.effect}
                                   </span>
                                 }
                               />
@@ -1069,7 +1060,7 @@ export function WalkthroughView({
                               }
                               className="ff7-btn shrink-0 py-1 text-[11px]"
                             >
-                              <span>E.Skills</span>
+                              <span>Skill Details</span>
                               <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                             </button>
                           </div>
@@ -1084,15 +1075,14 @@ export function WalkthroughView({
                   </details>
                 )}
 
-                {/* Inline At-Use Hero Dossier (REAL Hero + Ultimate Weapon Checkboxes + Optional Jump) */}
+                {/* Party members who join here */}
                 {linkedHeroes.length > 0 && (
                   <details className="ff7-details">
                     <summary>
                       <span className="flex items-center gap-2">
                         <Users className="h-4 w-4 text-mako" aria-hidden="true" />
                         <span>
-                          Stop Party &amp; Ultimate Weapons ({linkedHeroes.length} hero{' '}
-                          {linkedHeroes.length === 1 ? 'spotlight' : 'spotlights'})
+                          Party Members ({linkedHeroes.length})
                         </span>
                       </span>
                       <ChevronDown
@@ -1119,7 +1109,7 @@ export function WalkthroughView({
                                 }
                                 subtitle={
                                   <span>
-                                    <strong>{hero.role}</strong> · {hero.weaponType} ·{' '}
+                                    <strong>{hero.weaponType}</strong> ·{' '}
                                     <SpoilerText
                                       safeText={hero.recruitment}
                                       spoilerText={hero.spoilerRecruitment}
@@ -1127,23 +1117,6 @@ export function WalkthroughView({
                                     />
                                   </span>
                                 }
-                              />
-                              <CheckBoxRow
-                                id={`wt-uwpn-${step.id}-${hero.ultimateWeapon.checkId}`}
-                                checked={checked[hero.ultimateWeapon.checkId] === true}
-                                onToggle={() =>
-                                  onToggleChecked(hero.ultimateWeapon.checkId)
-                                }
-                                compact
-                                monoTag={`ATK ${hero.ultimateWeapon.attack}`}
-                                label={`Ultimate Weapon: ${hero.ultimateWeapon.name}`}
-                                badge={
-                                  <RecoveryBadge
-                                    status={hero.ultimateWeapon.recovery}
-                                    compact
-                                  />
-                                }
-                                subtitle={`${hero.ultimateWeapon.location} · Formula: ${hero.ultimateWeapon.formula}`}
                               />
                             </div>
                             <button
@@ -1157,7 +1130,7 @@ export function WalkthroughView({
                               }
                               className="ff7-btn shrink-0 py-1 text-[11px]"
                             >
-                              <span>Limits &amp; Bio</span>
+                              <span>Character Guide</span>
                               <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                             </button>
                           </div>

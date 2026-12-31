@@ -207,14 +207,13 @@ export function PartyAndDateView({
                 Party (9), Limit Breaks (55), Ultimate Weapons &amp; Barret Date
               </h1>
               <p className="text-xs text-blue-100">
-                Complete hero roster, unlock rules for all 55 Limits, hidden Ultimate Weapon
-                formulas &amp; Best Bromance planner
+                See how to recruit each character, learn their Limit Breaks, find their best weapons, and get Barret’s date.
               </p>
             </div>
           </div>
           <span className="font-mono text-xs font-bold text-emerald-300">
             {stats.heroesDone}/9 Heroes · {stats.limitsDone}/{stats.totalLimits} Limits ·{' '}
-            {stats.uwpnsDone}/9 UW
+            {stats.uwpnsDone}/9 Ultimate Weapons
           </span>
         </div>
 
@@ -279,9 +278,9 @@ export function PartyAndDateView({
                 {(
                   [
                     ['all', 'All 9 Heroes'],
-                    ['core', 'Core 7'],
+                    ['core', '7 Story Recruits'],
                     ['optional', 'Optional 2 (Yuffie & Vincent)'],
-                    ['missable', 'Missable Limits / Ultimates'],
+                    ['missable', 'Missable Limit Breaks & Weapons'],
                   ] as const
                 ).map(([id, label]) => (
                   <button
@@ -425,13 +424,13 @@ export function PartyAndDateView({
                     }
                     subtitle={
                       <span>
-                        <strong>Recruitment:</strong>{' '}
+                        <strong>How to Recruit:</strong>{' '}
                         <SpoilerText
                           safeText={ch.recruitment}
                           spoilerText={ch.spoilerRecruitment}
                           spoilerSafe={spoilerSafe}
                         />{' '}
-                        · <strong>Profile:</strong> {ch.statProfile}
+                        · <strong>Strengths:</strong> {ch.statProfile}
                       </span>
                     }
                   />
@@ -456,12 +455,12 @@ export function PartyAndDateView({
                       {uw.growth.startsWith('None') ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-amber-800 px-2 py-0.5 text-[11px] font-bold text-white dark:bg-amber-300 dark:text-slate-950">
                           <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                          <span>0× AP Growth — Do Not Farm Materia Here!</span>
+                          <span>Materia Earns No AP</span>
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 rounded-full bg-emerald-700 px-2 py-0.5 text-[11px] font-bold text-white dark:bg-emerald-400 dark:text-slate-950">
                           <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                          <span>1× Normal AP Growth (Sole Exception!)</span>
+                          <span>The Only Ultimate Weapon With Normal AP Growth</span>
                         </span>
                       )}
                     </div>
@@ -483,7 +482,7 @@ export function PartyAndDateView({
 
                     <div className="space-y-1 pl-1 text-xs">
                       <p className="text-ink-secondary">
-                        <strong className="text-ink">Hidden Damage Formula:</strong>{' '}
+                        <strong className="text-ink">How Damage Scales:</strong>{' '}
                         <code className="rounded bg-blue-950/10 px-1.5 py-0.5 text-[11px] dark:bg-slate-950/70">
                           {uw.formula}
                         </code>
@@ -596,16 +595,16 @@ export function PartyAndDateView({
                   <span>PERMANENTLY MISSABLE · DISC 1 STOP 13 CUTOFF</span>
                 </span>
                 <h2 className="font-display text-xl font-bold text-ink">
-                  Guaranteed Barret Gold Saucer Date Route (Best Bromance)
+                  How to Get the Barret Date (Best Bromance)
                 </h2>
                 <p className="text-xs text-ink-secondary">
-                  Zero glitch loops required. Tie-breaker priority if equal:{' '}
-                  <strong>Aeris &gt; Tifa &gt; Yuffie &gt; Barret</strong> — Barret MUST strictly
-                  lead every candidate entering Gold Saucer 2nd Visit.
+                  Your choices change a hidden score for each party member. Barret needs more points
+                  than everyone else before your second Gold Saucer visit. For tied scores, the game
+                  picks Aeris first, then Tifa, Yuffie, and finally Barret. No glitches needed.
                 </p>
               </div>
               <span className="ff7-pill recovery-revisitable">
-                +{dateSummary.margin} Point Winning Margin!
+                Barret Wins by {dateSummary.margin} Points
               </span>
             </div>
 
@@ -686,7 +685,7 @@ export function PartyAndDateView({
           <section className="ff7-window overflow-hidden">
             <div className="ff7-window-header px-5 py-3">
               <h3 className="font-display text-base font-bold text-white">
-                Chronological {BARRET_DATE_ROUTE.length}-Choice Barret Affection Route
+                Barret’s {BARRET_DATE_ROUTE.length} Choices in Order
               </h3>
             </div>
             <div className="overflow-x-auto">
@@ -695,9 +694,9 @@ export function PartyAndDateView({
                   <tr className="border-b bg-[var(--bg-panel-muted)] font-mono text-[11px] uppercase text-ink-muted ff7-divider">
                     <th className="px-3 py-2.5">#</th>
                     <th className="px-3 py-2.5">Location</th>
-                    <th className="px-3 py-2.5">Prompt &amp; Optimal Choice</th>
-                    <th className="px-3 py-2.5 text-center">Δ (A / T / Y / B)</th>
-                    <th className="px-3 py-2.5 text-center">Running (A / T / Y / B)</th>
+                    <th className="px-3 py-2.5">What to Say or Do</th>
+                    <th className="px-3 py-2.5 text-center">Point Change (Aeris / Tifa / Yuffie / Barret)</th>
+                    <th className="px-3 py-2.5 text-center">Total (Aeris / Tifa / Yuffie / Barret)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -715,7 +714,7 @@ export function PartyAndDateView({
                       </td>
                       <td className="px-3 py-2.5 space-y-1">
                         <p className="text-ink-muted">{step.prompt}</p>
-                        <p className="font-semibold text-ink">→ {step.optimalAction}</p>
+                        <p className="font-semibold text-ink">{step.optimalAction}</p>
                         {(step.note || step.spoilerNote) && (
                           <p className="text-[11px] italic text-ink-secondary">
                             <SpoilerText

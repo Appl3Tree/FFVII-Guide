@@ -23,13 +23,13 @@ const PONR_CARD_META: readonly PonrCardMeta[] = [
     stepId: 'step-04',
     discLabel: 'D1',
     safeTitle: 'Midgar Slums & Pillar',
-    safeReminder: 'Iron Bangle · Steal · Choco/Mog',
+    safeReminder: 'Iron Bangle · Disguise · Spared Battery',
   },
   {
     stepId: 'step-05',
     discLabel: 'D1',
     safeTitle: 'Shinra HQ Disc 1 Raid',
-    safeReminder: 'Flyer #2 · E.Skill #1 · Coupons',
+    safeReminder: 'Flyer #2 · Enemy Skill #1 · Coupons',
   },
   {
     stepId: 'step-08',
@@ -76,7 +76,7 @@ const PONR_CARD_META: readonly PonrCardMeta[] = [
   {
     stepId: 'step-22',
     discLabel: 'D2',
-    safeTitle: 'Wutai, Gelnika & Huge',
+    safeTitle: 'Before the Midgar Raid',
     safeReminder: '4 Huge Materia · Flyer #6 · Turks',
   },
   {
@@ -268,7 +268,7 @@ export function DiscRoutePonrSchematic({
               key={card.stepId}
               role="button"
               tabIndex={0}
-              aria-label={`Jump to Stop ${card.order} ${card.title}: ${card.isSafe ? 'Gate clear' : `${card.remaining} required checks remaining`}`}
+              aria-label={`Jump to Stop ${card.order} ${card.title}: ${card.isSafe ? 'Checklist complete' : `${card.remaining} items left`}`}
               onClick={() => onJumpToStep(card.stepId)}
               onKeyDown={(e) => handleSvgKeyDown(e, () => onJumpToStep(card.stepId))}
               className="cursor-pointer"

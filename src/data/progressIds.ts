@@ -36,22 +36,22 @@ export const PLAYSTYLE_META: Record<
   { label: string; shortLabel: string; description: string }
 > = {
   story: {
-    label: 'Story / Casual · Zero Missables',
+    label: 'Story',
     shortLabel: 'Story',
     description:
-      'All 26 chronological stops plus EVERY permanent missable and all 12 Permanent Cutoff Gates (Wall Market Consummate Cross-dresser, Best Bromance Barret Date, Aeris’s Great Gospel, Temple of the Ancients, Gaea’s Cliff, Whirlwind Maze, Tifa-leader Piano & Curse Rings, all 4 Huge Materia / Bahamut ZERO, Midgar Raid’s Missing Score & HP Shout, and Trine / Pandora’s Box) — zero Lv.99 or 99M Gil grinding.',
+      'Follow all 26 stops and use the 12 cutoff checklists to avoid missing anything for good. Skip long leveling and Gil goals.',
   },
   platinum: {
     label: 'Platinum / Achievements (Modern HD)',
     shortLabel: 'Platinum',
     description:
-      'Every requirement for Gaia’s Guardian (32 PS4/PS5 Trophies · 31 Xbox & Steam 2026 App 3837340 / 1,000G): all 26 stops, every permanent missable & cutoff gate, all 9 heroes, all 55 Limit Breaks (required for all 8 Lv.4 manuals + Cait Sith’s Slots), all 9 Ultimate Weapons, Gold Chocobo breeding, all 4 Huge Materia, all Summons & trophy-critical Materia, and all 32 Modern Trophies.',
+      'Everything in Story, plus the modern trophies and achievements and the gear and sidequests covered along the way.',
   },
   '100%': {
     label: 'True 100% Completion',
     shortLabel: 'True 100%',
     description:
-      'Everything in Platinum plus ALL 83 Materia, ALL 24 Enemy Skills, all 15 playable Fort Condor battles, all 6 Turtle’s Paradise Flyers, and every route pickup for complete 100% tracking.',
+      'Everything in Platinum, plus all 83 Materia, 24 Enemy Skills, 15 playable Fort Condor fights, 6 Turtle’s Paradise flyers, and every pickup listed in the walkthrough.',
   },
 };
 
@@ -307,7 +307,7 @@ export function getProgressLabel(id: string, spoilerSafe: boolean): string {
   if (!spoilerSafe && SPOILER_LABEL_BY_ID[id]) {
     return SPOILER_LABEL_BY_ID[id];
   }
-  return PROGRESS_LABEL_BY_ID[id] ?? id;
+  return PROGRESS_LABEL_BY_ID[id] ?? 'Checklist item';
 }
 
 export function getPlaystyleSummary(

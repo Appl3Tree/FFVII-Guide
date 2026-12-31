@@ -31,7 +31,7 @@ export function ChocoboBreedingTreeSchematic({
         viewBox="0 0 980 400"
         className="h-auto w-full min-w-[680px] select-none"
         role="group"
-        aria-label={`Gold Chocobo breeding lineage tree schematic. ${stepsDone} of 6 breeding steps completed.`}
+        aria-label={`How to breed a Gold Chocobo. ${stepsDone} of 6 steps complete.`}
       >
         {/* Outer Plate */}
         <rect x="4" y="4" width="972" height="392" rx="10" strokeWidth="2" className="svg-bg" />
@@ -39,7 +39,7 @@ export function ChocoboBreedingTreeSchematic({
         {/* Header Bar */}
         <rect x="18" y="16" width="944" height="38" rx="6" strokeWidth="1.5" className="svg-bg-inner" />
         <text x="32" y="40" fontSize="14.5" className="svg-title">
-          GOLD CHOCOBO BREEDING LINEAGE TREE &amp; MODERN HD RNG
+          HOW TO BREED A GOLD CHOCOBO
         </text>
         <g
           role="button"
@@ -354,13 +354,13 @@ export function ChocoboBreedingTreeSchematic({
         {/* Bottom Companion Plates: Modern HD Krakka Green RNG + Manual Stamina Secret */}
         <rect x="18" y="312" width="464" height="72" rx="8" strokeWidth="1.4" className="svg-bg-inner" />
         <text x="32" y="335" fontSize="12.5" className="svg-title">
-          MODERN HD · KRAKKA GREEN RNG SHIFT
+          TRY AGAIN WITH A KRAKKA GREEN
         </text>
         <text x="32" y="355" fontSize="10.5" className="svg-sublabel">
           Save OUTSIDE barn before moving/breeding. Wrong color or gender?
         </text>
         <text x="32" y="373" fontSize="10.5" className="font-mono font-bold fill-[#065f46] dark:fill-[#6ee7b7]">
-          Reload → feed 1 Krakka Green or re-enter barn → retry!
+          Reload, feed a Krakka Green or re-enter the barn, then try again.
         </text>
 
         <rect x="498" y="312" width="464" height="72" rx="8" strokeWidth="1.4" className="svg-bg-inner" />

@@ -180,11 +180,10 @@ export function AchievementsAndEditionsView({
             <Trophy className="h-5 w-5 text-emerald-300" aria-hidden="true" />
             <div>
               <h1 className="font-display text-xl font-bold text-white">
-                Trophies (32), Legacy Steam 2013 (36) &amp; Edition Deltas (6)
+                Trophies, Achievements &amp; Edition Differences
               </h1>
               <p className="text-xs text-blue-100">
-                Modern HD PS4/PS5 (32) · Xbox &amp; Steam 2026 App 3837340 (31 /{' '}
-                {modernStats.gsTotal.toLocaleString()}G) · Separate Legacy Steam 2013 table
+                32 on PlayStation, 31 on Xbox and Steam 2026, and 36 in the 2013 Steam release.
               </p>
             </div>
           </div>
@@ -235,7 +234,7 @@ export function AchievementsAndEditionsView({
             }
           >
             <Monitor className="h-4 w-4" aria-hidden="true" />
-            <span>Legacy Steam 2013 · App 39140 ({legacyDone}/36)</span>
+            <span>Steam 2013 Achievements ({legacyDone}/36)</span>
           </button>
           <button
             id="ff7-ach-tab-editions"
@@ -256,7 +255,7 @@ export function AchievementsAndEditionsView({
             }
           >
             <GitCompare className="h-4 w-4" aria-hidden="true" />
-            <span>6 Edition Deltas (HD vs Steam 2013 vs PS1)</span>
+            <span>6 Edition Differences</span>
           </button>
         </div>
       </section>
@@ -277,13 +276,13 @@ export function AchievementsAndEditionsView({
             />
             <div className="space-y-1">
               <h2 className="font-display text-sm font-bold uppercase tracking-wide text-ink">
-                100% Trophy &amp; Achievement-Safe Built-In Boosters (Modern HD Remaster)
+                You Can Use Built-In Boosts and Still Earn Trophies
               </h2>
               <p className="text-ink-secondary">
-                All three built-in Modern HD toggles — <strong>L3 (3× Speed)</strong>,{' '}
-                <strong>R3 (Battle Enhancement: Max HP/MP + Instant Limit)</strong>, and{' '}
-                <strong>L3 + R3 (No Random Encounters)</strong> — NEVER disable Trophies or
-                Achievements on PS4/PS5, Xbox, Switch, or Steam 2026 (App 3837340)!
+                In the modern HD remaster, press <strong>L3</strong> for 3× Speed, <strong>R3</strong>{' '}
+                for full HP, MP, and Limit gauges, or <strong>L3 + R3</strong> to turn off random
+                encounters. Using these boosts doesn’t block trophies or achievements on PS4/PS5,
+                Xbox, or Steam 2026. Switch has the boosts but no achievements.
               </p>
             </div>
           </section>
@@ -327,7 +326,7 @@ export function AchievementsAndEditionsView({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search Modern trophies, Gamerscore, or roadmap tips..."
+                placeholder="Search trophy names, Gamerscore, or tips..."
                 aria-label="Search Modern HD trophies"
                 className="ff7-input py-1.5 pl-8 text-xs"
               />
@@ -381,7 +380,7 @@ export function AchievementsAndEditionsView({
                 </div>
 
                 <p className="pl-1 leading-relaxed text-ink-secondary">
-                  <strong className="text-mako">Roadmap:</strong>{' '}
+                  <strong className="text-mako">How to Earn It:</strong>{' '}
                   <SpoilerText
                     safeText={ach.spoilerSafeTip ?? ach.roadmapTip}
                     spoilerText={ach.spoilerSafeTip ? ach.roadmapTip : undefined}
@@ -414,16 +413,14 @@ export function AchievementsAndEditionsView({
                 aria-hidden="true"
               />
               <h2 className="font-display text-base font-bold text-ink">
-                Legacy PC / Steam 2013 (App 39140) — Separate 36-Achievement List
+                Older PC and Steam 2013: 36 Achievements
               </h2>
             </div>
             <p className="text-ink-secondary">
-              This table is kept separate from the Modern 32 PS4/PS5 / 31 Xbox &amp; Steam 2026
-              (App 3837340) checklist and does <strong>not</strong> inflate the {TOTAL_TRACKABLES}
-              -item True 100% completion counter. Legacy Steam 2013 includes per-hero Lv.1 Limit
-              Break
-              achievements plus extra completion grinds (such as <strong>Master of Gil</strong>{' '}
-              99,999,999 Gil) without Modern HD’s built-in L3/R3 boosters.
+              These achievements do not count toward the {TOTAL_TRACKABLES} items in the main
+              checklist. The 2013 release has achievements for each character’s first Limit Break
+              and goals like collecting 99,999,999 Gil for Master of Gil. It does not have the
+              remaster’s L3 or R3 boosts.
             </p>
           </section>
 
@@ -535,7 +532,7 @@ export function AchievementsAndEditionsView({
                   </div>
                   <div className="ff7-panel space-y-1 p-3">
                     <p className="font-display text-xs font-bold uppercase tracking-wide text-steel">
-                      Legacy Steam 2013 (App 39140)
+                      Steam 2013
                     </p>
                     <p className="leading-relaxed text-ink-secondary">
                       {delta.legacySteam2013}
@@ -549,7 +546,7 @@ export function AchievementsAndEditionsView({
                   </div>
                 </div>
                 <p className="ff7-panel-muted p-3 text-ink-secondary">
-                  <strong className="text-ink">100% Route Impact:</strong> {delta.impactNote}
+                  <strong className="text-ink">What to Do:</strong> {delta.impactNote}
                 </p>
               </div>
             </article>

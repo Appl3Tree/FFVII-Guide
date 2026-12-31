@@ -24,14 +24,16 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     recommendedLevel: 'Lv. 6–8',
     isOneTimeDungeon: true,
     summary:
-      'Infiltrate Mako Reactor No. 1 with Cloud and Barret, pick up your first Restore Materia, defeat Guard Scorpion without attacking while its tail is raised, and set up the Best Bromance Barret Date route in Sector 8 and on the train home.',
+      'Follow Cloud and Barret into Mako Reactor No. 1. Pick up Restore, beat Guard Scorpion, and get everyone back to the train.',
     directions: [
       'Examine the fallen MPs for 2 Potions, then head down the platform to win the first fight. Use the field-marker button (Select on PS1): red arrows show exits, green mark ladders. Follow the team through the gate and into the door at the northwest end of the reactor yard.',
-      'In the security hall, put Barret in the back row with Order; his gun still does full damage. Talk to Biggs for the first security door and Jessie for the second. Detour into the south room for a Phoenix Down, then have Jessie open the elevator and press its wall switch.',
+      'Cloud starts with Ice and Lightning Materia already equipped, so choose Magic in battle to cast Ice or Bolt.',
+      'Taking damage fills a character’s Limit gauge. When it’s full, Attack changes to Limit: choose it to use a special move like Cloud’s Braver or Barret’s Big Shot.',
+      'In the security hall, use Order in the menu to move Barret to the back row. He takes less damage from close-range attacks and his gun still does full damage. Ask Biggs to open the first door and Jessie to open the second. Pick up the Phoenix Down in the south room, then have Jessie open the elevator and press its wall switch.',
       'Follow Jessie downstairs and across the gap. After her ladder tip, descend and pick up the Potion by her feet. Climb down again, cross the pipe bridge and descend to the save point. On the next screen take Restore from the walkway and examine the valve.',
       'After Guard Scorpion, equip the Assault Gun on Barret and retrace the ladders, pipe and stairs. Interact with Jessie to free her leg or the exit stays blocked. The 10:00 clock runs in menus and during fights; only an actual battle pause stops it. Ride the elevator back and follow the team out.',
-      'Sector 8: Pick “Nothing... hey...” and buy the 1 Gil flower to enable Marlene’s +5 Barret choice at 7th Heaven. Head south to the fountain, pick up the Potion near the southwest exit, then choose whether to fight or run when the guards surround you before catching the train.',
-      'On the train, go into the next car and talk to Jessie twice. Answer “Looking forward to it” for −3 Tifa affection, then speak to Barret or Biggs to continue.',
+      'In Sector 8, pick “Nothing... hey...” and buy the flower for 1 Gil. Keep it for Marlene. Go south to the fountain, pick up the Potion near the southwest exit, and fight or run when the guards surround you. Both choices get you to the train.',
+      'On the train, go into the next car. If you’re following Barret’s choices in Party & Date, talk to Jessie twice and answer “Looking forward to it.” Speak to Barret or Biggs to continue.',
     ],
     bosses: [
       {
@@ -42,7 +44,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         drop: 'Assault Gun (Barret)',
         recommendedParty: 'Cloud & Barret (Back Row)',
         tactics:
-          'Two cycles of Search Scope → Rifle or Tail, then the tail rises for two turns. Cast Bolt and fire Barret’s gun while the tail is down; heal or wait while raised. The English warning is misleading: attacking into a raised tail triggers Tail Laser on both characters.',
+          'Guard Scorpion uses Search Scope before firing its rifle or striking with its tail. After two rounds of this, it raises its tail for two turns. Cast Bolt and fire Barret’s gun while the tail is down. When it goes up, heal or wait: attacking now triggers Tail Laser on both characters, despite the warning in the English game.',
         recovery: 'automatic',
       },
     ],
@@ -50,11 +52,10 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       { id: 'char-cloud', label: 'Cloud Strife joins party', location: 'Sector 1 Station', category: 'character', recovery: 'automatic' },
       { id: 'char-barret', label: 'Barret Wallace joins party', location: 'Sector 1 Station', category: 'character', recovery: 'automatic' },
       { id: 'ach-first-blood', label: 'First Blood Trophy (Win 1st battle)', location: 'Sector 1 Platform', category: 'event', recovery: 'automatic' },
-      { id: 'mat-ice', label: 'Ice Materia (Cloud initial)', location: 'Cloud starting gear', category: 'materia', recovery: 'automatic' },
-      { id: 'mat-lightning', label: 'Lightning Materia (Cloud initial)', location: 'Cloud starting gear', category: 'materia', recovery: 'automatic' },
+      { id: 'mat-ice', label: 'Ice Materia', location: 'Already equipped on Cloud', category: 'materia', recovery: 'automatic' },
+      { id: 'mat-lightning', label: 'Lightning Materia', location: 'Already equipped on Cloud', category: 'materia', recovery: 'automatic' },
       { id: 'mat-restore', label: 'Restore Materia', location: 'Mako Reactor No. 1 core walkway', category: 'materia', recovery: 'revisitable' },
     ],
-    linkedMateriaIds: ['mat-ice', 'mat-lightning', 'mat-restore'],
     linkedEnemyIds: [
       'enemy-mp',
       'enemy-guard-hound',
@@ -66,7 +67,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     linkedCharacterIds: ['char-cloud', 'char-barret'],
     linkedAchievementIds: ['ach-first-blood', 'ach-breaking-new-ground'],
-    editionNote: 'Button names in this route are the original PlayStation labels; use the equivalent button on your controller. Original PS1 uses Circle to confirm, while modern PS uses X in menus; follow each minigame’s own prompts. Modern HD’s 3× Speed, Battle Enhancement and No Encounters don’t disable trophies. Turn off No Encounters for enemy pickups and skills.',
+    editionNote: 'Use the matching buttons on your controller. On original PlayStation, Circle confirms; modern PlayStation versions use X in menus. Follow the buttons shown in each minigame. In the HD remaster, 3× Speed, Battle Enhancement, and No Encounters don’t block trophies. Switch off No Encounters if you want to fight enemies for their items.',
     checkId: 'step-01',
   },
   {
@@ -80,14 +81,16 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     recommendedLevel: 'Lv. 8–10',
     isOneTimeDungeon: true,
     summary:
-      'Buy Iron Bangle before boarding the Reactor No. 5 train, pick up All Materia above the weapon shop, and get all +17 Barret affection points available in this stop.',
+      'Visit 7th Heaven and learn how to set up your Materia. Buy an Iron Bangle and pick up All before getting on the train to Reactor No. 5.',
     directions: [
-      'In Sector 7, follow Barret to 7th Heaven. Give your flower to Marlene (+5 Barret), decline Tifa’s drink and say “...Sorry” when she reminds you of the promise. Use the pinball lift to visit the basement, then return upstairs for Barret’s 1,500 Gil. The next morning, tell Tifa “Barret’s snoring kept me up...” (+5 Barret).',
-      'Before boarding the train, buy Iron Bangle for 160 Gil from the woman behind the weapon-shop fence. This is the only shop that carries it, and boarding is the permanent cutoff. The Beginner’s Hall on 2F has All on the floor and a chest with an Ether. Rest on 3F for 10 Gil if needed; spare Ethers sell for 750 Gil. Link Lightning with All in Cloud’s linked weapon slots for multi-target Bolt.',
-      'On the train, go to Tifa at the monitor. When the alarm starts, sprint through all cars before lockdown (+5 Barret and +5 Tifa). Optional, if you have time: speak to the man in the rear of car 1 for a Phoenix Down and answer “Yeah” to the man near the exit in car 2 for a Hi-Potion. In car 3 chase the pickpocket back and pick the bottom reply (“That’s right”) to retrieve the stolen item.',
+      'Follow Barret to 7th Heaven. For Barret’s route, give the flower to Marlene, turn down Tifa’s drink, and say “...Sorry” when she brings up the promise. Use the pinball lift to visit the basement, then go back upstairs to collect Barret’s 1,500 Gil. The next morning, tell Tifa “Barret’s snoring kept me up...” if you’re following his choices.',
+      'When Barret brings up Materia the next morning, watch the tutorial. The Materia menu lets you put orbs into slots on weapons or armor. Put a blue Support orb next to a matching orb in two slots joined by a line to make them work together.',
+      'Buy an Iron Bangle for 160 Gil from the woman behind the weapon-shop fence before you board the train. This is the only shop that sells it. Upstairs in the Beginner’s Hall, pick up All and open the Ether chest. You can rest on the third floor for 10 Gil, and spare Ethers sell for 750 Gil.',
+      'Try putting Lightning and All in a linked pair on Cloud’s weapon. You can now use Bolt on a group of enemies. After battles, equipped Materia gain Ability Points (AP), which can unlock new spells or make an ability stronger.',
+      'On the train, join Tifa at the monitor. When the alarm starts, run through every car before the doors lock. If you have time, talk to the man at the back of car 1 for a Phoenix Down, then say “Yeah” to the man by the exit in car 2 for a Hi-Potion. If the pickpocket in car 3 takes an item, chase him back and choose the bottom reply, “That’s right.”',
       'In the rail tunnel go north to the laser checkpoint (south is a dead end with repeatable Special Combatants). Grashtrike can drop Spider Web for group Slow. Open the left hatch and choose to go down; you cannot climb back. Grab the Ether and descend the two ladders, then take the ladder beside your entry or go west and use the ladder behind Wedge.',
       'Through the duct, take the left turn to Jessie and pick up the Potion to her west. Descend the west ladder for Biggs, a Tent and the save point. Take the passage into the reactor, descend to set the bomb at the core, then retrace the room to the lift. Take the Ether from the chest upstairs. Move to the north control console and press Confirm as Barret and Tifa press their buttons; retry freely if out of sync.',
-      'Go through the blast door, save and cross the bridge for Air Buster. On the ledge after the fight, choose “(Be strong)” (+2 Barret).',
+      'Go through the blast door, save, and cross the bridge to fight Air Buster. If you’re following Barret’s route, choose “(Be strong)” when Cloud is hanging from the ledge afterward.',
     ],
     inlineShops: [
       {
@@ -96,9 +99,9 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         shopKinds: 'Weapon / Armor / Materia',
         cutoffWarning: 'Last chance to buy Iron Bangle: before boarding the train to Reactor No. 5.',
         recommendedBuys: [
-          { name: 'Iron Bangle', cost: '160 Gil', note: 'PERMANENTLY MISSABLE armor—sole shop in the game!', priority: 'essential' },
-          { name: 'Fire Materia', cost: '600 Gil', note: 'Early elemental coverage (free copy joins with Red XIII later).', priority: 'recommended' },
-          { name: 'Potions / Phoenix Downs', cost: '50 / 300 Gil', note: 'Stock 10 Potions and 3 Phoenix Downs for Wall Market & Sewers.', priority: 'recommended' },
+          { name: 'Iron Bangle', cost: '160 Gil', note: 'This is the only place to buy it.', priority: 'essential' },
+          { name: 'Fire Materia', cost: '600 Gil', note: 'Buy it if you want to cast Fire now. You can get a free copy later.', priority: 'recommended' },
+          { name: 'Potions / Phoenix Downs', cost: '50 / 300 Gil', note: 'Bring 10 Potions and 3 Phoenix Downs for the next few stops.', priority: 'recommended' },
         ],
       },
     ],
@@ -119,7 +122,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       { id: 'char-tifa', label: 'Tifa Lockhart joins party', location: 'Sector 7 · 7th Heaven', category: 'character', recovery: 'automatic' },
       { id: 'pickup-iron-bangle', label: 'Buy Iron Bangle (Missable Sector 7 Shop)', location: 'Sector 7 Weapon Shop (160 Gil)', category: 'armor', recovery: 'permanent-missable', note: 'Buy before boarding the Reactor No. 5 train in this stop. The shop is never accessible again.' },
       { id: 'mat-all', label: 'All Materia', location: 'Sector 7 Beginner’s Hall (2F above Weapon Shop)', category: 'materia', recovery: 'revisitable' },
-      { id: 'mat-fire', label: 'Fire Materia (Shop / Red XIII later)', location: 'Sector 7 Materia Shop (600 Gil)', category: 'materia', recovery: 'revisitable' },
+      { id: 'mat-fire', label: 'Fire Materia', location: 'Sector 7 Materia Shop (600 Gil)', category: 'materia', recovery: 'revisitable' },
     ],
     linkedMateriaIds: ['mat-all', 'mat-fire'],
     linkedEnemyIds: [
@@ -146,15 +149,15 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     location: 'Midgar · Sector 5 Church → Aeris’s House → Wall Market',
     recommendedLevel: 'Lv. 10–12',
     summary:
-      'Recruit Aeris, handle the church and house dialogue for Best Bromance, and gather the highest-scoring dress, wig, tiara and cologne before entering Corneo’s mansion.',
+      'Help Aeris escape the church, then find a dress, wig, tiara, and cologne for Cloud before heading into Corneo’s mansion.',
     directions: [
-      'Talk to Aeris in the church until the visitor arrives. Take the back stairs and rappel across the rafters. For the normal escape, have Aeris wait and release the leftmost, upper, then rightmost barrel to knock out the guards. For Best Bromance, drop the wrong barrel each time instead (−3 Aeris each) and win the fights; she starts in the back row, so use Ice/Fire or briefly move her forward. Rejoin and leave through the roof.',
+      'Talk to Aeris in the church until the visitor arrives. Take the back stairs and cross the rafters. Ask Aeris to wait, then drop the leftmost, upper, and rightmost barrels in that order to knock out the guards. If you’re following Barret’s route, drop a wrong barrel each time instead and fight the guards as Aeris. She starts in the back row, so cast Ice or Fire or move her to the front for normal attacks. Meet up again and leave through the roof.',
       'Go west past the save point, then north at the fork. Kill Vice before it runs off with any stolen gear. In the southeast shack, read Flyer #1 beside the sleeping boy on 2F. Inspect the hidden drawer but leave his 5 Gil untouched so he will give you a Turbo Ether next stop.',
-      'Leave town east for Aeris’s garden. Pick up Cover and the nearby Ether. Inside, answer “Yeah, that’s right” when she asks about Tifa (−5 Aeris). After resting, walk across Cloud’s room for the Potion and Phoenix Down near the door; walk until you are past Aeris’s bedroom and downstairs. Go through the Sector 6 debris path to the playground and choose “Take her home.” Follow the carriage east into Wall Market.',
-      'Start at Corneo’s gate on the north screen, then visit the dress shop at the northwest of the south screen. Find the tailor in the north-screen bar and ask for something “Soft” that “Shimmers.” Return to the dress shop for Silk Dress. In the gym, practice Square → X → Circle (PS labels), waiting for Cloud to finish each motion. Outscore Big Bro to get Blonde Wig.',
+      'Leave town to the east to reach Aeris’s garden. Pick up Cover and the nearby Ether. For Barret’s route, say “Yeah, that’s right” when Aeris asks about Tifa. After resting, take the Potion and Phoenix Down near the door. Walk, rather than run, until you are past Aeris’s bedroom and downstairs. Follow the path through the Sector 6 debris to the playground, choose “Take her home,” then follow the carriage east into Wall Market.',
+      'Start at Corneo’s gate on the north screen, then visit the dress shop at the northwest of the south screen. Find the tailor in the north-screen bar and ask for something “Soft” that “Shimmers.” Return to the dress shop for the Silk Dress. In the gym, press Square, X, then Circle, waiting for Cloud to finish each move before the next press. Beat Big Bro to win the Blonde Wig.',
       'For Sexy Cologne, eat at the diner and say “It was all right” for the Pharmacy Coupon. Exchange it for Digestive at the pharmacy and give that to the woman in the bar restroom. For Diamond Tiara, accept the materia merchant’s errand, spend 200 Gil at the inn vending machine overnight and bring back the item.',
-      'Silk Dress, Blonde Wig, Diamond Tiara and Sexy Cologne reach the guaranteed Cloud threshold (19). Underwear does not add attraction in the English game. For the optional Honey Bee Inn scenes, get the Member’s Card from the man outside, peek through the right-hand room doors, then pick Group Room for Bikini Briefs or the other open room for Lingerie. Makeup is optional; its bonus varies.',
-      'Change at the dress shop, return to the mansion and take the basement stairs to find Tifa and an Ether. In Corneo’s room, check behind his bed for a Hyper. For +5 Barret, say there is someone else and choose “Yes, his name’s Barret...” if Cloud is picked. The lackeys’ room has a Phoenix Down; if Cloud bypassed it, return for it in Stop 4.',
+      'The Silk Dress, Blonde Wig, Diamond Tiara, and Sexy Cologne give Cloud the 19 points he needs for Corneo to pick him. Underwear adds no points in the English game. To see the optional Honey Bee Inn scenes, get the Member’s Card from the man outside and peek through the doors on the right. Pick the Group Room for Bikini Briefs or the other open room for Lingerie. Makeup is optional; the points it gives vary.',
+      'Change at the dress shop, return to the mansion, and take the basement stairs to find Tifa and an Ether. Check behind Corneo’s bed for a Hyper. If he picks Cloud and you’re following Barret’s route, say there is someone else, then pick “Yes, his name’s Barret...” There is a Phoenix Down in the lackeys’ room. If Cloud skips that room, return for it in Stop 4.',
     ],
     inlineShops: [
       {
@@ -171,7 +174,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       { id: 'char-aeris', label: 'Aeris Gainsborough joins party', location: 'Sector 5 Church', category: 'character', recovery: 'automatic' },
       { id: 'flyer-1', label: "Turtle's Paradise Flyer #1", location: 'Sector 5 Slums SE shack 2F', category: 'flyer', recovery: 'revisitable' },
       { id: 'mat-cover', label: 'Cover Materia', location: 'Garden outside Aeris’s house', category: 'materia', recovery: 'revisitable' },
-      { id: 'ach-consummate-cross-dresser', label: 'Consummate Cross-dresser Trophy (Don picks Cloud)', location: 'Wall Market · Don Corneo’s Mansion', category: 'event', recovery: 'permanent-missable', note: 'Optimal Silk Dress + Blonde Wig + Diamond Tiara + Sexy Cologne + Bikini Briefs guarantees Cloud is chosen.' },
+      { id: 'ach-consummate-cross-dresser', label: 'Consummate Cross-dresser Trophy', location: 'Wall Market · Don Corneo’s Mansion', category: 'event', recovery: 'permanent-missable', note: 'Wear the Silk Dress, Blonde Wig, Diamond Tiara, and Sexy Cologne so Corneo picks Cloud.' },
     ],
     linkedMateriaIds: ['mat-cover'],
     linkedEnemyIds: [
@@ -197,14 +200,15 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     recommendedLevel: 'Lv. 12–14',
     isOneTimeDungeon: true,
     summary:
-      'Defeat Aps, collect Steal Materia, steal permanently missable Ghost Hand from Ghosts in the one-time Train Graveyard, fight Reno atop the Sector 7 Pillar, pick up Sense Materia, and keep 1 spare Battery during the Sector 6 climb.',
+      'Find your way from the sewers to the Sector 7 Pillar. Get a Ghost Hand from the Train Graveyard before you leave, and keep one Battery on the climb to Shinra HQ.',
     directions: [
-      'Pick up the Potion in the sewer landing room and wake Aeris first (+3 Aeris for the documented Date route). Give Tifa gear before waking both allies. Defeat Aps, then take Steal by the ladder. In the next chamber descend the stairs, cross the raised metal tank and climb out into the graveyard.',
+      'Pick up the Potion where you land and give Tifa gear before waking either ally. For Barret’s route, wake Aeris first. After defeating Aps, pick up Steal Materia by the ladder.',
+      'Equip Steal Materia to add the Steal command in battle. Choose an enemy and try again if you fail. In the next chamber, go down the stairs, cross the raised metal tank, and climb out into the graveyard.',
       'Graveyard south: Save, go through the first car and search the barrel on the far side for a Hi-Potion. Back at the save point, climb the next car for a second Hi-Potion, slide down its side and search the barrel for Echo Screen. Enter the right-hand car for a Potion, get out on its east side, climb the ladder and grab the Potion by the north exit.',
       'Graveyard north: Loop around the nearest train for the ground Potion on the left and search the far-left barrel for Ether. Board the lower brown locomotive on the right to shift the middle train; use the upper locomotive to line it up with the roof route. Climb for the last Hi-Potion, cross the roofs and leave west only once your steals are done.',
-      'Steal Ghost Hand from Ghosts on either screen and Striking Staff from Eligor on the north screen. Deenglow can give an Ether by Steal or a Graviball by drop; to get both, use different enemies. Successfully stealing from one cancels its drop. Graviball helps with early Beta in Stop 6.',
+      'Steal a Ghost Hand from a Ghost on either screen. You can also steal a Striking Staff from Eligor on the north screen. Steal Ether from one Deenglow and defeat a different Deenglow for a chance at Graviball. Enemies do not drop items after you steal from them. Keep a Graviball for tougher fights; it cuts a target’s current HP by a quarter if it is not immune to Gravity.',
       'At the pillar save point stock healing items if needed, then climb the switchback stairs to Barret. Adjust his gear before Reno. Free every ally targeted by Pyramid with a physical attack and talk to Tifa to leave when the battle ends.',
-      'After landing, turn back to the playground for Sense, then return through the debris to Sector 5. Steal Speed Drink from Vice if you want an early Haste item. Get the Turbo Ether from the boy if you left his 5 Gil. At Aeris’s house, reply “I don’t know” to Marlene (−3 Aeris, +3 Tifa), talk to Barret upstairs and rest if needed.',
+      'After landing, turn back to the playground for Sense Materia. Equip it to check an enemy’s HP, MP, level, and weaknesses in battle. Go back through the debris to Sector 5. Steal a Speed Drink from Vice if you want an item that casts Haste. Get the Turbo Ether from the boy if you left his 5 Gil. At Aeris’s house, reply “I don’t know” to Marlene for Barret’s route, then talk to him upstairs and rest if needed.',
       'In Wall Market the materia shop now sells Cover. Revisit Corneo’s mansion for any unclaimed Hyper or Phoenix Down and the optional Kotch scene in the basement. Buy the three Batteries from the man on the left of the weapon shop: 100 Gil each, 300 Gil total.',
       'Take the wire to the right of Corneo’s gate. At the first socket, use a Battery to align the propeller as a bridge; use another at the barricade to cross the rails. Leave the optional third socket above the swinging bar alone to keep one Battery (it only gives an Ether). Press Confirm as the swinging bar approaches, then climb out to Shinra HQ.',
     ],
@@ -236,9 +240,9 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-sector7-pillar',
-      title: 'Before Advancing Into Shinra HQ (Midgar Slums Cutoff)',
+      title: 'Before You Leave the Midgar Slums',
       warning:
-        'Check each pickup at its own cutoff: Iron Bangle before boarding the Reactor No. 5 train (Stop 2), the disguise before entering Corneo’s mansion (Stop 3), and Steal and Ghost Hand before leaving the graveyard. Skip the optional third socket to keep a Battery.',
+        'Buy an Iron Bangle before boarding the Reactor No. 5 train (Stop 2). Finish the disguise before going into Corneo’s mansion (Stop 3). Pick up the orb by the sewer ladder and get a Ghost Hand before leaving the graveyard. Use only two Batteries on the climb so you keep one.',
       recovery: 'permanent-missable',
       isPermanentPonr: true,
       requiredCheckIds: [
@@ -275,21 +279,23 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     recommendedLevel: 'Lv. 14–16',
     isOneTimeDungeon: true,
     summary:
-      'Read Turtle’s Paradise Flyer #2 on 1F, win Mayor Domino’s Elemental Materia on 62F, clear the 63F Coupon puzzle, pay 250 Gil to the 64F vending machine, grab the PERMANENTLY MISSABLE 1st Enemy Skill Materia on 68F after recruiting Red XIII, and escape Midgar.',
+      'Read Turtle’s Paradise Flyer #2 in the lobby. Work your way up the tower, stop for the treasures along the way, and escape Midgar by the highway.',
     directions: [
       '1F–59F: Read Turtle’s Paradise #2 on the rear wall by the lobby elevators. You can take the side stairs for a battle-free climb and an Elixir on the fifth stairwell screen, or take the front entrance/lift and clear the security fights. Either way, beat three Mighty Grunts by the southeast elevators on 59F for Keycard 60.',
       '60F: Talk to Barret and Tifa, enter the door on the left, and cross between the gold statues while the guards are walking away. From the center and again at the far end, press Confirm to call each teammate over one gap at a time. Guards run on the right half; wait for a turn before each dash. If spotted you fight and reset; repeated failures eventually clear the guards.',
       '61F: Speak to the pacing employee near the south elevators and choose “.....” to get Keycard 62. On 62F, get Domino’s question, then inspect the LEFT side of the MIDDLE shelf in the upper-right Space Dev. Research Library. 2 Economic report = BEST; 1 Results of failed space mission = KING; 1 Breakdown of SOLDIER = BOMB; 10 New plans = MAKO. Never guess ORBS or HOJO.',
       '62F alternate method: Read the sign outside each library and find the one book on the wrong subject. Its leading number gives the letter to take from its title, ignoring spaces. Unscramble the four letters. Solving on the first try earns both Keycard 65 and the missable Elemental.',
       '63F: Use the exchange computer to activate the three-door puzzle. Follow the outside hall north and west, open the first door, pass the first south turn and open the far-west south door. Take A Coupon. Crawl through that room’s vent east, then take the north branch for B. Leave through the door and open the west door for C. Return via B’s vent and take the east branch to the computer. Trade A/B/C for Star Pendant/Four Slots/All, or keep the unique coupons and buy Four Slots in Costa del Sol.',
-      '64F: Rest and save on the west side. Check the north lockers for a Phoenix Down and Ether; leave the megaphone until your return. Pay 250 Gil at the gym vending machine and choose “Bang on it.” You won’t get the drink, but this sets up the two Sources on the Disc 2 revisit.',
+      '64F: Rest and save on the west side. Check the north lockers for a Phoenix Down and Ether. The megaphone stays in its locker for now. Pay 250 Gil at the gym vending machine and choose “Bang on it.” You won’t get the drink now, but you can get two items from the machine when you come back.',
       '65F: Open the south chest of the northwest room. Place the part in the model’s southeast gap, then fill the rest counterclockwise, checking for the next unlocked chest each time: southwest room (south chest), northwest room (remaining chest), southwest room (remaining chest), northeast room. Open the stairwell chest for Keycard 66. On 66F go into the northwest restroom stall, examine the toilet and climb up into the vent. Crawl toward the camera to listen, then return and follow Hojo upstairs.',
-      '67F: Follow Hojo into the west lab. On this floor you can steal Carbon Bangle from Moth Slasher and Hardedge from SOLDIER:3rd; keep an eye out for Sleepel. Take Poison from the chest near the save point. Take the platform lift to 68F with Fire or Ice ready, and for the Date choose “Barret, take care of her!” (+2 Barret); Cloud, Tifa and Red XIII fight Sample:H0512.',
-      '68F after the boss: Pick Barret and Red XIII for Cloud’s party (+2 Barret) and take Enemy Skill #1 inside the sample tank before moving on. Take the two Potions by the employee on the upper platform and talk to him for Keycard 68. Take two more Potions in the east hall, go downstairs and use the 66F elevator.',
-      '67F cells: Talk to Tifa and choose “(Kinda hard)” (−1 Tifa); at the door think of Barret first (+3 Barret), then Red XIII, then Aeris. Rest. When the doors open, wake Tifa, speak to Barret and Red XIII, then follow the trail through the lab and save on 69F before taking the stairs to the 70F office and its north balcony.',
+      '67F: Follow Hojo into the west lab. Steal a Carbon Bangle from Moth Slasher and a Hardedge from SOLDIER:3rd if you want early gear. Watch out for Sleepel. Take Poison from the chest near the save point and take the platform lift to 68F with Fire or Ice ready. For Barret’s route, say “Barret, take care of her!” Cloud, Tifa, and Red XIII will fight Sample:H0512.',
+      '68F after the boss: Pick Barret and Red XIII for Cloud’s party. Collect Enemy Skill Materia from inside the sample tank before you leave. This copy will not be there when you return later.',
+      'Enemy Skill Materia lets you learn certain moves when an enemy uses them on the character wearing it. Keep that character in the fight and finish the battle, then choose E.Skill in combat to use the move yourself.',
+      'Take the two Potions by the employee on the upper platform and talk to him for Keycard 68. Pick up two more Potions in the east hall, go downstairs, and use the elevator on 66F.',
+      '67F cells: Talk to Tifa and choose “(Kinda hard).” At the door, think of Barret first, then Red XIII, then Aeris. Rest. When the doors open, wake Tifa, speak to Barret and Red XIII, and follow the trail through the lab. Save on 69F, then head upstairs to the office on 70F and go out onto the north balcony.',
       '70F: Use the split prompt to remove Cloud’s and Tifa’s Materia. Give Bolt to Aeris and/or Red XIII and keep Barret’s ranged gun equipped. The three ride the glass elevator and fight Hundred Gunner then Heli Gunner with no menu break. Use Bolt, Barret’s fire and Healing Wind; melee attacks cannot reach. Heal ahead of the second gunner’s Sleep and Poison shots.',
       'Use the next Materia-swap prompt to give Cloud Poison and an offensive spell for his solo rooftop fight. After Rufus, meet Tifa by the stairs and use the lift to the lobby. For the bike chase, protect the truck rather than following decoys; Square swings left and Circle right. Before starting, give the team Fire protection (Elemental + Fire in armor) and set melee attackers in the back row; Motor Ball reverses rows.',
-      'After Motor Ball, choose Cloud, Barret and Red XIII as the travelling party at the edge of Midgar (+1 Barret). Use the world-map save before heading northeast to Kalm.',
+      'After Motor Ball, choose Barret and Red XIII to go with Cloud for Barret’s route. Save on the world map, then head northeast to Kalm.',
     ],
     bosses: [
       {
@@ -333,7 +339,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       id: 'gate-shinra-hq-disc1',
       title: 'Before Leaving Shinra HQ (Disc 1 Raid Cutoff)',
       warning:
-        'Enemy Skill Materia #1 (68F), Mayor Domino’s Elemental Materia (62F), the 63F Coupons, and the 64F 250G Vending Machine trigger are permanently missed once you descend to the Highway!',
+        'Get Elemental from Mayor Domino on 62F, collect the Coupons on 63F, pay 250 Gil at the vending machine on 64F, and take Enemy Skill Materia on 68F before leaving for the highway. Read Flyer #2 in the lobby on your way in.',
       recovery: 'permanent-missable',
       isPermanentPonr: true,
       requiredCheckIds: [
@@ -380,13 +386,14 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Choose "Jam on it" at Tifa’s piano during the Kalm flashback, learn Matra Magic, L4 Suicide, Beta, and Flame Thrower onto Enemy Skill #1, pick up Choco/Mog and Chocobo Lure, and claim Long Range Materia in Mythril Mine.',
     directions: [
-      'On the barren land around Midgar, let Custom Sweeper hit the equipped Enemy Skill carrier with Matra Magic and finish the battle. Steal its Atomic Scissors if you want a stronger melee gun-arm for Barret. Prowler carries Ether but can steal items and run away; kill it before it escapes.',
+      'On the barren land around Midgar, let Custom Sweeper hit whoever has Enemy Skill Materia with Matra Magic, then finish the battle to learn it. Steal Atomic Scissors if you want a stronger close-range weapon for Barret. You can steal an Ether from Prowler, but defeat it before it runs away with any of your items.',
       'Kalm Inn 2F starts the flashback. In Nibelheim, enter Tifa’s house, take the upstairs west door and check the piano: play it and choose “Yeah, I jammed on it” to unlock the later Elemental pickup. Checking her drawer gives a joke, not an inventory item. Do not ask the innkeeper about the town on a second conversation if you want the optional Sector 5 Church scene. Follow the mountain path to the reactor, then follow the scenes to the mansion’s basement library and revisit the reactor when prompted.',
-      'After the flashback, choose “Wait a sec” → “Beautiful, just beautiful!” (+3 Barret). When PHS unlocks, put Barret and Red XIII in the party. In the house right of the inn tell the downstairs woman “You’re full of it” and agree with the girl upstairs (“Yeah, maybe”) for +2 Barret each.',
+      'After the flashback, pick “Wait a sec,” then “Beautiful, just beautiful!” for Barret’s route (+3 Barret). You get the PHS, which lets you swap party members on the world map and at save points. Put Barret and Red XIII in your party. In the house to the right of the inn, tell the woman downstairs “You’re full of it” and the girl upstairs “Yeah, maybe” (+2 Barret each).',
       'Kalm sweep: Inspect the big cabinet by the inn’s upstairs stairs five times for Megalixir. Take an Ether under the stairs in the house beside the inn, another from the upstairs wardrobe in the next house and a third under the stairs in the far-east house. In the end house with the spiral stairs, check the wardrobe for Guard Source and follow the stairs up for Peacemaker.',
-      'At the farm, say “Wark” to the chocobo at the fence for the Choco/Mog summon. In the barn, speak to Choco Billy and finish or decline his explanations to buy Chocobo Lure (2,000 Gil). Buy a few Gysahl (or Curiel) Greens and two Mimett Greens, including one for Mideel later.',
-      'Learn L4 Suicide from Mu in the grasslands with an equipped learner. For Chocobuckle, find the Lv.16 bird with two Levikrons or two Elfadunks, feed it Mimett and have the learner cast L4 Suicide to draw the counter. For travel, feed any bird Gysahl/Curiel, defeat its escorts without hitting it, and ride it across the marsh to the mine without touching the Zolom’s shadow. If on foot, saving and reloading mid-crossing can reset the Zolom’s position.',
-      'Optional early Beta: Put Fire + Elemental in linked armor on your highest-HP/Spirit learner and fight in the back row with Sadness; add Talisman if available. Damage the Zolom with Bio, Graviballs or other characters. It rears up and can eject whoever hits it once low; do not use the learner to force that phase. Heal the learner, then hit it below 1,500 HP to draw Beta and finish the battle with the learner still present. Aeris’s Planet Protector is an alternative if already learned.',
+      'At the farm, say “Wark” to the chocobo at the fence to get Choco/Mog. Equip this red Materia to add Summon to your battle menu. Summons cost MP, and each battle limits how many times you can use them based on the Materia’s level.',
+      'Talk to Choco Billy in the barn and listen to or skip his explanation to buy Chocobo Lure for 2,000 Gil. Equip it and walk over the tracks outside to meet a wild chocobo in battle. Use a Gysahl or Curiel Green on it to keep it busy and defeat the other enemies without hitting the bird. Ride it across the marsh to Mythril Mine, steering clear of the Zolom’s shadow. If you cross on foot, a save and reload partway across can reset the Zolom’s position.',
+      'For Chocobuckle, buy two Mimett Greens and save one for later. First, let Mu use L4 Suicide on a party member with Enemy Skill Materia whose level is a multiple of four. Find a Lv.16 chocobo with two Levrikons or two Elfadunks, give it a Mimett Green, and cast L4 Suicide on it. It will hit back with Chocobuckle.',
+      'To learn Beta early, give Enemy Skill to someone with high HP and Spirit. Put Fire and Elemental in linked armor slots, move that character to the back row, and use a Tranquilizer to give them Sadness so they take less damage. A Talisman also helps. Weaken the Zolom with Bio, Graviballs, or your other characters. When it rears up, use someone other than the learner to hit it: the Zolom can knock that attacker out of the fight. Heal the learner, then bring the Zolom below 1,500 HP to draw out Beta. Finish the fight with the learner still in the party. Aeris’s Planet Protector also works if you’ve learned it.',
       'Mythril Mine: At the first fork go east for the Ether on the ground, Tent in the chest and Long Range up the root beside them. Backtrack and go west, then south for the Mind Source by the east wall. Follow the west/north passage to the Turks scene. Before taking the vine exit, go north for the Elixir chest and Hi-Potion. Steal Grand Glove from Madouge and let Ark Dragon cast Flame Thrower before exiting up the vine.',
     ],
     inlineShops: [
@@ -395,9 +402,9 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         targetShopId: 'shop-kalm-materia',
         shopKinds: 'Materia / Weapons / Greens',
         recommendedBuys: [
-          { name: 'Chocobo Lure', cost: '2,000 Gil', note: 'Stops selling post-Highwind; buy now for 2 total copies!', priority: 'essential' },
-          { name: 'Heal / Earth Materia', cost: '1,500 Gil ea.', note: 'Esuna & Quake coverage.', priority: 'recommended' },
-          { name: 'Mimett Greens (×2) & Gysahl Greens', cost: '1,500 / 100 Gil', note: 'Catch Chocobo to cross Marshes safely + future Mideel Contain.', priority: 'recommended' },
+          { name: 'Chocobo Lure', cost: '2,000 Gil', note: 'Buy it now if you want both copies. The farm stops selling it later.', priority: 'essential' },
+          { name: 'Heal / Earth Materia', cost: '1,500 Gil each', note: 'Heal cures conditions like Poison; Earth gives you Quake.', priority: 'recommended' },
+          { name: 'Mimett Greens (×2) & Gysahl Greens', cost: '1,500 / 100 Gil', note: 'Use Gysahl Greens to catch a chocobo for the marsh crossing. Keep a spare Mimett Green for later.', priority: 'recommended' },
         ],
       },
     ],
@@ -406,7 +413,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       { id: 'eskill-matra-magic', label: 'Enemy Skill: Matra Magic (Custom Sweeper)', location: 'Midgar Wastelands outside Kalm', category: 'enemy-skill', recovery: 'revisitable' },
       { id: 'mat-choco-mog', label: 'Choco/Mog Summon Materia', location: 'Chocobo Farm pen ("Wark")', category: 'materia', recovery: 'revisitable' },
       { id: 'ach-fledgling-summoner', label: 'Fledgling Summoner Trophy (Use any Summon)', location: 'Any battle with Choco/Mog', category: 'event', recovery: 'revisitable' },
-      { id: 'mat-chocobo-lure', label: 'Chocobo Lure Materia (Buy before Highwind)', location: 'Chocobo Farm (2,000 Gil)', category: 'materia', recovery: 'conditional-missable' },
+      { id: 'mat-chocobo-lure', label: 'Buy Chocobo Lure Materia', location: 'Chocobo Farm (2,000 Gil)', category: 'materia', recovery: 'conditional-missable' },
       { id: 'eskill-l4-suicide', label: 'Enemy Skill: L4 Suicide (Mu)', location: 'Chocobo Farm grasslands', category: 'enemy-skill', recovery: 'revisitable' },
       { id: 'eskill-beta', label: 'Enemy Skill: Beta (Midgar Zolom)', location: 'Marshes outside Chocobo Farm', category: 'enemy-skill', recovery: 'revisitable', note: 'Use Elemental+Fire in armor + Back Row + Sadness.' },
       { id: 'mat-long-range', label: 'Long Range Materia', location: 'Mythril Mine upper vine ledge', category: 'materia', recovery: 'revisitable' },
@@ -445,12 +452,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Recruit optional hero Yuffie cleanly on the first attempt, claim Fort Condor Battles #1–#3, earn Shiva in Lower Junon, pick up Enemy Skill Materia #2 in Upper Junon’s Beginner’s Hall, and win HP Plus at Rufus’s send-off.',
     directions: [
-      'Outside Mythril Mine, steal Boomerang from Formula and look for Mystery Ninja in the woods south of the exit (12.5% here; much more common near Rocket Town). After beating her ignore the save point and menu. Answer “Not interested” → “...petrified” → “Wait a second!” → “...That’s right.” → “...Let’s hurry on.” to recruit Yuffie in one attempt (+10 Yuffie).',
-      'Fort Condor #1: Enter the tower south of the mine, climb the rope and answer the old man “I guess so” then “All right.” These choices total +10 Barret, +6 Aeris, +6 Tifa and +4 Yuffie, regardless of party. At the top, speak to the lookout. To end an ordinary defense quickly, deploy a unit on the lowest red line, speed up with R1 and keep placing another unit farther downhill as the deployment line advances. Stop the spawns and collect Magic Comb.',
+      'Outside Mythril Mine, you can steal a Boomerang from Formula. Look for Mystery Ninja in the forest south of the exit. The chance of meeting her here is 12.5% (1/8), and she is more common near Rocket Town. Beat her, then leave the save point and menu alone. In order, choose “Not interested”, “...petrified”, “Wait a second!”, “...That’s right.” and “...Let’s hurry on.” She joins the party and gains 10 points for the Gold Saucer date. If you’re following Barret’s route, don’t fail and repeat the encounter.',
+      'Fort Condor is a lookout south of the mine. You pay for and place fighters on the slope to stop Shinra from reaching the shack; new fights open as the story moves on, and some close quickly.',
+      'For Fort Condor battle #1, enter the tower and climb the rope. Reply “I guess so” and then “All right” when the old man asks for help. The answers add 10 points for Barret, 6 each for Aeris and Tifa, and 4 for Yuffie, regardless of who is with you. Speak to the lookout at the top. Place a fighter on the lowest red line, speed up with R1, and place more fighters farther downhill as the line moves. Reach the bottom and stop the enemies from appearing to win a Magic Comb.',
       'Lower Junon: Take the beach stairs for Bottomswell, then start CPR. Fill the lung gauge to nine breaths and press Square to exhale before ten resets it; repeat five times to reach the required 41 breaths. Speak to the woman at the west house to sleep. If collecting Condor rewards, return immediately with Cloud alone for #2 (Peace Ring) before approaching Priscilla.',
       'Climb the town steps to receive Shiva from Priscilla, then get the whistle on the beach. Fort Condor #3 (3 Ethers) opens here and closes once you use the dolphin to reach Upper Junon. In the water, leave Cloud standing at the starting spot and blow the whistle twice. Climb the tower, ride the platform lift down and enter the barracks to change into the uniform.',
       'Parade: Keep default message speed and controls. After the alley scene go straight down into the opening in the marching line, then walk left with the soldiers. Press Confirm on each “Now,” not before the first cue. Ratings 50+ earn 5,000 Gil; 40–49 earns six Ethers, 30–39 six Potions, and a lower score a Grenade.',
-      'Upper Junon shops and barracks: Buy Revive and Seal if desired. Keep Red XIII’s starter Mythril Clip or buy one for 800 Gil here before finishing Whirlwind Maze (last free trip is before Gaea’s Cliff). In the last doorway in the first street, descend beside the soldier to the Respectable Inn’s training basement for Enemy Skill #2. Upstairs on 2F find a 1/35 Soldier, Mind Source and Luck Source; 3F has Power and Guard Sources. In the second street’s barracks, check the back by the bunks for Speed Source and go upstairs for another 1/35 Soldier.',
+      'In Upper Junon, buy Revive or Seal if you want them. Keep Red XIII’s starting Mythril Clip, or buy one for 800 Gil now so you don’t miss it when the stock changes. At the end of the first street, go down the stairs by the soldier into the Respectable Inn’s training basement for Enemy Skill #2. The second floor has a 1/35 Soldier, a Mind Source, and a Luck Source. The third has a Power Source and a Guard Source. In the second street’s barracks, look near the bunks for a Speed Source. Go upstairs for another 1/35 Soldier.',
       'Send-off: At the far end of the second street, face the same direction as the squad and press each button on the captain’s cue, not in advance. A successful move scores 10, turns align you, and the final pose adds 30. 0–50 wins Silver Glasses, 60–90 HP Plus, and 100+ Force Stealer (also buyable at North Corel). Board the ship after the drill.',
     ],
     inlineShops: [
@@ -459,10 +467,10 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         targetShopId: 'shop-junon-disc1-weapons',
         shopKinds: 'Materia / Weapons / Accessories',
         cutoffWarning:
-          'Upper Junon loses Mythril Clip after Whirlwind Maze. Keep Red XIII’s starting clip or buy one on your last town run before Gaea’s Cliff.',
+          'Keep Red XIII’s starting Mythril Clip or buy one now. Upper Junon eventually stops selling it.',
         recommendedBuys: [
           { name: 'Revive & Seal Materia', cost: '3,000 Gil ea.', note: 'First Life/Sleepel/Silence source.', priority: 'essential' },
-          { name: 'Mythril Clip (Red XIII)', cost: '800 Gil', note: 'Buy before the Whirlwind Maze stock change if you sold the starting copy.', priority: 'recommended' },
+          { name: 'Mythril Clip (Red XIII)', cost: '800 Gil', note: 'Buy one if you sold Red XIII’s starting weapon.', priority: 'recommended' },
           { name: 'Silver Glasses / Headband', cost: '3,000 Gil ea.', note: 'Darkness & Sleep protection.', priority: 'optional' },
         ],
       },
@@ -515,12 +523,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     recommendedLevel: 'Lv. 19–22',
     isOneTimeDungeon: true,
     summary:
-      'Complete Barret Date deck dialogues, steal missable Shinra Beta armors from Marines on the Cargo Ship, defeat Jenova·BIRTH and pick up PERMANENTLY MISSABLE Ifrit Materia before disembarking, and buy Four Slots in Costa del Sol.',
+      'On the cargo ship, get Shinra Beta armor from a Marine and pick up Ifrit after the boss. Buy Four Slots when you reach Costa del Sol.',
     directions: [
-      'Lower hold: Open the left chest for Ether. For the standard Best Bromance totals, turn down Yuffie’s Tranquilizer request (−2 Yuffie) and tell Aeris “I dunno...” (−2 Aeris). Giving Yuffie the item instead gives her +4; factor that into your totals if you want the spare All. On deck tell Tifa “I don’t know” (−2 Tifa), speak to Red XIII and find the sailor who sells supplies and offers a 250 Gil rest. Return to Aeris below, then go to Barret on the far side of the deck to trigger the alarm.',
-      'After choosing the party, go below and look for All on the ground beside the crates; the orb is replaceable if Yuffie blocks the way. Steal Shinra Beta from Marines and Ether from Scrutin Eye before the boss. To farm Marines, use L4 Suicide for Mini and equip Headband on the thief against Sleep and Silver Glasses on your physical attacker against Darkness.',
+      'Lower hold: Open the left chest for an Ether. If you are following Barret’s route, turn down Yuffie’s Tranquilizer request (−2 Yuffie) and tell Aeris “I dunno...” (−2 Aeris). Giving Yuffie the Tranquilizer gives her +4 instead, so keep that in mind if you want to check for the spare All orb later. On deck, tell Tifa “I don’t know” (−2 Tifa), speak to Red XIII, and find the sailor who sells supplies and offers a 250 Gil rest. Go back to Aeris below, then talk to Barret on the far side of the deck to trigger the alarm.',
+      'After choosing the party, go below and check the path by the crates for All. If you can’t reach it, move on; you can get All elsewhere. Before the boss, steal Shinra Beta from Marines and Ether from Scrutin Eye. Use L4 Suicide to shrink the Marines. Put a Headband on the character using Steal to block Sleep and Silver Glasses on your main attacker to block Darkness.',
       'Go through the hold door. Climb the ladder and cross the catwalk for Wind Slash (Yuffie, double AP) before approaching the officer below. Defeat Jenova·BIRTH and immediately pick up Ifrit from the floor before leaving the engine room. You cannot return to the ship after arrival.',
-      'Costa del Sol: Cross the bridge into the villa and go down to take Fire Ring from the chest and Motor Drive and Power Source from the floor. You do not have to buy it to loot the basement; the 300,000 Gil purchase is optional. Buy Four Slots in the bar (1,300 Gil) if you kept the 63F coupons, before the Whirlwind Maze stock change. Platinum Bangle (1,800 Gil) is an early double-AP armor.',
+      'In Costa del Sol, cross the bridge to the villa and go downstairs. Take Fire Ring from the chest, and Motor Drive and Power Source from the floor. You don’t need to pay 300,000 Gil for the villa to pick these up. If you kept the 63F coupons, buy Four Slots in the bar for 1,300 Gil while it is still in stock. Platinum Bangle costs 1,800 Gil and gives equipped Materia twice as much AP.',
       'Before resting, see Hojo on the east beach, Red XIII by the ball, Tifa at Johnny’s house, Yuffie by the materia counter or Barret at the inn if they are not in your party. The optional scenes clear after the visit. The outdoor item stall sells Softs; leave west for Mt. Corel.',
     ],
     inlineShops: [
@@ -528,7 +536,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         town: 'Costa del Sol (Disc 1 General Shop)',
         targetShopId: 'shop-costa-del-sol-disc1',
         shopKinds: 'Armor / Materia / Items',
-        cutoffWarning: 'Four Slots leaves the shop after Whirlwind Maze; buy before Gaea’s Cliff if you did not trade Coupon B.',
+        cutoffWarning: 'Costa del Sol eventually stops selling Four Slots later in the story; buy one now if you did not trade Coupon B.',
         recommendedBuys: [
           { name: 'Four Slots', cost: '1,300 Gil', note: '4 unlinked slots; the other source is Shinra HQ Coupon B.', priority: 'recommended' },
           { name: 'Carbon Bangle / Platinum Bangle', cost: '800 / 1,800 Gil', note: 'Skip if you stole Shinra Beta armors on Cargo Ship.', priority: 'optional' },
@@ -549,13 +557,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     pickups: [
       { id: 'pickup-shinra-beta', label: 'Steal Shinra Beta armor from Marines', location: 'Shinra Cargo Ship hold', category: 'steal', recovery: 'permanent-missable', note: 'Great 4-slot armor (limited drops later from Submarine Crew).' },
       { id: 'mat-ifrit', label: 'Ifrit Summon Materia (FLOOR AFTER JENOVA·BIRTH!)', location: 'Shinra Cargo Ship engine room', category: 'materia', recovery: 'permanent-missable', note: 'PERMANENTLY MISSABLE if you leave the room!' },
-      { id: 'pickup-costa-four-slots', label: 'Buy Four Slots armor (before Whirlwind Maze)', location: 'Costa del Sol bar shop (1,300 Gil)', category: 'armor', recovery: 'conditional-missable' },
+      { id: 'pickup-costa-four-slots', label: 'Buy Four Slots armor', location: 'Costa del Sol bar shop (1,300 Gil)', category: 'armor', recovery: 'conditional-missable', note: 'Buy before the shop stock changes on Disc 2.' },
     ],
     gate: {
       id: 'gate-junon-parade-cargo',
       title: 'Before Leaving Costa del Sol (Cargo Ship Cutoff)',
       warning:
-        'Confirm you chose "Jam on it" in Kalm, grabbed Ifrit Materia from the Cargo Ship deck, and stole Shinra Beta—the Cargo Ship hold is permanently sealed upon arrival!',
+        'Make sure you chose “Jam on it” in Kalm. Steal Shinra Beta and pick up Ifrit from the engine room floor before leaving the ship. You cannot go back aboard after reaching Costa del Sol.',
       recovery: 'permanent-missable',
       isPermanentPonr: true,
       requiredCheckIds: [
@@ -579,15 +587,18 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     location: 'Mt. Corel → North Corel → Gold Saucer → Corel Prison',
     recommendedLevel: 'Lv. 21–24',
     summary:
-      'Collect Transform Materia and the 10× Phoenix Down nest on Mt. Corel, buy Force Stealer in North Corel, recruit Cait Sith, read Flyer #3, grab PERMANENTLY MISSABLE Ramuh Materia in the Jockey’s Lounge, and learn Big Guard, White Wind, Aqualung, and Laser with the Buggy!',
+      'Cross Mt. Corel to reach Gold Saucer. In Corel Prison, pick up Ramuh before the escape race. Use the Buggy to return for Enemy Skills, including Big Guard and White Wind.',
     directions: [
       'Mt. Corel: Follow the path over the ridge, past the reactor and along the rail line to the save point. At the fork use the high track, let it break under Cloud and hold left while tapping Confirm to grab Wizard Staff on the way back up. Continue to the W Machine Gun chest. On a lower breakable track, hold right and tap Confirm for Star Pendant. Sweep the tracks for Turbo Ether and Transform; let Cloud drop again if you missed a catch.',
       'At the bridge, take the upper branch to the control shack and flip the switch. Past the shack, climb the wall where you hear chirping for the Cokatolis nest and 10 Phoenix Downs if you choose to take them. Backtrack over the newly lowered bridge. Follow the left spur down by the water into the miner’s cave for Tent, Mind Source and Power Source, then return and cross the long bridge. Steal Right Arm from Bombs and Diamond Pin from Bagnadrana.',
-      'North Corel: In the right-hand tent, hug the back wall so the woman walks past, then check the pot for Ether. Buy Force Stealer for 2,200 Gil if you missed it in Junon. Take the southwest ropeway to Gold Saucer. For the documented Date scores, accept Red XIII first; alternatively decline Aeris before taking Red XIII for an extra −2 Aeris.',
-      'Gold Saucer: Read Flyer #3 at the Ghost Hotel entrance, then recruit Cait Sith in Wonder Square (comes with Manipulate). For GP, feed Mog five nuts and then three in Mog’s House and talk to the spectator for 30 GP, or score at least 10,000 on G-Bike for Speed Source and GP. When Battle Square is open, clearing all eight fights and talking to the woman by the steps gives Sprint Shoes. The random GP seller at the entrance is not available yet. Go to Battle Square to advance the story.',
+      'North Corel: In the right-hand tent, hug the back wall so the woman walks past, then check the pot for an Ether. Buy Force Stealer for 2,200 Gil if you missed it in Junon. Take the southwest ropeway to Gold Saucer. For Barret’s route, accept Red XIII first (or turn down Aeris before taking Red XIII for an extra −2 Aeris).',
+      'At Gold Saucer, read Flyer #3 at the Ghost Hotel entrance, then meet Cait Sith in Wonder Square. He joins with Manipulate Materia, which lets you take control of an enemy’s moves. Use it to make an enemy cast a move on your party so you can learn it with Enemy Skill Materia.',
+      'Gold Saucer games award GP, which you can spend on more games and prizes. Feed Mog five nuts and then three in Mog’s House, then talk to the spectator for 30 GP. Or score at least 10,000 on G-Bike for a Speed Source and GP. The GP seller at the entrance is not available yet.',
+      'Go to Battle Square to advance the story. When the arena is open, you pay GP to enter and win Battle Points (BP) to spend on prizes. Clear all eight fights and speak to the woman by the steps for Sprint Shoes. Spend any BP before leaving Battle Square or it goes back to zero.',
       'Corel Prison: Kill Bandits before they run with stolen items. Go south to the buildings and enter the house on the right for Barret. Pick Red XIII or Cait Sith as the third member (Aeris gains +10 if chosen). Backtrack north past the save point and the old gate, then turn right at the desert border toward the junkyard. Equip both Enemy Skill orbs; Manipulate Death Claw for Laser and let Bullmotor use Matra Magic for copy #2. Farther through the junkyard is Dyne’s solo fight.',
-      'The prison desert also has Land Worm (steal Turbo Ether) and rare Cactuar (10,000 Gil; use Matra Magic or Choco/Mog instead of relying on hit rate). Finish this detour before the Buggy disappears after Whirlwind Maze; the similarly named Cactuer on Cactus Island is a different encounter.',
-      'After Dyne, speak to the man in the truck and follow Ester up. Take Ramuh from the right corner of the one-time jockey lounge before starting the race. Use Manual; hold R1 + R2 to recover stamina and save the sprint for the finish. Win to get the Buggy and leave the prison.',
+      'The prison desert also has Land Worm (steal Turbo Ether) and the rare Cactuar (10,000 Gil; use Matra Magic or Choco/Mog because regular attacks often miss). Finish any desert fights you want before the Buggy becomes unavailable midway through Disc 2.',
+      'After Dyne, speak to the man in the truck and follow Ester upstairs. Take Ramuh from the right corner of the jockey lounge before you speak to Ester again. You cannot return once the race starts.',
+      'In chocobo races, your bird spends stamina to sprint, so save it for the finish. Choose Manual and hold R1 and R2 to restore stamina as you race. Win to get the Buggy and leave the prison.',
       'Buggy round trip: Drive across the desert for Harpy’s Aqualung (can also appear with a chocobo), then to a coast near Costa del Sol and Manipulate Beachplug for Big Guard. Drive into Costa del Sol, board the ship with the Buggy and take it to Junon. Manipulate Zemzelett on the plains for White Wind and clear Fort Condor #4. In upper Junon’s gray connecting corridor, the red alarm switch gives tough Slalom/Death Machine encounters for AP and Smoke Bomb/W Machine Gun steals. Use the free helicopter taxi near the dock or the dolphin shortcut for the return crossing, then drive south from Corel toward Gongaga.',
     ],
     inlineShops: [
@@ -629,7 +640,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       id: 'gate-corel-prison-ramuh',
       title: 'Before Starting the Corel Escape Race (Jockey’s Lounge Cutoff)',
       warning:
-        'The Chocobo Jockey’s Lounge can NEVER be re-entered once you speak to Ester! Verify Ramuh Summon Materia is in your inventory before racing!',
+        'Pick up Ramuh from the right corner of the lounge before speaking to Ester. You cannot go back for it once the race starts.',
       recovery: 'permanent-missable',
       isPermanentPonr: true,
       requiredCheckIds: ['flyer-3', 'mat-ramuh', 'ach-chocochampion'],
@@ -673,10 +684,10 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     recommendedLevel: 'Lv. 23–27',
     isOneTimeDungeon: true,
     summary:
-      'Trigger Gongaga’s missable Disc 1 story scenes (and Barret Date affection drop), grab Deathblow and Titan, learn Frog Song, steal Vagyrisk Claw while low-level, read Flyers #4 & #5, collect Barret’s +6 talk, and claim PERMANENTLY MISSABLE Added Effect inside Cave of the Gi.',
+      'Visit Gongaga for Deathblow and Titan. Steal a Vagyrisk Claw near Cosmo Canyon while your party is still at a low level, and take Added Effect before you leave the Cave of the Gi.',
     directions: [
       'Gongaga: Fight Reno and Rude at the first junction. Take the reactor branch to the broken machinery, wait for Scarlet to leave and search where she was standing for Titan. Retrace to the fork and take the west trail, picking up Deathblow before going north to the village. In the forest let Touch Me cast Frog Song or force it with Manipulate.',
-      'Village: Take the X-Potion at the northwest inn and White M-Phone in the house beside it. Buy Time or Mystify if wanted. For Best Bromance, enter the southeast cottage with both Aeris and Tifa, then leave without talking to either after their scene (−3 each). Swap Barret in before entering Cosmo Canyon.',
+      'Village: Take the X-Potion at the northwest inn and White M-Phone in the house beside it. Buy Time or Mystify if wanted. For Barret’s route, enter the southeast cottage with both Aeris and Tifa, then leave without talking to either after their scene (−3 each). Swap Barret back into your party before entering Cosmo Canyon.',
       'Cosmo World Map: Fight Bagrisk on patchy dirt west of town where the sky does not change color, not in the glowing canyon terrain. Steal Vagyrisk Claw with a low-level character; higher-priority Soft rolls make the Claw impossible at level 78 or with Sneak Glove. For Fort Condor #5, park the Buggy well away from town so it does not break down; return after forming the cave party and before clearing the cave.',
       'Cosmo Canyon: Read Flyer #5 upstairs at the inn and inspect the southwest barrel in the bedroom for Elixir. Read Flyer #4 at Tiger Lily Arms; enter its back room with Barret on the initial visit and choose “Go on” → “And then?” (+6 Barret, putting the standard route at 53). Climb to the observatory, form a party and return to see the demonstration. Buy HP/MP Plus if useful, then speak to Red XIII at the campfire and follow Bugenhagen to the sealed cave.',
       'Cave of the Gi, rocks: Descend the ladder/rope route, take the main passage and break the third cave rock on the left to reveal the exit. The other rocks can trigger battles. Equip Enemy Skill for Death Sentence from Gi Spector/Sneaky Step; Boundfat is a revisitable backup.',
@@ -713,7 +724,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         hp: '5,500',
         weaknesses: 'Restore / Healing (Undead!)',
         drop: 'Wizer Staff (Aeris)',
-        tactics: 'Target Gi Nattak with an X-Potion for a guaranteed one-hit kill; Phoenix Down only has a 25% chance. Cure spells and other healing items also hurt it. If fighting normally, Fire protection mitigates possession damage from the Soul Fires; ignore them and finish the boss.',
+        tactics: 'Use an X-Potion on Gi Nattak to win in one hit. A Phoenix Down has a 25% (1/4) chance of doing the same, and Cure spells and other healing items also hurt it. If you fight normally, protect the party from Fire to reduce damage when the Soul Fires possess them. Focus on Gi Nattak.',
         recovery: 'automatic',
       },
     ],
@@ -769,7 +780,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     location: 'Nibelheim → Shinra Mansion → Mt. Nibel',
     recommendedLevel: 'Lv. 26–30',
     summary:
-      'Crack the Shinra Mansion safe to defeat Lost Number for Odin, Cosmo Memory, and optional hero Vincent, learn ???? from Jersey without hitting it, grab Elemental #2 and Counter Attack in Mt. Nibel, and learn PERMANENTLY MISSABLE Trine from Materia Keeper!',
+      'Open the Shinra Mansion safe to get Odin and meet Vincent. Let Jersey use ???? before you attack it. At Mt. Nibel, pick up Elemental and Counter Attack, and learn Trine before defeating Materia Keeper.',
     directions: [
       'Nibelheim: Talk to the cloaked figures in the inn (Luck Source), item shop (Elixir), Tifa’s kitchen (Turbo Ether), upstairs master bedroom (Platinum Fist), and southeast house upstairs (second Luck Source). With Tifa in the party, the piano in her room also has her optional 1 Gil savings scene.',
       'Mansion 1F: Use the passage below the stairs for Silver M-Phone in the dining room. Through the central door and east past the kitchen is Twin Viper. On 2F check the west greenhouse chest for Enemy Launcher and the northeast room for Magic Source. Peace Ring helps against Dorky Face’s Confuse; for ???? let Jersey cast before damaging it.',
@@ -851,11 +862,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Shop in Rocket Town, claim Yoshiyuki and the Tiny Bronco, win Umbrella at Speed Square, and teach Aeris Great Gospel before entering the Temple of the Ancients.',
     directions: [
-      'Rocket Town square: Visit the far-east house for Power Source and talk twice to the man looking at the rocket, agreeing to look with him for Yoshiyuki. Buy Shotgun in the weapon shop (3,100 Gil; stock changes after Whirlwind Maze) and Barrier/Exit in the item shop. In the fenced house on the north side, open the sitting-room chest for Drill Arm and go out back for the first chat with Shera.',
+      'Rocket Town square: Visit the far-east house for a Power Source and talk twice to the man looking at the rocket, agreeing to look with him for Yoshiyuki. Buy Shotgun in the weapon shop (3,100 Gil; the shop stops selling it midway through Disc 2) and Barrier and Exit in the item shop. In the fenced house on the north side, open the sitting-room chest for Drill Arm and go out back for the first chat with Shera.',
       'Fort Condor #7 opens after that first Shera chat and closes when you talk to her again after meeting Cid. Follow the north path to the rocket, climb into the cockpit and talk to Cid, then return to the house. After the scenes, go back outside to defeat Palmer for Edincoat and escape in the Tiny Bronco. Fort Condor #8 (3 Turbo Ethers) is now open until the Keystone.',
-      'The Tiny Bronco only crosses shallows and rivers. Follow the coast to Bone Village for Rune Armlets and an early Kujata (keep an inventory slot open; Lunar Harp digging is later). Around the southeast archipelago, fight Sea Worm on the beaches to steal Dragon Scales. Once you have the Highwind (Stop 19), land on the northeastern forest island for Goblin Punch and Zeio Nuts.',
-      'Speed Square: Ride for 10 GP and score at least 5,000 for Umbrella before the prize switches to Flayer at Whirlwind Maze. Fire in short bursts so the laser can recharge. Prioritize the large saucer (1,000 points) and hit the second-to-last headlight on the left near the finish (200 points). The older propeller exploit is not a universal HD route. Buy Omnislash early for 51,200 BP if desired, but leave Dio’s Keystone alone until ready for the Date.',
-      'Great Gospel preparation: Give Aeris Matra Magic or Beta and have her finish groups in Mythril Mine to reach 160 kills for her third tier. Use each tier’s first Limit to learn the second: Healing Wind → Seal Evil, Breath of the Earth → Fury Brand and Planet Protector → Pulse of Life. Hyper helps fill the gauge. On Steam 2013 also actually use Healing Wind for its separate achievement.',
+      'The Tiny Bronco crosses shallow water and rivers. Follow the coast to Bone Village for Rune Armlets. If you want Kujata now, leave an empty Materia slot and check Sleeping Forest. Around the islands to the southeast, you can steal Dragon Scales from Sea Worm on the beaches.',
+      'Speed Square: Ride for 10 GP and score at least 5,000 for Umbrella before the prize switches to Flayer partway through Disc 2. Fire in short bursts so the laser can recharge. Focus on the large saucer (1,000 points) and hit the second-to-last headlight on the left near the finish (200 points). You can also buy Omnislash early in Battle Square for 51,200 BP if you want, though it gets cheaper later. Leave Dio’s Keystone alone until you are ready for the Gold Saucer visit in Stop 13.',
+      'To prepare for Great Gospel, equip Aeris with Enemy Skill Materia that knows Matra Magic or Beta. Let her finish groups in Mythril Mine until she has defeated 160 enemies and learned her first Lv. 3 Limit Break. Use Healing Wind to learn Seal Evil, Breath of the Earth to learn Fury Brand, and Planet Protector to learn Pulse of Life. A Hyper makes her Limit gauge fill faster. Use Healing Wind at least once for its own achievement on Steam 2013.',
       'Reach the Sleeping Man’s cave east of Junon by taking the Buggy on the Costa del Sol ferry and crossing the river. Talk to him with an odd matched pair at the end of total battles (11, 33, 55, 77 or 99) for Mythril; even matched digits can give Bolt Ring. Go to the Weapon Seller on the peninsula southeast of Gold Saucer, trade Mythril and open ONLY the small upstairs box on the left for Great Gospel. The large downstairs Gold Armlet chest closes further trades. Teach the manual to Aeris before the Temple.',
     ],
     inlineShops: [
@@ -863,10 +874,10 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         town: 'Rocket Town (Disc 1 Pre-Highwind)',
         targetShopId: 'shop-rocket-town-disc1',
         shopKinds: 'Weapon / Accessory / Materia',
-        cutoffWarning: 'Shotgun disappears after Whirlwind Maze. Buy it before setting out for Gaea’s Cliff.',
+        cutoffWarning: 'Rocket Town stops selling Shotgun midway through Disc 2. Buy it now so you do not miss it.',
         recommendedBuys: [
           { name: 'Shotgun (Vincent)', cost: '3,100 Gil', note: 'Only sold here before the stock change.', priority: 'essential' },
-          { name: 'Exit Materia', cost: '10,000 Gil', note: '21st standard Magic Materia (needed for Master Magic).', priority: 'essential' },
+          { name: 'Exit Materia', cost: '10,000 Gil', note: 'Use this to cast Escape and, after it levels up, Remove.', priority: 'essential' },
           { name: 'Barrier Materia', cost: '10,000 Gil', note: 'Barrier, MBarrier, Reflect, Wall.', priority: 'recommended' },
         ],
       },
@@ -884,20 +895,18 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     pickups: [
       { id: 'pickup-yoshiyuki', label: 'Cloud Weapon: Yoshiyuki (Old man watching rocket ×2)', location: 'Rocket Town (before Disc 2 Carry Armor!)', category: 'weapon', recovery: 'permanent-missable' },
-      { id: 'pickup-shotgun', label: 'Buy Vincent’s Shotgun (before Whirlwind Maze)', location: 'Rocket Town Weapon Shop (3,100 Gil)', category: 'weapon', recovery: 'permanent-missable' },
+      { id: 'pickup-shotgun', label: 'Buy Vincent’s Shotgun', location: 'Rocket Town Weapon Shop (3,100 Gil)', category: 'weapon', recovery: 'permanent-missable', note: 'Buy before the shop stock changes midway through Disc 2.' },
       { id: 'mat-barrier', label: 'Barrier Materia', location: 'Rocket Town Item Shop (10,000 Gil)', category: 'materia', recovery: 'revisitable' },
-      { id: 'mat-exit', label: 'Exit Materia (21st standard Magic Materia)', location: 'Rocket Town Item Shop (10,000 Gil)', category: 'materia', recovery: 'revisitable' },
+      { id: 'mat-exit', label: 'Exit Materia', location: 'Rocket Town Item Shop (10,000 Gil)', category: 'materia', recovery: 'revisitable' },
       { id: 'condor-7', label: 'Fort Condor Battle #7 (Superball)', location: 'Fort Condor (after 1st talk w/ Shera)', category: 'fort-condor', recovery: 'conditional-missable' },
       { id: 'char-cid', label: 'Cid Highwind joins party', location: 'Rocket Town / Tiny Bronco', category: 'character', recovery: 'automatic' },
       { id: 'condor-8', label: 'Fort Condor Battle #8 (3× Turbo Ether)', location: 'Fort Condor (after Tiny Bronco)', category: 'fort-condor', recovery: 'conditional-missable' },
-      { id: 'pickup-umbrella', label: 'Aeris Weapon: Umbrella (Speed Square ≥5,000 pts)', location: 'Gold Saucer · Speed Square', category: 'weapon', recovery: 'permanent-missable', note: 'Prize switches to Flayer after Whirlwind Maze. Do it before Gaea’s Cliff for the last available town visit.' },
+      { id: 'pickup-umbrella', label: 'Aeris Weapon: Umbrella (Speed Square ≥5,000 pts)', location: 'Gold Saucer · Speed Square', category: 'weapon', recovery: 'permanent-missable', note: 'Prize switches to Flayer midway through Disc 2.' },
       { id: 'limit-great-gospel', label: "Aeris Lv.4 Manual: Great Gospel (Sleeping Man ODD battle digits → Weapon Seller)", location: 'Weapon Seller SE of Gold Saucer (small upstairs chest)', category: 'limit-manual', recovery: 'permanent-missable', note: 'Must teach Aeris BEFORE finishing Temple of the Ancients!' },
       { id: 'ach-see-the-light', label: 'See the Light Trophy (Teach Aeris Great Gospel!)', location: 'Menu → Item → Great Gospel on Aeris', category: 'event', recovery: 'permanent-missable' },
-      { id: 'eskill-goblin-punch', label: 'Enemy Skill: Goblin Punch (Goblin)', location: 'Goblin Island (NE forest island)', category: 'enemy-skill', recovery: 'revisitable' },
     ],
     linkedMateriaIds: ['mat-barrier', 'mat-exit'],
-    linkedEnemySkillIds: ['eskill-goblin-punch'],
-    linkedEnemyIds: ['enemy-velcher-task', 'enemy-nibel-wolf', 'enemy-palmer', 'enemy-goblin'],
+    linkedEnemyIds: ['enemy-velcher-task', 'enemy-nibel-wolf', 'enemy-palmer'],
     linkedCharacterIds: ['char-cid'],
     linkedAchievementIds: ['ach-see-the-light'],
     checkId: 'step-12',
@@ -960,10 +969,10 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       'Sail to the forested island south of Junon and land at the pyramid. Save outside and teach Aeris Great Gospel before entering (also use Healing Wind on Steam 2013). Go up the steps to the altar and examine it with the Keystone to enter the one-way labyrinth.',
       'Labyrinth: Ignore the stairs up at the first fork; descend the farther stairs and vines. Follow the walkway under the stairs to the Trident chest. Take the steps down and the next vine up, pass the sealed doorway, then follow the Ancient up another vine. Pick up Mind Source on the way into its room. The chest there holds Silver Rifle, and the Ancient sells items, heals and saves.',
       'Leave the room, go back down the vine and under the arch to grab Turbo Ether. Descend the long stairs, drop down the small vine and take Rocket Punch. Continue along and climb up. Go underneath the raised hallway, turn right and descend the visible steps, then climb the wide vine for Luck Plus (called “Lucky Plus” on pickup). Return to the arch and take the Ancient’s northwest route.',
-      'Rolling boulders: Move a short stretch at a time; stop centered under each U-shaped hollow so Cloud ducks through it. If knocked back, restart from the safe end. Take Morph beside the purple pool; you can double back after stopping the boulders at the far end. Heal or save with the Ancient before entering the clock room.',
+      'In the boulder hall, move a short stretch at a time and stand in the center of each U-shaped gap so Cloud ducks through it. If you get knocked back, start from the safe end. Pick up Morph next to the purple pool; you can come back for it once the boulders stop. Morph lets you turn an enemy into an item by finishing it with the Morph command, but it usually hits for only one-eighth of normal damage. Heal or save with the Ancient before entering the clock room.',
       'Clock: Move the hands manually and stop them to bridge the door you are on to your target. I: Jemnezmy + 2 Toxic Frogs. II: blocked. III: 2 Eight Eyes. IIII (IV): Princess Guard. V: Ribbon. VI: chase (do last). VII: Trumpet Shell. VIII: Megalixir. IX: blocked. X: boulder corridor. XI: blocked. XII: exit after the mural. For Nail Bat, let the second hand knock you off before going into VI; defeat 2 Ancient Dragons and take the chest, then retrace the labyrinth from the formerly sealed door.',
       'Door VI chase: Clear the clock prizes first; finishing this puzzle cuts off the optional clock doors. Number the single upper doorway 1, the middle row 2–5 from left to right, and the bottom row 6–9. The links are 1→4, 2→7, 3→9, 4→2, 5→6, 6→3, 7→8, 8→5, 9→1. Watch which doorway the Ancient uses and intercept at the doorway it will exit. Drop down at the left edges for Work Glove; bottom-right door 9 returns you to the top.',
-      'Mural chamber: Heal and save with the Ancient, then go through the opened door. Beat Red Dragon with Fire protection and non-Fire attacks. Pick up Bahamut from the floor for Waiting in the Wings before inspecting the miniature temple to the right; this is needed for Bahamut ZERO later.',
+      'In the mural chamber, heal and save with the Ancient, then go through the open door. Wear Fire protection and use non-Fire attacks against Red Dragon. Pick up Bahamut from the floor before checking the miniature temple on the right. You need Bahamut for Waiting in the Wings and another trophy later.',
       'On the way back, prepare for Demons Gate and take clock door XII (the only remaining exit). Swap Aeris to replaceable weapon and armor, e.g. Fairy Tale and Gold Armlet; her accessory and Materia return automatically. If you use Princess Guard in the fight, the brief menu window at the bottom of the pit afterward is the last chance to swap it. Changing gear before the fight is safer.',
     ],
     bosses: [
@@ -975,7 +984,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         drop: 'Dragon Armlet',
         tactics: 'Equip Fire Ring or Elemental+Fire in armor; cast Big Guard, Slow it, and hit with Aqualung, Limits, and physicals. Grab Bahamut on the floor afterward!',
         recovery: 'permanent-missable',
-        missableWarning: 'Leaving the room without grabbing Bahamut permanently forfeits Waiting in the Wings AND Bahamutype-0!',
+        missableWarning: 'Take Bahamut before leaving the room. Missing it locks you out of Waiting in the Wings and another trophy later.',
       },
       {
         id: 'boss-demons-gate',
@@ -999,7 +1008,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       id: 'gate-temple-ancients',
       title: 'Before Defeating Demons Gate & Collapsing Temple of the Ancients (Permanent Cutoff)',
       warning:
-        'Temple of the Ancients collapses FOREVER on exit! Confirm Aeris’s Great Gospel (See the Light), Morph, Luck Plus, Bahamut (Waiting in the Wings), Princess Guard, and unequipping Aeris’s unique gear!',
+        'You cannot return to the temple. Teach Aeris Great Gospel, pick up Morph, Luck Plus, Bahamut, and Princess Guard, then take any unique weapon and armor off Aeris before you leave.',
       spoilerWarning:
         'Temple of the Ancients collapses permanently AND marks Aeris’s final playable dungeon! Confirm Great Gospel (See the Light), Morph, Luck Plus, Bahamut, Princess Guard, and strip her unique gear!',
       recovery: 'permanent-missable',
@@ -1044,16 +1053,21 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     location: 'Wutai → Bone Village → Sleeping Forest → Forgotten Capital',
     recommendedLevel: 'Lv. 35–40',
     summary:
-      'Now that the Gold Saucer Date is done, knock out Wutai’s missable Materia Theft quest (MP Absorb, Flyer #6 → Turtle’s Paradise 6 Sources + Megalixir, Magic Hammer, Death Force), dig up Lunar Harp in Bone Village, catch Kujata with <200 Materia, grab Enemy Skill #3 and Comet, and defeat Jenova·LIFE to finish Disc 1!',
+      'Now that the date is over, help Yuffie in Wutai and read the last Turtle’s Paradise flyer there. Dig up the Lunar Harp at Bone Village, then head through the Sleeping Forest to the Forgotten Capital.',
     spoilerSummary:
       'Complete Wutai Materia Theft (MP Absorb, Flyer #6), dig up Lunar Harp, catch Kujata (<200 Materia!), grab Enemy Skill #3 and Comet, and witness Aeris’s tragic death at the altar before defeating Jenova·LIFE.',
     directions: [
-      'Wutai Pre-Theft (do now or anytime before Disc 2 Midgar Raid): Land Tiny Bronco south of Wutai with Yuffie in party. Before crossing north into the mountains, fight on the grass to Manipulate Razor Weed for Magic Hammer, and on the beaches to Manipulate Adamantaimai for Death Force and steal 2–3× Adaman Bangle (93 DEF!).',
-      'Wutai Materia Theft Route: Crossing north triggers 2× Attack Squad and Yuffie stealing up to 48 Materia in fixed priority—equip high-ATK no-slot weapons and Adaman Bangles, then cross the first two bridges, drop down the slope south of the 2nd bridge, run north under the bridge, and cross the final bridge into Wutai. Read the Turtle’s Paradise contest sign outside the pub, open the Item Shop chest for missable MP Absorb (Yuffie snatches it until quest end; buy Fire Veils/Swift Bolts), then head west.',
-      'Godo’s House & Chase: Inside the large right-hand house, use the first door for free rest and pass through its concealed southwest curtain wall for Magic Shuriken; in the next hall room examine the fake wall for Hairpin (Long-Range weapon for Red XIII!), then talk to sleeping Godo 4×. Return east: inspect the folding screen in the east residence, then examine and punch the shaking pot outside Turtle’s Paradise to corner Yuffie. Follow her to the basement, read Flyer #6, flip the trap lever to free the team, and claim your Turtle’s Paradise reward (all 6 Sources + Megalixir) at the pub!',
-      'Da-Chao & Aftermath: Return to Pagoda Square and ring the left gong/bell to open a secret door (Swift Bolt + Elixir chests → Attack Squads → exit Godo’s house). Save and climb Da-Chao: take the north cave fork for Cid’s Dragoon Lance, then head south to defeat Rapps. Back in Yuffie’s house your Materia (including MP Absorb) returns; visit the now-open Cat House upstairs for HP Absorb, and buy Wutai weapons. HOLD OFF fighting Pagoda 5F boss Godo until Disc 2 after Enemy Skill #4 so all 4 copies can learn Trine!',
-      'Bone Village & Sleeping Forest (Optional Fort Condor #10 before Lunar Harp, #11 before Capital): Buy 3× Rune Armlet (Double AP). To dig up Lunar Harp without placing diggers, tell the foreman to dig on the UPPER LEVEL slightly right of the smoke rising from the lower building! Optional digs: Mop, Buntline, Megalixir, and repeatable Elixir by lining Cloud’s head up with the top of the crashed plane’s nose. Keep Materia below 200/200 before catching roaming red Kujata in Sleeping Forest (a full 200/200 inventory silently deletes it!). In Corel Valley, steal/morph Dazers from Boundfat (vital vs. Ruby Weapon) and duck under the fallen tree trunk for Water Ring.',
-      'Forgotten Capital Room-by-Room: At the fork take the EAST path first: east shell top = Guard Source; north rest house = Elixir on 1F + mandatory free rest upstairs + Enemy Skill #3 behind the uppermost bed (opens brief Fort Condor #12 window!). Return to the fork and take the WEST path: Save Point + upstairs Magic Source, then lower round chamber = Aurora Armlet. Finally take the NORTH path: shell house top = Comet Materia, then halfway down the spiral descend the blue crystal stairs to the altar and defeat Jenova·LIFE (equip Water Ring!) to finish Disc 1.',
+      'You can start the Wutai quest now or any time before parachuting into Midgar on Disc 2. Land south of Wutai with Yuffie in your party. Before heading into the mountains, use Manipulate on Razor Weed in the grass for Magic Hammer. On the beaches, use it on Adamantaimai for Death Force and steal two or three Adaman Bangles for 93 Defense each.',
+      'Before crossing north, put on weapons with high attack and no Materia slots, and equip any Adaman Bangles. You’ll fight two Attack Squads, then Yuffie takes up to 48 Materia in a set order. Cross the first two bridges, go down the slope south of the second bridge, and head north under it. Cross the last bridge into Wutai.',
+      'Read the contest sign outside Turtle’s Paradise. In the item shop, open the chest for MP Absorb. Yuffie takes it but returns it when the quest is over. Buy Fire Veils or Swift Bolts if you need attack items, then head west.',
+      'In the large house on the right, take the first door for a free rest. Walk through the hidden curtain wall at the southwest corner for Magic Shuriken. In the next hall room, check the false wall for Hairpin, a ranged weapon for Red XIII. Talk to sleeping Godo four times.',
+      'Head east and check the folding screen in the east house. Examine and punch the shaking pot outside Turtle’s Paradise to catch Yuffie. Follow her to the basement, read Flyer #6, and flip the lever to free the party. If you’ve read all six flyers, the pub gives you one of each Source and a Megalixir.',
+      'Return to Pagoda Square and ring the gong on the left. Take the Swift Bolt and Elixir from the hidden room, beat the Attack Squads, and leave through Godo’s house. Save and climb Da-Chao. At the fork, take the north cave for Dragoon Lance, then head south to fight Rapps.',
+      'Collect your Materia, including MP Absorb, at Yuffie’s house. Visit the now-open Cat House for HP Absorb and buy any Wutai weapons you want. Save the Pagoda fight with Godo until you have your fourth Enemy Skill Materia so all four copies can learn Trine.',
+      'At Bone Village, buy three Rune Armlets for double AP. For the Lunar Harp, ask the foreman to dig on the upper level, just right of the smoke from the lower building. You do not need to place diggers. Other digs can yield Mop, Buntline, or Megalixir. For a repeatable Elixir, line up Cloud’s head with the top of the wrecked plane’s nose. Fort Condor battle #10 is available before digging up the harp, and #11 is available before entering the Forgotten Capital.',
+      'Leave a free Materia slot before picking up the moving red Kujata orb in the Sleeping Forest. If you already hold 200 Materia, you lose Kujata for good. In Corel Valley, steal Dazers from Boundfat or finish one with Morph. Keep some Dazers for later fights. Duck under the fallen tree trunk for a Water Ring.',
+      'At the Forgotten Capital fork, go east first. Take the Guard Source from the top of the eastern shell house. The northern rest house has an Elixir downstairs and Enemy Skill #3 behind the top bed. Rest upstairs; this opens the short window for Fort Condor battle #12.',
+      'Go back to the fork and take the west path. Save and take the Magic Source upstairs, then get Aurora Armlet in the round room below. Return to the fork and go north. Pick up Comet at the top of the shell house. Halfway down the spiral, take the blue crystal stairs to the altar. Equip Water Ring for Jenova·LIFE, the last battle on Disc 1.',
     ],
     inlineShops: [
       {
@@ -1084,7 +1098,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         weaknesses: 'Earth (200%)',
         drop: 'Wizard Bracelet (8 linked slots!)',
         enemySkills: ['Aqualung'],
-        tactics: 'Every attack is Water-elemental: equipping Water Ring makes the wearer invincible, OR cast Magic Hammer 3× to drain all 300 MP and leave her completely helpless! Unload Quake2, Titan, Bahamut, and Limits.',
+        tactics: 'Water Ring protects its wearer from every attack in this fight. You can also cast Magic Hammer three times to drain all 300 MP and stop its attacks. Use Quake2, Titan, Bahamut, or Limit Breaks to finish.',
         recovery: 'automatic',
       },
     ],
@@ -1140,13 +1154,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Collect Magic Plus in Corel Valley Cave, optionally grab Fort Condor #13, watch the Icicle Inn recordings, snowboard down into the revisitable Great Glacier, and secure Added Cut, Alexander Summon Materia, Safety Bit, and All Materia.',
     directions: [
-      'FINAL PRE-WHIRLWIND SHOP & DESERT CUTOFF: Before entering Gaea’s Cliff / Whirlwind Maze, confirm you own Mythril Clip (Junon), Four Slots (Costa del Sol), Shotgun (Rocket Town), Umbrella (Speed Square ≥5,000 pts), and fought Corel Desert’s Cactuar/Land Worm (all shops flip and the Buggy vanishes permanently once Whirlwind Maze completes!). Optional Fort Condor #13 (3× Elixir) is also open until Whirlwind Maze.',
-      'Corel Valley Cave: Loop left around the conch shell for Viper Halberd, then climb the shell into the crack cavern. Climb the eastmost crack, go left, climb again, exit/re-enter going up for Bolt Armlet; drop back, jump right, and climb down the rightmost crack for HypnoCrown (boosts Manipulate!). Climb all the way up and exit right for Megalixir, then exit left, climb the next crack, and descend the far-left ladder for Magic Plus. Grab Power Source in the exit room.',
-      'Icicle Inn: In Professor Gast’s NW house watch the recordings and grab Turbo Ether downstairs. In the SE snowman house loot Glacier Map (wall), Hero Drink, and Vaccine; climb to Inn 2F for the X-Potion by the window. Walk north to dodge Elena’s punch (hold Left/Right), grab the Snowboard from the boy in the center house, and ride north (disable 3× Speed!). Snowboard fork landings: Left+Left = Pine Forest (Mind Source), Left+Right = Entrance, Right+Left = Lone Pine, Right+Right = Ice Canyon.',
-      'In the Great Glacier, fainting after 544 steps (~145s NTSC / ~174s PAL) returns you to Holzoff’s Cabin and resets the hot-spring flag. You can reenter the snowfield by walking south from his cabin. Choose the Left+Left snowboard landing for the loot route: look in the upper-middle of the Pine Forest for Mind Source and leave the forest east for the frozen lake.',
+      'Before entering Gaea’s Cliff, make sure you have Mythril Clip from Junon, Four Slots from Costa del Sol, Shotgun from Rocket Town, and Umbrella from Speed Square (5,000 points or more). Also fight Cactuar and Land Worm in the desert if you want their drops. Once you finish the next two dungeons, these shop stocks change and the Buggy is gone. Fort Condor battle #13 (3 Elixirs) is open until then.',
+      'In Corel Valley Cave, go left around the conch shell for Viper Halberd, then climb the shell into the cliffside cavern. Climb the easternmost crack, go left, and climb again. Leave and re-enter going up to grab Bolt Armlet. Drop back down, jump right, and climb down the rightmost crack for HypnoCrown, which raises Manipulate accuracy. Climb all the way up and exit right for a Megalixir. Head back left, climb the next crack, and climb down the far-left ladder for Magic Plus. Pick up the Power Source in the exit room.',
+      'In Icicle Inn, watch the recordings in Professor Gast’s northwest house and take the Turbo Ether downstairs. In the southeast snowman house, take the Glacier Map from the wall along with a Hero Drink and a Vaccine. Grab the X-Potion by the window on the second floor of the inn. Walk north and hold Left or Right to dodge Elena’s punch. Get the Snowboard from the boy in the center house, turn off 3× Speed, and ride north. Your choices at the two forks choose where you land: Left then Left goes to Pine Forest (Mind Source), Left then Right to the Entrance, Right then Left to Lone Pine, and Right then Right to Ice Canyon.',
+      'After 544 steps in the Great Glacier, Cloud faints and wakes up at Holzoff’s Cabin. That’s about 145 seconds in the North American and Japanese PS1 releases or 174 seconds in the European release. If that happens, you’ll have to touch the hot spring again before fighting Snow. Walk south from the cabin to return. For the route from the snowboard landing, turn left at both forks, pick up the Mind Source near the upper middle of the Pine Forest, then go east to the frozen lake.',
       'Frozen lake: Take the Potion on the ice and follow the northwest path to the ice-block puzzle. Each landing toggles the four neighboring blocks. Jump to the first block, then N, W, S, W, N, E, N, N, N, W, S, E, E, N for the Safety Bit cave. To return, jump onto the first block from the cave, then W, S, E, E, S, W, S, E, S, W.',
       'From the lake, take the northeast trail to Lone Pine and go east to the four-way mountain junction. Take its northeast exit; on the second trail screen, check the right-wall alcove for Added Cut. Continue to the Hot Spring and touch the water. Head northwest into the large snowfield. Drop poles with Square and stop moving during whiteouts to keep your bearings.',
-      'Snowfield: Take All in the center cave. Go straight east through the short trail screens to fight Snow for Alexander while the hot-spring flag is active. The snowfield’s west exit leads through the mountain trail (look for the rock face) to the frozen hut’s Elixir. If collecting it repeatedly, walk out without dismissing the pickup text. Take the snowfield’s north exit to Holzoff’s Cabin, then rest and save.',
+      'Pick up All in the cave in the middle of the snowfield. After touching the hot spring, go straight east through the short trails and defeat Snow for Alexander. The west exit leads to the mountain trail. Look for the rock face to find the frozen hut and its Elixir. To collect it again, walk out without closing the pickup message. Take the north exit to Holzoff’s Cabin to rest and save.'
     ],
     inlineShops: [
       {
@@ -1203,13 +1217,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     recommendedLevel: 'Lv. 40–44',
     isOneTimeDungeon: true,
     summary:
-      'Scale the one-time Gaea’s Cliff keeping body temperature safely ≥30°C, loot Cid’s permanently missable Javelin, Fire Armlet, Enhance Sword, and Ribbon #2, farm Blue Dragons for Dragon Armlets, learn Magic Breath, Bad Breath, and Trine (Stilva), and steal Protect Ring from Schizo.',
+      'Climb Gaea’s Cliff while keeping Cloud warm. Collect Cid’s Javelin, Fire Armlet, Ribbon, and Dragon Armlets, learn Magic Breath, Bad Breath, and Trine, and steal a Protect Ring from Schizo.',
     directions: [
-      'Temperature & Climb 1: Tap Square on every exterior ledge to keep Cloud’s temperature ≥30°C (pass-out resets you to Holzoff’s Cabin; sources cite <26°C–<28°C, so stay safely ≥30°C). Climb 1 is linear into Cavern 1.',
-      'Cavern 1 & Climb 2: Follow the north archway and west passage to the upper ledge. Walk through the fake eastern wall for Ribbon #2, grab Cid’s unique permanently missable Javelin on the north ledge, then take the west tunnel to kick down the ice boulder clearing the blocked path below. Backtrack through the newly opened north exit to Climb 2: choose UP at the 1st fork, then RIGHT at the 2nd fork (Malboro outside teaches Bad Breath—wear Ribbons!).',
-      'Cavern 2 (Icicle Room Order) & Climb 3: Grab Elixir on the lower-right floor, then exit NE around the outside trail to the upper icicle ledge. Open Fire Armlet on the right FIRST, then trigger and drop all 4 icicles (Beta/Fire3 kills each icicle; decline jumping down!) and open the far-left chest for Megalixir ("Last Elixir") BEFORE returning to the lower room. Loot Speed Source on the newly bridged ledge, save, grab Enhance Sword on the mountain trail, then clear Climb 3 by choosing UP at both forks.',
-      'Enemy Skill, Dragon Armlet & Morph Sweep: In the inner caves, let Stilva cast Magic Breath naturally and Manipulate it to cast Trine onto Enemy Skill #3! (Optional: L4 Suicide + Morph on Stilva/Evilhead yields one-time Holy Torch items.) At the summit healing spring + Save Point, farm Blue Dragons for 2–3 guaranteed 100% Dragon Armlet drops before facing Schizo!',
-      'Before Schizo, equip Fire Armlet, Aurora Armlet, Dragon Armlets, Fire/Ice Rings, and Lightning/Earth protection (Elemental in armor), and STEAL Protect Ring from the Right Head!',
+      'On every outdoor ledge, tap Square to warm up and keep Cloud’s temperature at or above 30°C. If it drops too low, Cloud passes out and wakes up back at Holzoff’s Cabin. The first climb leads straight into Cavern 1.',
+      'In Cavern 1, go through the north archway and west passage to the upper ledge. Walk through the false eastern wall for a Ribbon, then pick up Cid’s Javelin on the north ledge. This is the only place to get Javelin. Take the west tunnel and push down the ice boulder to clear the path below. Go back and leave through the newly opened north exit. On Climb 2, go up at the first fork and right at the second. Wear Ribbons outdoors if you want to learn Bad Breath from Malboro.',
+      'In Cavern 2, pick up the Elixir on the lower-right floor, then go northeast outside to the upper icicle ledge. Open the Fire Armlet chest on the right first. Next, step near all four icicles, defeat them with Fire3 or Beta, and choose not to jump down. Open the far-left chest for a Megalixir (shown as “Last Elixir”) before going back down. Cross the fallen icicles for a Speed Source, save, pick up Enhance Sword on the trail outside, and go up at both forks on Climb 3.',
+      'In the inner caves, let Stilva cast Magic Breath on its own, then use Manipulate to have it cast Trine on Enemy Skill #3. Optionally, soften Stilva or Evilhead with L4 Suicide and finish them with Morph for Holy Torches. At the summit healing spring and save point, defeat Blue Dragons for two or three Dragon Armlets before you fight Schizo.',
+      'Before Schizo, equip Fire Armlet, Aurora Armlet, Dragon Armlets, Fire or Ice Rings, and Elemental linked with Lightning or Earth in armor. Make sure someone has Steal to take the Protect Ring from the right head.',
     ],
     bosses: [
       {
@@ -1219,7 +1233,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         weaknesses: 'None (Right Head absorbs Fire; Left Head absorbs Ice)',
         steal: 'Protect Ring (Right Head)',
         drop: 'Dragon Fang',
-        tactics: 'Press Select for the help bar to distinguish Right vs. Left head! Neither head has an elemental weakness—only Fire (Right) and Ice (Left) absorption. STEAL Protect Ring from Right Head, maintain Big Guard, and hit with non-elemental Bahamut, Comet, Aqualung, or Limits (casting Magic Hammer 4× per head drains all 350 MP, halting Breath and Tremor, though Final Attack Breath costs 0 MP and still fires on death!). Tremor (Earth) counters every 5th/6th hit; each head’s DEATH counter is Final Attack Breath (~1,350–1,400 Lightning AoE), so heal before finishing each head!',
+        tactics: 'Press Select to see which head is Right and which is Left. Neither head has an elemental weakness: the right head absorbs Fire, and the left head absorbs Ice. Steal the Protect Ring from the right head, keep Big Guard up, and attack with Bahamut, Comet, Aqualung, or Limit Breaks. Four casts of Magic Hammer per head drain all 350 MP and stop its Breath and Tremor attacks, though its final Lightning attack still fires for about 1,350 to 1,400 damage to the whole party when a head falls. Heal before knocking out either head.',
         recovery: 'permanent-missable',
         missableWarning: 'Gaea’s Cliff cannot be revisited; Protect Ring can still be Morphed from Movers in Disc 3 Northern Cave.',
       },
@@ -1234,7 +1248,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       id: 'gate-gaeas-cliff',
       title: "Before Exiting Gaea's Cliff Into Whirlwind Maze (Permanent Cutoff)",
       warning:
-        'Gaea’s Cliff seals permanently once you descend into the Whirlwind Maze! Verify Cid’s Javelin, Fire Armlet, Ribbon #2, and Stilva’s Magic Breath / Trine (for Copy #3)!',
+        'You cannot return to Gaea’s Cliff after entering the Whirlwind Maze. Make sure you have Cid’s Javelin, the Fire Armlet, the Ribbon, and Magic Breath, Bad Breath, and Trine.',
       recovery: 'permanent-missable',
       isPermanentPonr: true,
       requiredCheckIds: [
@@ -1269,12 +1283,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     recommendedLevel: 'Lv. 42–46',
     isOneTimeDungeon: true,
     summary:
-      'Collect ALL four permanently missable items inside the one-time Whirlwind Maze—Neo Bahamut Materia (required for Bahamut ZERO!), MP Turbo Materia, Poison Ring, and Earth Mallet (Gigas drop)—and defeat Jenova·DEATH.',
+      'This is a one-time dungeon. Collect Neo Bahamut, MP Turbo, Poison Ring, and an Earth Mallet from Gigas before defeating Jenova·DEATH and leaving.',
     directions: [
-      'First Slope — Gigas Earth Mallet Rule: Immediately on the first descending slope, farm Lv.40 Gigas (cast L4 Suicide to drop it to critical HP!) for the unique missable Earth Mallet (14.06% drop). CRITICAL FFVII RULE: Do NOT steal Gigas Armlet from a Gigas you want to drop Earth Mallet—successfully stealing disables that enemy’s item drop! Fight separate Gigas if you also want extra Gigas Armlets.',
-      'Follow the leftward fog path and reform the party with Tifa. Stop at the rock near the save point for Neo Bahamut. Speak to the two cloaked figures ahead for a Hi-Potion and Ether. Cross the first barrier when the wind clears; a failed attempt triggers Wind Wing. Dragon Rider and Killbin can be Morphed into Mind Sources.',
-      'Wind Barrier 2 & Jenova·DEATH: Grab Kaiser Knuckle from the chest, then cross Wind Barrier 2 by timing both the calm wind AND avoiding the green wave running through it. Equip Fire Rings / Fire Armlets / Fire=Elemental in armor before the next screen, defeat Jenova·DEATH, and hand the Black Materia to Barret or Red XIII.',
-      'Wind Barrier 3 & Cloud Gear Warning: Speak to Tifa, then loot permanently missable MP Turbo Materia (miscolored yellow on the ground!) and the Poison Ring chest. BEFORE crossing Wind Barrier 3 (time calm wind + green wave + fixed-rhythm lightning bolts), unequip any rare armor off Cloud—his equipped armor is temporarily unavailable until mid-Disc 2!',
+      'On the first downhill slope, fight Lv. 40 Gigas until one drops Earth Mallet (14.06% chance). Cast L4 Suicide to drop it to critical HP quickly. Do not steal a Gigas Armlet from a Gigas you want an Earth Mallet from, because stealing cancels an enemy’s drop. Fight separate Gigas if you want both.',
+      'Follow the left path through the fog and put Tifa back in your party. Pick up Neo Bahamut by the rock near the save point, then talk to the two cloaked figures ahead for a Hi-Potion and an Ether. Cross the first wind barrier while the wind is calm; mistiming it starts a fight with Wind Wing. You can finish Dragon Rider and Killbin with Morph for Mind Sources.',
+      'Open the chest for Kaiser Knuckle, then cross the second barrier when the wind stops and the green wave is clear. Before moving on, equip Fire protection (Fire Ring, Fire Armlet, or Elemental linked with Fire in armor). Defeat Jenova·DEATH, then give the Black Materia to Barret or Red XIII.',
+      'Talk to Tifa, then pick up MP Turbo (it looks yellow on the ground) and open the Poison Ring chest. Before crossing the third barrier, take any rare armor off Cloud so you don’t lose access to it for the next few stops. Time the calm wind, the green wave, and the lightning bolts to get through.',
     ],
     bosses: [
       {
@@ -1335,10 +1349,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     directions: [
       'As Tifa, speak to Barret and follow the escort. As Barret, use the hall save point and equip Materia for him and Cait Sith. After defeating the two Attack Squads in the press room, examine the gas-chamber door. Go southeast outside to the airport, talk to the disguised reporter if you recruited Yuffie, use the box lift and approach the Highwind.',
       'Gas chamber (no time limit): As Tifa, use feet twice, head, feet + head, then head + an arm and that arm again. On PlayStation the sequence is X, X, Triangle, X+Triangle, Triangle+Circle, Circle; the last two inputs can also be Triangle+Square, Square. Press the orange switch behind the chair, check the door, escape through the new hole and climb down onto the cannon. Tap Confirm to win Scarlet’s slap duel and run to the airship.',
-      'Highwind Tifa-Leader & World Sweep (BEFORE Mideel Clinic!): Talk to Cid, Red XIII, Cid, then form your party in the Operations Room. (1) Fort Condor Battle #19 (3× Elixir—last optional Condor battle!). (2) Nibelheim with TIFA LEADING: play her piano for permanently missable Elemental Materia #3 (requires "Jam on it" in Kalm). (3) Chocobo Sage’s House (northern snow continent): talk to the Green Chocobo for Enemy Skill #4! (4) Chocobo Farm: pick up the free 2nd Chocobo Lure beside the right fence.',
-      'Highwind Bonus Loot: (1) Cosmo Canyon Item Shop backroom: Full Cure Materia, Elixir, and Magic Source. (2) Rocket Town Disc 2 chests: Fourth Bracelet (Weapon Shop) and Guard Source (Item Shop backroom). (3) Cactus Island (small desert island south of Cosmo Canyon): cast L4 Suicide on Lv.40 Cactuer + Manipulate or Dazers, then Morph for 3× Tetra Elemental (absorbs Fire/Ice/Lightning/Earth!). (4) Optional early Quadra Magic trick: land the Highwind facing south on the grass cliff east of Chocobo Farm while holding Up-Left + L1 to disembark onto the dirt side without a Blue Chocobo.',
-      'Mideel 1st Visit (BEFORE entering the clinic!): (1) SHOPKEEPER RULE: Open the shop menu AND talk to the Chocobo Lady inside ALL THREE shops (Item, Weapon, Materia) so her consolidated post-event shop retains every item! (2) Feed the white Chocobo Mimett or Sylkis Greens and tickle behind its ears for Contain Materia. (3) Inspect the locked Weapon Shop back door → walk the creaking walkway outside/left of the Accessory Shop for Beat-Up Useless Old Key → try the back door and confess "I’m sorry, I broke it" for permanently missable Curse Ring #1! (4) Buy Wizard Bracelets (8 linked slots) and Crystal weapons (Crystal Glove is 16,000 Gil).',
-      'Confirm you already stole Vagyrisk Claw from Bagrisk (Step 10) before leveling past Lv.75, then approach the dog/clinic to hand leadership to Cid—grab the Elixir from the house bed before leaving!',
+      'Talk to Cid, Red XIII, and Cid again, then choose your party in the Operations Room. Visit Fort Condor for battle #19 (3 Elixirs), the last optional defense. Fly to Nibelheim with Tifa leading and play her piano for Elemental #3. You must do both before visiting the Mideel clinic, and the piano reward requires choosing “Jam on it” in Kalm.',
+      'Visit the Chocobo Sage’s House on the northern snow continent and talk to the Green Chocobo for Enemy Skill #4. At the Chocobo Farm, pick up the free second Chocobo Lure by the right fence.',
+      'While exploring with the Highwind, pick up Full Cure, an Elixir, and a Magic Source in the back room of Cosmo Canyon’s item shop, plus a Fourth Bracelet and Guard Source in Rocket Town. Land on the northeastern forest island (Goblin Island) to learn Goblin Punch from Goblins. On Cactus Island south of Cosmo Canyon, hit Lv. 40 Cactuer with L4 Suicide, stop it fleeing with Dazers or Manipulate, and finish it with Morph for Tetra Elemental. Collect three if you want each party member to absorb Fire, Ice, Lightning, and Earth.',
+      'In Mideel, do these steps before entering the clinic: open the shop menu and talk to the woman in all three shops (Item, Weapon, and Materia) so her combined shop keeps everything in stock later. Give the white chocobo Mimett or Sylkis Greens and tickle behind its ears for Contain. Check the locked back door of the weapon shop, walk the creaking boards outside the accessory shop for the Beat-Up Useless Old Key, try the back door, and say “I’m sorry, I broke it” for Curse Ring #1. Buy Wizard Bracelets (8 linked slots) and Crystal weapons (Crystal Glove is 16,000 Gil).',
+      'Make sure you already stole a Vagyrisk Claw from Bagrisk near Cosmo Canyon before your party gets close to Lv. 75. Then walk up to the dog outside the clinic. Grab the Elixir from the bed in the house before leaving.',
     ],
     inlineShops: [
       {
@@ -1358,6 +1373,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       { id: 'mat-full-cure', label: 'Full Cure Materia', location: 'Cosmo Canyon back room of Item Shop', category: 'materia', recovery: 'revisitable' },
       { id: 'pickup-mideel-curse-ring-1', label: 'Curse Ring #1 (Mideel Old Key Quest — BEFORE Mideel changes!)', location: 'Mideel Weapon Shop back door → creaking walkway outside Accessory Shop', category: 'accessory', recovery: 'permanent-missable' },
       { id: 'mat-contain', label: 'Contain Materia (White Chocobo + Mimett Greens)', location: 'Mideel', category: 'materia', recovery: 'revisitable' },
+      { id: 'eskill-goblin-punch', label: 'Enemy Skill: Goblin Punch (Goblin)', location: 'Goblin Island (northeastern forest island)', category: 'enemy-skill', recovery: 'revisitable' },
     ],
     gate: {
       id: 'gate-mideel-curse-ring',
@@ -1374,6 +1390,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       ],
     },
     linkedMateriaIds: ['mat-elemental', 'mat-full-cure', 'mat-contain'],
+    linkedEnemySkillIds: ['eskill-goblin-punch'],
     linkedEnemyIds: [
       'enemy-soldier-2nd',
       'enemy-roulette-cannon',
@@ -1382,6 +1399,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       'enemy-head-hunter',
       'enemy-hippogriff',
       'enemy-crysales',
+      'enemy-goblin',
     ],
     checkId: 'step-19',
   },
@@ -1396,16 +1414,18 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     location: 'Mt. Corel → Fort Condor → Mideel → Nibelheim / Bone Village / Wall Market',
     recommendedLevel: 'Lv. 46–52',
     summary:
-      'Succeed in Huge Materia #1 (steal Warrior Bangle from Eagle Gun, stop train for FREE Ultima & Catastrophe) and Huge Materia #2 (let enemy reach Fort Condor shack for CMD. Grand Horn’s Imperial Guard + Phoenix!), steal Curse Ring #2 from Ultimate Weapon in Mideel, complete the Mideel chapter, and grab Final Heaven + Premium Heart!',
+      'Complete the first two Huge Materia missions at Corel and Fort Condor. Steal a second Curse Ring during the Mideel attack, finish the Lifestream sequence, and pick up Final Heaven and Premium Heart.',
     spoilerSummary:
       'Clear Huge Materia #1–#2, steal Curse Ring #2 from Ultimate Weapon, uncover the true Nibelheim incident and Zack’s role inside the Lifestream so Cloud recovers, then collect Final Heaven, Premium Heart, and Shinra Mansion’s Zack flashback.',
     directions: [
-      'Corel train: Backtrack from North Corel to the reactor and clear the two Attack Squads. The 10:00 timer keeps running in battle, so equip Steal before the chase and avoid long summons. Alternate Up and Triangle (PS labels) at a steady pace until Cid jumps to the other train.',
+      'The four Huge Materia missions are one-time story challenges. Succeeding in all four earns all four colored Huge Materia; missing even one costs you the fourth color and its summon later.',
+      'Corel train (Huge Materia #1): Backtrack from North Corel to the reactor and defeat the two Attack Squads. The 10:00 timer runs during battles, so equip Steal beforehand and skip long summons. Alternate Up and Triangle steadily until Cid leaps onto the runaway train.',
       'Car 1: Gas Ducter. Car 2: Two Gas Ducters; use quick multi-target attacks. Car 3: Wolfmeister; halve its HP with Laser and finish with Aqualung. Car 4: Steal Eagle Gun’s unique Warrior Bangle before using Bolt3 or Magic Breath. Car 5: Defeat Attack Squad and take the engine controls.',
       'Brakes: Advance the dialogue before each lever input. Press Up+Triangle together, then Down+X together, then Up+Triangle together (Down+X also works for the last input). The train speeding up first is normal. Successfully stopping it earns the Green Huge Materia and free Ultima. Talk to the boy for Ultima and the woman in the west tent for Catastrophe. Reload your pre-train save if you miss the steal or Huge Materia.',
-      'Fort Condor: Climb to the lookout for the mandatory defense. Deploy zero units and let an enemy reach the shack so you can beat Lv.37 CMD. Grand Horn for Imperial Guard. Go outside immediately afterward for Phoenix, then return to the old man by the table for the Yellow Huge Materia. Losing the boss fight locks the fort and its All shop. For an optional second Phoenix, win and claim the Huge Materia, leave the orb in place, dig one up in Bone Village on Disc 3 and return for this orb.',
-      'Mideel Attack & Lifestream Order: Before stepping outside the clinic, equip Steal plus Elemental linked with ANY non-elemental Materia in armor (halves/nulls/absorbs Ultimate Weapon’s Ultima Beam!). STEAL permanently missable Curse Ring #2 before forcing Ultimate Weapon to flee. Inside the Lifestream as Tifa, inspect the memory scenes in order: North (Nibelheim) → West (Well) → Southeast (Tifa’s Room / young Cloud) → North (Nibelheim) → Center Cloud!',
-      'Post-Mideel Cleanup: (1) Play Tifa’s piano in Nibelheim with Tifa in party for Final Heaven (PS: X, Square, Triangle, R1/L1+Triangle, R1/L1+Square, X, Square, Triangle, R1/L1+X, Circle, X, Square, X) and inspect the Shinra Mansion basement library for the hidden flashback. (2) At Bone Village dig for "Normal treasure" on the UPPER-LEVEL LEDGE midway between the tent smoke and campfire for Key to Sector 5 → enter Midgar Sector 5 (optional Church scene) and Wall Market: inspect the Item Shop machine for Tifa’s Premium Heart (extra dialogue with Tifa + Cid!) and optionally buy Sneak Glove (129,000 Gil) at the Weapon Shop. (3) Buy EXP Plus (2,000 GP) & Gil Plus (1,000 GP) in Wonder Square.',
+      'Fort Condor (Huge Materia #2): Climb to the lookout for the story defense. Place no fighters and let one enemy reach the shack so you fight Lv. 37 CMD. Grand Horn directly for its Imperial Guard armor. Step outside immediately afterward to pick up Phoenix, then talk to the old man by the table for the Yellow Huge Materia. Losing to the boss permanently closes the fort and its All shop.',
+      'Mideel attack and Lifestream: Before stepping outside the clinic, equip Steal, and put Elemental linked with any non-elemental Materia in armor to reduce or absorb Ultima Beam. Steal Curse Ring #2 from Ultimate Weapon before dealing enough damage to make it flee. Inside the Lifestream as Tifa, examine the memory scenes in this order: North (Nibelheim), West (the well), Southeast (Tifa’s room), North (Nibelheim again), then Cloud in the center.',
+      'After Mideel, play Tifa’s piano in Nibelheim with her in the party for Final Heaven (X, Square, Triangle, R1/L1+Triangle, R1/L1+Square, X, Square, Triangle, R1/L1+X, Circle, X, Square, X) and check the Shinra Mansion basement library for a hidden flashback.',
+      'At Bone Village, dig for “Normal treasure” on the upper ledge halfway between the smoke and the campfire to get the Key to Sector 5. Use it to revisit Midgar. Inspect the broken machine in Wall Market’s item shop for Tifa’s Premium Heart (bring Tifa and Cid for extra lines), and buy Sneak Glove at the weapon shop for 129,000 Gil if you want it. In Wonder Square, you can now buy EXP Plus (2,000 GP) and Gil Plus (1,000 GP).',
     ],
     bosses: [
       {
@@ -1424,7 +1444,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         name: 'CMD. Grand Horn (Fort Condor Mandatory)',
         hp: '8,000',
         weaknesses: 'None',
-        drop: 'Imperial Guard (1 of 2 natural copies; 3 w/ Northern Cave split dupe)',
+        drop: 'Imperial Guard (1 of 2 regular copies; up to 3 with the Northern Cave split)',
         tactics: 'Let Shinra reach the shack on purpose! Cast Big Guard and burst CMD. Grand Horn down for Imperial Guard + Huge Materia #2 + Phoenix.',
         recovery: 'permanent-missable',
       },
@@ -1475,14 +1495,15 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     recommendedLevel: 'Lv. 50–56',
     isOneTimeDungeon: true,
     summary:
-      'Loot Cid’s Triple-AP Scimitar, Battle Trumpet, and Leviathan Scales in the one-time Underwater Reactor dock, morph Ghost Ship for Underwater Materia, sink the Red Sub for Huge Materia #3, extinguish Da-Chao flames for Steal as Well, claim Vincent’s Chaos & Death Penalty, and fight the Sunken Gelnika Turks BEFORE Midgar Raid!',
+      'Get the gear on the dock before you board the submarine, then sink the red sub for the third Huge Materia. Visit Da-Chao, Lucrecia’s cave, and Sunken Gelnika before returning to Midgar.',
     directions: [
-      'PRE-CHECK & Entry: Confirm you claimed Yoshiyuki from the Rocket Town old man (Step 12)—he stops giving it after Carry Armor! Pay 10 Gil at Lower Junon elevator, enter the GREY CONNECTING CORRIDOR between Junon’s two streets, and run SOUTH to the elevator (2× Submarine Crew fights) → Underwater Reactor.',
-      'Glass Tunnel & Carry Armor: In the revisitable underwater glass tube, Morph Ghost Ship → Guide Book (trade to Kalm Traveler for Underwater Materia!) and Corvette → Light Curtain (AoE Barrier). Steal Shinra Alpha from Underwater MP / Captain. Defeat Carry Armor (cast Magic Hammer 2× on its body to drain all 200 MP and shut down Lapis Laser!).',
-      'ONE-TIME Dock Chests & Bridge: Immediately grab Battle Trumpet from the WEST chest. Run north along the dock—when the camera zooms in, DO NOT go up the ramp yet; stay on GROUND LEVEL north to loot Cid’s Triple-AP Scimitar and Leviathan Scales! Board the sub, choose "Take them prisoner" on the bridge, and BACKTRACK to the entrance corridor Save Point BEFORE sitting in the cockpit chair!',
-      'Submarine Minigame & Wreckage (disable 3× Speed!): Controls: Square = fire torpedoes, Triangle = accelerate, X = slow down, R1 = radar overview, Up/Down = pitch. Lock straight onto the Red Submarine ahead and sink it in a few salvos! Afterward, dive to the Red Sub wreckage on the south-central ocean floor (near the southernmost island shelf) for Huge Materia #3, and dive into the northern trench directly beneath Forgotten Capital for Key to the Ancients.',
-      'Da-Chao & Lucrecia’s Cave: Fly to Wutai’s Da-Chao caves with Leviathan Scales to extinguish the flames for Oritsuru + Steal as Well Materia. By sub, sail just north of Costa del Sol by the desert/river, submerge through the underwater tunnel, and emerge in the secluded mountain lake; enter the waterfall cave with Vincent, fight 10 battles elsewhere, and return for Death Penalty + Chaos!',
-      'Sunken Gelnika (Ocean floor SW of Costa del Sol near Gold Saucer — BEFORE MIDGAR RAID!): Beware the 1/8 chance Emerald Weapon hovers outside—surface and resubmerge to despawn it, and SAVE inside before exiting! Loot Entrance (Heaven’s Cloud + Save Point), Research Room (bridge Megalixir, Escort Guard, downstairs upper-right hidden Double Cut, upper-left obscured Conformer), then take the left corridor to fight Reno & Rude (STEAL Touph Ring #1 & Ziedrich #1—they VANISH once you parachute into Midgar!; Rude still avoids Tifa). Cargo Room holds Megalixir, Spirit Lance, Hades (by crashed helicopter), Outsider, and Cid’s Highwind manual.',
+      'Before entering, confirm you picked up Yoshiyuki from the old man in Rocket Town (Stop 12); he stops giving it after Carry Armor. Pay 10 Gil at the Lower Junon elevator. Enter the gray hall between Junon’s two streets, run south to the next elevator, and fight the two Submarine Crews on your way to the Underwater Reactor.',
+      'In the underwater glass tunnel (you can revisit it later), use Morph on Ghost Ship for a Guide Book, then trade that to the traveler upstairs in Kalm’s eastern house for Underwater Materia. You can also use Morph on Corvette for Light Curtains (casts Barrier on the whole party) and steal Shinra Alpha from Underwater MP or Captain. Against Carry Armor, cast Magic Hammer twice on the main body to drain its 200 MP and stop Lapis Laser.',
+      'On the one-time submarine dock, open the west chest for Battle Trumpet. Run north and stay on ground level when the camera zooms in—do not climb the ramp yet—to get Cid’s Scimitar (3× AP) and the Leviathan Scales. Board the submarine, choose “Take them prisoner” on the bridge, then walk back to the corridor save point before sitting in the pilot’s chair.',
+      'Turn off 3× Speed for the submarine battle. Square fires torpedoes, Triangle speeds up, X slows down, R1 shows radar, and Up and Down pitch the sub up or down. Follow and sink the Red Submarine straight ahead. Afterward, dive to the wreckage on the south-central ocean floor near the southern islands for Huge Materia #3, and dive into the northern trench under the Forgotten Capital for Key to the Ancients.',
+      'Take Leviathan Scales to Wutai’s Da-Chao fire cavern to put out the flames and claim Oritsuru and Steal as Well. With the submarine, dive just north of Costa del Sol, swim through the underwater tunnel into the mountain lake, and enter the waterfall cave with Vincent. Fight 10 battles elsewhere and return for Death Penalty and Chaos.',
+      'Visit Sunken Gelnika on the ocean floor southwest of Costa del Sol before parachuting into Midgar. Emerald Weapon is a powerful optional boss that roams underwater; it has a 12.5% (1/8) chance to appear outside the wreck. If you see it, surface and dive again rather than fight it now. Save inside before leaving.',
+      'Take Heaven’s Cloud near the entrance. In the Research Room, take the Megalixir on the bridge, Escort Guard, hidden Double Cut (upper right downstairs), and Conformer (upper left). Take the left hallway to fight Reno and Rude and steal Touph Ring #1 and Ziedrich #1. Rude avoids attacking Tifa. Both Turks vanish once you start the Midgar Raid. In the Cargo Room, pick up Megalixir, Spirit Lance, Hades by the crashed helicopter, Outsider, and Cid’s Highwind manual.',
     ],
     bosses: [
       {
@@ -1491,7 +1512,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         hp: '24,000 (Body) / 10,000 (each Arm)',
         weaknesses: 'Lightning (200%)',
         drop: 'God’s Hand (Tifa — 255% Hit!)',
-        tactics: 'MAGIC HAMMER CHEESE: Cast Magic Hammer 2× on Carry Armor’s main body to drain all 200 MP so it can NEVER cast Lapis Laser (~1,500–1,875 AoE)! Otherwise open with Big Guard, heal with White Wind, and blast all 3 parts simultaneously with Magic Breath, Bolt3+All, Kujata, or Limits to free grabbed allies fast.',
+        tactics: 'Cast Magic Hammer twice on the main body to drain its 200 MP and shut off Lapis Laser (which hits everyone for about 1,500 to 1,875 damage). Keep Big Guard up, heal with White Wind, and hit all three parts with Bolt3 linked with All, Magic Breath, Kujata, or Limit Breaks so any grabbed party member gets freed quickly.',
         recovery: 'automatic',
       },
       {
@@ -1560,12 +1581,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Steal Ziedrich #2 from Rude in Rocket Town, enter passcode Circle, Square, X, X for Huge Materia #4, claim Bahamut ZERO (Bahamutype-0 trophy) in Cosmo Canyon, talk to the Rocket Town old man 3× for Venus Gospel, and STEAL Rising Sun from Diamond Weapon before parachuting into Midgar!',
     directions: [
-      'Rocket Town Launchpad: Grab Fourth Bracelet (Weapon Shop) & Guard Source (Item Shop backroom) if missed, equip Steal, and clear the Attack Squads leading up to the rocket (steal 8inch Cannon if desired). On the launchpad, defeat Rude (+ 2× Attack Squad)—STEAL Ziedrich #2 FIRST—then clear the lone Senior Grunt inside the rocket.',
-      'Shinra No. 26 Passcode: After launch, take the right duct up the ladder to the Huge Materia chamber and enter the passcode (1st try is untimed; wrong input starts a 3:00 timer): Circle, Square, X, X (PlayStation) / B, X, A, A (Xbox & Switch) / A, X, B, B (Mobile) — i.e., [OK], [Switch], [Cancel], [Cancel] on PC/remapped controls → Huge Materia #4 (Blue)! Return to the cockpit and follow the lower escape-pod path.',
-      'After landing, talk to the old man outside Rocket Town’s Item Shop THREE TIMES for Cid’s Ultimate Weapon: Venus Gospel. Fly to Cosmo Canyon Observatory and examine the Blue Huge Materia while holding Bahamut + Neo Bahamut for Bahamut ZERO (Bahamutype-0 trophy!).',
-      'Land by Forgotten Capital, enter the west round chamber with Key to the Ancients, and speak to Bugenhagen on the center platform to trigger Diamond Weapon.',
-      'CRITICAL BOSS STEAL: Land the Highwind near the Midgar coastline and WALK ASHORE ON FOOT into Diamond Weapon (ramming it in the airship does not trigger battle!). Equip Double-AP gear for its huge 35,000 EXP / 3,500 AP reward, STEAL Yuffie’s permanently missable Rising Sun on Turn 1, and burn it down with Lightning magic/Limits (Diamond Disintegrator trophy!).',
-      'STOP BEFORE FLYING OVER MIDGAR! Verify Wutai Materia Theft (MP Absorb + Flyer #6) and Gelnika Turks are 100% DONE—parachuting into Midgar permanently seals both! To trigger the raid, fly over Northern Crater FIRST for a brief scene, then fly directly over Midgar.',
+      'In Rocket Town, pick up Fourth Bracelet and Guard Source if you haven’t yet. Equip Steal and clear the Attack Squads on the way to the rocket (you can steal 8inch Cannon here). On the launchpad, steal Ziedrich #2 from Rude before defeating him and the two Attack Squads, then clear the Senior Grunt inside the rocket.',
+      'After launch, take the right duct up the ladder to the Huge Materia room. Your first try has no timer; a wrong guess starts a 3:00 clock. Enter Circle, Square, X, X on PlayStation (B, X, A, A on Xbox and Switch; A, X, B, B on mobile; or Confirm, Switch, Cancel, Cancel on custom controls) for the Blue Huge Materia. Return to the cockpit and take the lower path to the escape pod.',
+      'After landing, talk to the old man outside Rocket Town’s item shop three times for Cid’s Venus Gospel. Fly to Bugenhagen’s Observatory in Cosmo Canyon and examine the Blue Huge Materia while holding Bahamut and Neo Bahamut to get Bahamut ZERO and the Bahamutype-0 trophy.',
+      'Fly to the Forgotten Capital, enter the round room on the west side with Key to the Ancients, and speak to Bugenhagen on the center platform.',
+      'Land the Highwind near the Midgar coast and walk into Diamond Weapon on foot (flying into it won’t start the fight). Wear double-AP gear for its 35,000 EXP and 3,500 AP payout. Steal Yuffie’s Rising Sun right away—this is the only place to get it—then defeat Diamond Weapon with Lightning magic and Limit Breaks.',
+      'Before flying over Midgar, confirm you finished the Wutai Materia Theft quest (MP Absorb and Flyer #6) and fought Reno and Rude in Sunken Gelnika. Parachuting into Midgar locks both out permanently. Fly over the Northern Crater first for a short scene, then fly over Midgar.',
     ],
     bosses: [
       {
@@ -1583,7 +1604,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         hp: '30,000',
         weaknesses: 'Lightning (200% from Turn 1!); halves Fire; immune to normal Physicals until Countdown',
         steal: 'Rising Sun (Yuffie — PERMANENTLY MISSABLE!)',
-        tactics: 'Always weak to Lightning (200%) from Turn 1 even while physically immune! STEAL Rising Sun immediately, equip Double-AP gear (35,000 EXP / 3,500 AP!), and blast with Bolt3, Trine, Bahamut ZERO, and Limits (skip Fire/Beta/Magic Breath). After 2–3 Summons/Limits it begins a 3-turn Countdown (opening physical vulnerability) ending in Diamond Flash (7/8 current HP + 100% Silence—never lethal on its own; heal & cure Silence!).',
+        tactics: 'Diamond Weapon is weak to Lightning (200%) from the start, even while regular physical hits do nothing. Steal Rising Sun right away, wear double-AP gear for its 35,000 EXP and 3,500 AP reward, and attack with Bolt3, Trine, Bahamut ZERO, and Limit Breaks (skip Fire, Beta, and Magic Breath). After two or three summons or Limit Breaks, it starts a three-turn countdown and becomes open to physical attacks. The countdown ends with Diamond Flash, which cuts each character’s current HP by 87.5% (7/8) and inflicts Silence, though it cannot knock anyone out on its own. Heal and cure Silence.',
         recovery: 'permanent-missable',
         missableWarning: 'ONLY chance to steal Yuffie’s Rising Sun!',
       },
@@ -1599,7 +1620,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-wutai-and-huge-materia',
-      title: 'Before Parachuting Into Midgar (Wutai Theft, Gelnika Turks & Huge Materia Cutoff)',
+      title: 'Before Parachuting Into Midgar',
       warning:
         'Parachuting into Midgar PERMANENTLY locks out Wutai Materia Theft (MP Absorb & Flyer #6) and the Sunken Gelnika Turks! Confirm all 4 Huge Materia, Bahamut ZERO, Rising Sun, and Wutai/Gelnika steals now!',
       recovery: 'permanent-missable',
@@ -1642,21 +1663,21 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     disc: 'disc-2',
     discTitle: 'Disc 2 · The Northern Crater & Huge Materia',
     chapter: 'End of Disc 2 Gauntlet',
-    title: 'Midgar Raid (Densest One-Time Missable Dungeon in FFVII!)',
+    title: 'Return to Midgar',
     location: 'Midgar · Sector 8 Underground → Winding Tunnel → Shinra HQ Revisit → Sister Ray',
     recommendedLevel: 'Lv. 56–62',
     isOneTimeDungeon: true,
     summary:
-      'Execute a zero-miss sweep of the one-time Midgar Raid: loot Aegis Armlet, Starlight Phone, Max Ray, fight the Turks for Touph Ring #2 / Ziedrich #3 / Minerva Band, grab W-Item, climb back into Shinra HQ for Cait Sith’s HP Shout + 4 missable weapons (+ Flyer #2 last chance!), grab Mystile, PUT BARRET IN YOUR PARTY FOR MISSING SCORE, and defeat Hojo!',
+      'Take the side paths for Aegis Armlet, W-Item, and the loot in Shinra HQ. Fight the Turks for their gear. Put Barret in your party before climbing the Sister Ray stairs for Missing Score.',
     directions: [
-      'Sector 8 Underground (ONE-WAY AEGIS ARMLET TRAP!): Save in the alley and follow Cait Sith down. First climb down and run east/north/west for Elixir and far east for Megalixir. Return to the stairs and climb down the ladder: GO LEFT FIRST up the very long ladder to reach permanently missable Aegis Armlet (sole copy!) BEFORE heading right—the eastern platform collapses permanently behind you! After falling, climb the west ladder through the chute, loot Starlight Phone (left) and Elixir (right), then climb down the ladder and jump into Air Duct "42" on the right for Barret’s Max Ray. Return up the duct, climb the stairs beside "12" to the Save Point, and crawl west through the vent.',
+      'Save in the alley and follow Cait Sith underground. Climb down and take the Elixir to the northwest and the Megalixir to the far east. Return to the stairs and climb down the ladder. Go left first up the very long ladder for Aegis Armlet (the only copy in the game) before going right—the eastern walkway collapses and cannot be crossed back. After the fall, climb the west ladder through the chute, open Starlight Phone on the left and Elixir on the right, then climb down and jump into air duct “42” on the right for Barret’s Max Ray. Climb back up, take the stairs by “12” to the save point, and crawl west through the vent.',
       'Train tunnels: The vent lands you just north of Junction 7. Go south first: Junction 3 has Power Source, Junction 2 Guard Source, and Junction 1 Mind and Magic Sources. W-Item and a save point are at the far south dead end. You can also steal Graviball from Shadow Maker here.',
       'Turks: Go back north through Junction 7 toward Junction 8 with Ribbon or Peace Ring and Steal equipped. If given a choice after Wutai, choose “Okay, let’s end this.” Steal Touph Ring #2 from Reno, Ziedrich #3 from Rude and Minerva Band from Elena before finishing any Turk. Skipping the trigger by hugging the raised floor counterclockwise around the pillar also skips these steals; don’t do it on a collection run.',
       'Shinra HQ detour: At the Junction 8 fork take the right branch north. At Junction 0 go left and climb the ladder into Sector 0. Go through the front door for Flyer #2 on 1F and the two 2F shop chests: Master Fist and “Pile Bunker” (shown as Pile Banger in the Equip menu).',
       'Shinra HQ stairs: Return outside and take the left-side stair entrance. From the bottom, collect the Elixir on the fifth stairwell screen if you left it, then look for the Behemoth Horn bag on the sixth. Continue to 59F and take the elevator to 63F for Grow Lance in a former coupon room. On 64F, check the locker with the megaphone for HP Shout. Bang the vending machine for Mind and Speed Sources if you paid 250 Gil and hit it on Disc 1. Take the elevator back to the lobby.',
-      'Sister Ray Approach: Return down Area 0 to Junction 8 and take the LEFT path up to Sector 8 streets. Defeat Proud Clod (drops Cloud’s Ragnarok; steal Shinra Alpha from SOLDIER:1st and farm Grosspanzer·Big for 100% 8inch Cannon drop if desired). On the next screen loot Elixir and Mystile #1 (1 of 2 natural copies; 3 w/ Northern Cave split dupe) before the Save Point.',
-      'CRITICAL PARTY SWAP: PUT BARRET IN YOUR ACTIVE 3-PERSON PARTY BEFORE CLIMBING THE SISTER RAY STAIRS! The chest holding Barret’s Ultimate Weapon (Missing Score) ONLY SPAWNS IF BARRET IS IN THE PARTY!',
-      'Equip Ribbons (and Counter Attack!) for Hojo, defeat all 3 phases (Hojo → Helletic Hojo → Lifeform-Hojo N), and advance to Disc 3!',
+      'Go back down Area 0 to Junction 8 and take the left path up to the Sector 8 streets. Defeat Proud Clod for Cloud’s Ragnarok. You can also steal Shinra Alpha from SOLDIER:1st, or defeat Grosspanzer·Big for a guaranteed 8inch Cannon. On the next screen, open the Elixir and Mystile chests before the save point.',
+      'Before climbing the Sister Ray stairs, put Barret in your active three-person party. The chest with Barret’s Ultimate Weapon, Missing Score, only appears if Barret is in the party.',
+      'Equip Ribbons and Counter Attack before fighting Hojo. Defeat all three forms (Hojo, Helletic Hojo, and Lifeform-Hojo N) to finish Disc 2.',
     ],
     bosses: [
       {
@@ -1705,7 +1726,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       id: 'gate-midgar-raid-disc2',
       title: 'Before Fighting Hojo at Sister Ray (Midgar Raid Permanent Cutoff)',
       warning:
-        'Midgar Raid can NEVER be re-entered after defeating Hojo! Verify ALL 13 missable pickups—especially Barret’s Missing Score (Barret in active party!), Cait Sith’s HP Shout (64F), Turks’ 3 steals, Aegis Armlet, Mystile #1, and Flyer #2!',
+        'You cannot return to Midgar after defeating Hojo. Make sure you have all 13 missable pickups—especially Barret’s Missing Score (with Barret in your party), Cait Sith’s HP Shout on 64F, all three Turk steals, Aegis Armlet, Mystile, and Flyer #2.',
       recovery: 'permanent-missable',
       isPermanentPonr: true,
       requiredCheckIds: [
@@ -1757,22 +1778,25 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     disc: 'disc-3',
     discTitle: 'Disc 3 · Endgame Sidequests, Superbosses & Finale',
     chapter: 'Endgame World Cleanup',
-    title: 'Gold Chocobo, 4 Materia Caves, Battle Square, Ancient Forest & Wutai Pagoda',
+    title: 'Chocobo Farm, Gold Saucer & Late Sidequests',
     location: 'Chocobo Farm → Materia Caves → Gold Saucer → Cosmo Canyon → Ancient Forest → Wutai Pagoda',
     recommendedLevel: 'Lv. 60–75',
     summary:
-      'Breed a Gold Chocobo to unlock all 4 Secret Materia Caves (including Knights of the Round!), sweep Battle Square (Omnislash, W-Summon, Final Attack with <200 Materia!) and G-Bike (Corel’s Angel), defeat Ultimate Weapon for Ultima Weapon and Ancient Forest access (Apocalypse + Typhon + Slash-All), collect Red XIII’s Limited Moon, and defeat Godo (equipping ONLY unlearned Enemy Skill orbs!) for Trine + Leviathan + All Creation!',
+      'Breed a Gold Chocobo and explore the four Materia caves. Collect Battle Square prizes, visit the Ancient Forest, and bring Yuffie to the Wutai Pagoda to learn Trine before beating Godo.',
     directions: [
-      'Chocobo prep: Rent six stalls at the farm (10,000 Gil each). Steal or win three Carob Nuts from Vlakorados on grass near Bone Village, and one Zeio Nut from Goblins on the northeastern forest island. Catch two Great birds of opposite sexes at the Mideel tracks (one or two Spirals escort them). A Good bird from the Gold Saucer tracks (two Spencers) can substitute for one Great. Buy Sylkis Greens from the Chocobo Sage, feed each parent ten and enter races with Ester; in Manual mode hold R1+R2 to recover stamina.',
-      'Breeding: Win at least four races total between the first parents; use Carob Nuts twice to get opposite-sex Blue and Green birds. Feed those two birds and win nine races total between them, then breed them with a Carob Nut for Black. Catch an opposite-sex Wonderful at the Icicle tracks with Jumping escorts and no Bandersnatch. Feed Black and Wonderful, win twelve races total between them and breed with Zeio Nut, selecting Black first. Fight battles between breedings if Billy says the birds aren’t ready. Save outside before moving birds into stalls; in HD vary the RNG with Krakka Greens on a retry. Feed the Gold bird around 25 Sylkis if you want to race for Sneak Attack or Enemy Away.',
-      '4 Secret Materia Caves: (1) Quadra Magic (Blue/Black/Gold, NE of Mideel), (2) Mime (Green/Black/Gold, East of Wutai), (3) HP↔MP (Black/Gold, North of North Corel), (4) Knights of the Round (Gold only, uncharted Round Island extreme NE → Roundtable Destruction trophy!).',
+      'Chocobo Breeding lets you pair stabled chocobos with special nuts to hatch colored birds that cross rivers, mountains, and deep oceans. Winning races at Chocobo Square raises a parent’s rank and improves the odds of hatching the next color.',
+      'Chocobo setup: Rent six stalls at the Chocobo Farm (10,000 Gil each). Steal or win three Carob Nuts from Vlakorados on the grass near Bone Village, and one Zeio Nut from Goblins on the northeastern forest island. Catch two Great chocobos of opposite sexes at the Mideel tracks (look for one or two Spiral escorts). A Good chocobo from the Gold Saucer tracks (two Spencers) can replace one Great. Buy Sylkis Greens from the Chocobo Sage, feed each parent 10, and race with Ester (hold R1 and R2 in Manual mode to recover stamina).',
+      'Breeding order: Win at least four races combined between your first two parents, then breed them twice with Carob Nuts until you have opposite-sex Blue and Green chocobos. Feed those two, win nine races combined between them, and breed them with a Carob Nut for a Black chocobo. Catch a Wonderful chocobo of the opposite sex at the Icicle tracks (one or two Jumping escorts, no Bandersnatch). Feed Black and Wonderful, win 12 races combined between them, and breed them with a Zeio Nut, picking the Black chocobo first. Fight random battles between matings if Billy says they are not ready. Save outside the barn before moving birds into stalls; on modern HD versions, feed a Krakka Green after reloading to get a fresh roll. Feed the Gold chocobo about 25 Sylkis Greens if you want to race for Sneak Attack or Enemy Away.',
+      'Visit all four secret Materia caves: Quadra Magic northeast of Mideel (Blue, Black, or Gold chocobo), Mime east of Wutai (Green, Black, or Gold), HP↔MP north of North Corel (Black or Gold), and Knights of the Round on uncharted Round Island in the far northeast corner (Gold only, for Roundtable Destruction).',
+      'Equip Knights of the Round and choose it under Summon in battle. For 250 MP, it hits all enemies 13 times.',
+      'You can also reach Quadra Magic without a Blue Chocobo. Land the Highwind facing south on the grassy cliff east of Chocobo Farm. Hold Up-Left and L1 as you get off to land on the dirt side.',
       'Cosmo Canyon: Bring Red XIII to Bugenhagen in the observatory for Limited Moon. Ultimate Weapon starts over Junon Crater Lake after Diamond Weapon; ram it, pursue it when it flees, and bump it in flight until it stops at its next battle location. Steal Reflect Ring in ground battles or Circlet in aerial battles. At 20,000 HP or below it waits over Cosmo Canyon. Give the final hitter Enemy Skill, high HP and MBarrier to survive and learn Shadow Flare. Winning gives Ultima Weapon and opens the route to Ancient Forest.',
       'Ancient Forest entrance: Walk up the hill and down to the red flytrap. Approach its edge and tap Confirm for Supershot ST (stepping too far costs HP). Stage two insects near the blue pitchers, fetch the third, place insects in the pitchers in order and cross before they spit them out. Swing over the gap to the east, take Spring Gun Clip behind the tree, then leave right. Square resets the forest puzzles without taking your loot.',
       'Forest, frog room: Carry the entrance bug to the hanging stamen and jump up. Use the bug at the hollow to lure the frog; put the frog in the pitcher and cross via the next stamen. Retrieve the frog and carry it up the small hill between the pitchers. Stand on the left pitcher after placing the frog in it; when it spits out the frog, grab the beehive on the ledge it launches you to. Throw the hive in the left flytrap for Slash-All, then use the frog in the right pitcher to launch east.',
       'Forest, canopy: Put the farther insect in the first pitcher and the nearer one in the second, then jump to the hanging stamen. In the canopy follow the branch left and up; use the lower knot and swing right for Typhon. Return to the canopy entry and go down the branch to collect Minerva Band above the frog room. Drop into that room and take the frog route east again to return to the canopy. This time go down the center trunk and rope.',
       'Forest, last clearing: Use an insect in the right pitcher, jump to the beehive and throw it in the flytrap. Use another insect to cross back, then bait the hollow tree with a bug to get a frog. Bring it across the pitchers, retrieve it and put it in the far-right pitcher to launch to the exit. In the cave, take Apocalypse (triple AP) from the south chest and Elixir from the north chest, then exit north to the world map.',
       'Gold Saucer: Disable 3× Speed for G-Bike and reach 10,050 for Corel’s Angel. Bring GP to Battle Square, keep your main fighter in the back row with range, status protection, healing and consumables, and spend BP before leaving. Buy Enemy Lure (250 BP), Pre-Emptive (1,000), Speed Plus (4,000), Omnislash (32,000) and W-Summon (64,000). After teaching Omnislash to Cloud and obtaining Ultima Weapon and W-Summon, enter Special Battle with a free Materia slot. The first win awards Final Attack; a full inventory can permanently lose it.',
-      'Wutai Pagoda 1F–5F (Yuffie Solo, Back Row): 1F Gorkii (Wind-weak; Magic Hammer 2× drains all MP stopping Demi2 & buffs!), 2F Shake (Rage Bomber counter—Barrier + heal), 3F Chekhov (EQUIP JEM RING OR RIBBON vs. 100% Stare Down Paralysis!), 4F Staniv (Iron Attack counter—nuke with Magic/Summons). 5F Godo: equip ONLY Enemy Skill copies that do NOT yet know Trine (e.g., Copy #4 alone—an already-learned orb on the same character blocks learning on every other orb!). Confirm Trine is learned, then crush Godo (vulnerable to Gravity—Demi3 hits for 7,500!) for Leviathan (Making Waves!) and All Creation (Meet Your Maker!).',
+      'Wutai Pagoda (Yuffie alone in the back row): On 1F, Gorkii is weak to Wind, and two casts of Magic Hammer drain all of its MP to stop Demi2 and buffs. On 2F, use Barrier and heal through Shake’s Rage Bomber counters. On 3F, wear Jem Ring or Ribbon so Chekhov’s Stare Down cannot paralyze Yuffie. On 4F, finish Staniv with magic and summons to avoid Iron Attack counters. On 5F, equip only Enemy Skill orbs that do not yet know Trine—if Yuffie wears an orb that already knows Trine, none of her other orbs can learn it. Wait for Trine, then use Gravity spells like Demi3 (7,500 damage on turn 1) to beat Godo for Leviathan and All Creation.',
       'Also learn Chocobuckle (Lv.16/36 Chocobo + Mimett Green + L4 Suicide) and unlock all remaining Lv.4 Limit Break trophies (Loose Cannon, Packing a Punch, A Universe of Pain, Wheel of Fortune, Inner Demons, Gale Warning)!',
     ],
     bosses: [
@@ -1887,11 +1911,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     disc: 'disc-3',
     discTitle: 'Disc 3 · Endgame Sidequests, Superbosses & Finale',
     chapter: 'Northern Cave & Superbosses',
-    title: 'Northern Cave Exploration, AP/Gil Farming & WEAPON Superbosses',
+    title: 'Northern Cave & Optional Bosses',
     location: 'Northern Cave (All Split Paths) → Ocean Floor (Emerald) → Gold Saucer Desert (Ruby)',
     recommendedLevel: 'Lv. 75–99',
     summary:
-      'Equip ALL 4 Enemy Skill Materia BEFORE killing your 1st Dragon Zombie so you do NOT lose Pandora’s Box forever! Collect every Northern Cave Materia (Shield, W-Magic, Counter, Magic Counter, Mega All) and the remaining 4 Enemy Skills, farm Lv.99 & 99,999,999 Gil off Magic Pots & Movers, and conquer Emerald Weapon & Ruby Weapon for all 3 Master Materia!',
+      'Explore all three Northern Cave paths and equip all four Enemy Skill Materia before you fight your first Dragon Zombie. You can also leave the cave to challenge Emerald Weapon and Ruby Weapon for rare rewards.',
     directions: [
       'Initial descent: Climb down from the Highwind. Wait for the falling rocks to stop before opening the Save Crystal chest or leaving can erase the crystal. Take Guard Source on the spiral. To exit back to the Highwind, climb up via the upper door in this spiral room.',
       'Ledge room: Drop down the right ledges for Guard and Mind Sources. Climb the left side for Magic Source, Elixir and Power Source. On the Power Source ledge, go all the way right and press Confirm for hidden HP Absorb #2. Exit at the bottom.',
@@ -1904,9 +1928,10 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       'Before taking Right, equip all four Enemy Skill orbs on living carriers. The first Dragon Zombie killed on your save can use Pandora’s Box only once. Do not drain its MP, Reflect the hit or leave before it fires; petrifying the enemy defers the flag. If you miss the skill, reload a save from before the fight.',
       'Right branch: Drop down the spiral for the Mystile chest and ground Elixir, then take the lower exit. At the next bend look left for Speed Source, across the path for Tetra Elemental, on a west spur for one Megalixir and farther north for a second. Follow the spine to the bottom rim. Manipulate Pollensalta for Angel Whisper and Death Dealer for Roulette (use Death Force or Safety Bit before aiming at your carriers). Turn back via Left/Down to the second split.',
       'Left/Up last: In the first swamp room, go low for Magic Source, then swim via the upper path for Remedy. In the second room, climb to Shield and cross down-left through the water for Imperial Guard. Take Vaccine to the upper left and Hero Drink to the far right. In the third room, take blue Counter from the center and the tiny W-Magic orb in the far-north leaves. Descend and open Luck Source now, then talk to your allies in the center: Tifa gives Mystile (dialogue says “Mythril”), Cid Imperial Guard, Red XIII Shield, Yuffie Counter and Barret Vaccine.',
-      'Endgame Farming (Swamp Room): Equip Cloud’s Apocalypse (3× AP) & Cid’s Scimitar (3× AP) + Rune Armlets (2× AP) loaded with All Materia + EXP Plus. Feed W-Item-duplicated Elixirs to Magic Pots (8,000 EXP / 1,000 AP each) and blast Movers (2,400 AP; Morph → Protect Ring!) → hit Lv.99 (Liege of Leveling), master a 5-star Materia (Materia Mastermind), and sell ~72 Mastered Alls (1.4M Gil ea.) for 99,999,999 Gil (Coming Up All Nines!). Morph Master Tonberry with Yuffie’s Conformer for unlimited Ribbons!',
-      'Emerald Weapon (Ocean Floor, 1,000,000 HP): Equip Underwater Materia (removes 20:00 timer!). Either trigger All Lucky 7s (9,999 HP + exactly 2 Materia → Aire Tam Storm leaves 7,777 HP → 497,728 auto-damage!) OR loop Final Attack = Phoenix + W-Summon Knights of the Round = MP Absorb + Mime. Trade Earth Harp to Kalm Traveler for Master Magic, Master Command & Master Summon (Transcendent Convoker trophy)!',
-      'Ruby Weapon (Gold Saucer Desert, 800,000 HP — spawns after defeating Ultimate Weapon + fighting 1 random battle!): Enter with 2 PARTY MEMBERS KO’D so Ruby plants its tentacles immediately (zero Whirlsand!). Loop Dazers or W-Summon Hades + Knights of the Round = HP/MP Absorb + Mime (Hades paralyzes Ruby so it never counters with Ultima!). Trade Desert Rose to Kalm Traveler for a spare Gold Chocobo.',
+      'To level up in the swamp, equip Cloud’s Apocalypse and Cid’s Scimitar for 3× AP, and Rune Armlets for 2× AP. Fill their slots with All Materia and EXP Plus. Use an Elixir on each Magic Pot before attacking (you can copy Elixirs with W-Item). They give 8,000 EXP and 1,000 AP each. Defeat a group of three Movers for 2,400 AP total; use Morph to finish them for Protect Rings.',
+      'Train here to reach Lv. 99 for Liege of Leveling and to master a five-star Materia for Materia Mastermind. Sell about 72 mastered All Materia for 1,400,000 Gil each to reach 99,999,999 Gil for Coming Up All Nines. Use Yuffie’s Conformer to finish Master Tonberry with Morph for more Ribbons.',
+      'Emerald Weapon (Ocean Floor, 1,000,000 HP): Equip Underwater Materia to remove the 20-minute timer. You can trigger All Lucky 7s by entering at 9,999 HP with exactly two Materia equipped so Aire Tam Storm leaves you at 7,777 HP for 497,728 automatic damage. Or loop Final Attack linked with Phoenix, W-Summon Knights of the Round linked with MP Absorb, and Mime. Trade the Earth Harp to the traveler in Kalm for Master Magic, Master Command, and Master Summon (Transcendent Convoker).',
+      'Ruby Weapon (Gold Saucer Desert, 800,000 HP): It appears after you defeat Ultimate Weapon and finish one random battle. Enter with two party members already knocked out so Ruby puts its tentacles into the sand right away without removing anyone with Whirlsand. Keep it paralyzed with Dazers or by casting Hades and Knights of the Round (linked with HP Absorb or MP Absorb) via W-Summon, then repeating with Mime, so it cannot counter with Ultima. Trade the Desert Rose to the traveler in Kalm for an extra Gold Chocobo.',
     ],
     bosses: [
       {
@@ -2066,11 +2091,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         id: 'boss-final-phase-3',
         name: 'Final Boss (Phase 3)',
         spoilerName: 'Safer·Sephiroth',
-        hp: '80,000+ (+30k per Lv.99 hero excl. Aeris, +80k if KotR used in Phase 1; max 400,000)',
+        hp: '80,000+ (+30k per Lv.99 hero excl. Aeris, +80k if Knights of the Round used in Phase 1; max 400,000)',
         weaknesses: 'None (nullifies Earth/Gravity; vulnerable to Slow; ascends out of melee range Turns 4–8)',
         spoilerWeaknesses: 'None (nullifies Earth/Gravity; vulnerable to Slow; ascends Turns 4–8; uses Wall, Pale Horse, Super Nova)',
         tactics: 'Always opens with Wall—strip it with DeBarrier/DeSpell/Holy Torch and cast Slow! When the boss ascends out of melee range (Turns 4–8), attack with Long Range, Magic, Summons, or Limits. Keep Ribbons equipped, refresh Big Guard after Slow, heal with Megalixir/White Wind after percentage-HP hits, and finish with Knights of the Round, 4x-Cut, or Lv.4 Limits.',
-        spoilerTactics: 'Always opens with Wall (DeBarrier/DeSpell/Holy Torch → Slow, which forces him to waste DeSpell on himself!). Ascends out of melee range Turns 4–8 (use Long Range/Magic/Summons/Limits). Ribbons block Pale Horse (Sadness/Frog/Small) and Super Nova’s Confuse/Silence (15/16 current HP, never lethal on its own—refresh Big Guard vs. its Slow!), then crush him with Omnislash, 4x-Cut, or Knights of the Round.',
+        spoilerTactics: 'Always opens with Wall. Strip it with DeBarrier, DeSpell, or Holy Torch, then cast Slow so he wastes a turn removing it. He rises out of melee range on turns 4 through 8, so use Long Range, magic, summons, or Limit Breaks. Ribbons block Pale Horse (Sadness, Frog, Small) and Super Nova’s Confuse and Silence. Super Nova cuts current HP by 93.75% (15/16) and cannot knock anyone out on its own—heal and refresh Big Guard after Slow, then finish with Omnislash, 4x-Cut, or Knights of the Round.',
         recovery: 'automatic',
       },
     ],

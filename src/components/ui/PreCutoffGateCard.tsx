@@ -29,14 +29,6 @@ export function PreCutoffGateCard({
   const { remainingIds, completedIds, isSafe } = resolvedEval;
   const totalScoped = remainingIds.length + completedIds.length;
   const safeToAdvance = isSafe && remainingIds.length === 0;
-  const labelFor = (id: string) =>
-    resolveLabel ? resolveLabel(id, spoilerSafe) : id.replace(/[-_]+/g, ' ');
-
-  const shellClass = safeToAdvance
-    ? 'ff7-gate-safe'
-    : gate.isPermanentPonr
-      ? 'ff7-ponr-card ff7-gate-ponr'
-      : 'ff7-gate-pending';
 
   const accessibleGateTitle = resolveSpoilerText(
     gate.title,
@@ -47,8 +39,10 @@ export function PreCutoffGateCard({
 
   return (
     <section
-      aria-label={`Before you advance gate: ${accessibleGateTitle}`}
-      className={`rounded-lg p-3.5 transition-colors ${shellClass}`}
+      aria-label={`Before you move on: ${accessibleGateTitle}`}
+      className={`rounded-lg p-3.5 transition-colors ${
+        safeToAdvance ? 'ff7-gate-safe' : gate.isPermanentPonr ? 'ff7-ponr-card' : 'ff7-gate-pending'
+      }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
@@ -100,7 +94,7 @@ export function PreCutoffGateCard({
               id={`gate-${gate.id}-${checkId}`}
               checked={false}
               onToggle={() => onToggleChecked(checkId)}
-              label={labelFor(checkId)}
+              label={resolveLabel?.(checkId, spoilerSafe) ?? 'Checklist item'}
               compact
             />
           ))}
@@ -110,7 +104,7 @@ export function PreCutoffGateCard({
       {completedIds.length > 0 && (
         <details className="ff7-details mt-3">
           <summary>
-            <span>Completed Gate Checks ({completedIds.length}) — click to review or undo</span>
+            <span>Completed Items ({completedIds.length})</span>
             <ChevronDown className="ff7-details-chevron h-4 w-4 shrink-0" aria-hidden="true" />
           </summary>
           <div className="space-y-1.5 p-2.5">
@@ -120,7 +114,7 @@ export function PreCutoffGateCard({
                 id={`gate-done-${gate.id}-${checkId}`}
                 checked={true}
                 onToggle={() => onToggleChecked(checkId)}
-                label={labelFor(checkId)}
+                label={resolveLabel?.(checkId, spoilerSafe) ?? 'Checklist item'}
                 compact
               />
             ))}

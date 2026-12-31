@@ -1,8 +1,6 @@
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { ENEMIES_META } from '../data/enemiesMeta';
-import { ITEMS_META } from '../data/itemsMeta';
 import { useModalDialog } from '../hooks/useModalDialog';
 import { resolveSpoilerText } from '../lib/spoiler';
 import type { SearchDocument } from '../types/guide';
@@ -30,7 +28,6 @@ const KIND_LABELS: Record<SearchDocument['kind'], string> = {
 };
 
 const EMPTY_RESULTS: SearchDocument[] = [];
-const TOTAL_CATALOG_ENTRIES = ENEMIES_META.totalEntries + ITEMS_META.totalEntries;
 
 export function CommandPalette({
   open,
@@ -170,7 +167,7 @@ export function CommandPalette({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search 26 stops, 83 Materia, 24 Enemy Skills, 9 heroes, Barret Date, Gold Chocobo, enemies, or trophies..."
+            placeholder="Search places, items, enemies, or trophies..."
             className="w-full rounded bg-transparent px-1.5 py-0.5 text-sm text-white placeholder:text-blue-200/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
             aria-label="Search Final Fantasy VII guide"
           />
@@ -187,10 +184,10 @@ export function CommandPalette({
         <div className="flex items-center justify-between border-b ff7-divider px-4 py-2 text-xs text-ink-muted">
           <span role="status" aria-live="polite">
             {indexingCatalogs
-              ? `Indexing full ${TOTAL_CATALOG_ENTRIES}-entry enemy & item catalogs...`
+              ? 'Loading enemies and items...'
               : deferredQuery.trim()
                 ? `${results.length} matching entries`
-                : 'Quick jumps across Walkthrough, 83 Materia & 24 Enemy Skills, Party & Date, Sidequests, Enemies & Items, and Trophies'}
+                : 'Suggested places to start'}
           </span>
           <span className="hidden font-mono sm:inline">↑↓ Navigate · Enter Jump · Esc Close</span>
         </div>
@@ -199,14 +196,10 @@ export function CommandPalette({
           {results.length === 0 && (
             <p role="status" className="px-4 py-10 text-center text-sm text-ink-muted">
               {indexingCatalogs ? (
-                `Indexing full ${TOTAL_CATALOG_ENTRIES}-entry enemy & item catalogs...`
+                'Looking for matches...'
               ) : (
                 <>
-                  No guide entries matched &ldquo;{deferredQuery}&rdquo;. Try searching{' '}
-                  <span className="font-mono">Trine</span>,{' '}
-                  <span className="font-mono">Pandora&apos;s Box</span>,{' '}
-                  <span className="font-mono">Gold Chocobo</span>, or{' '}
-                  <span className="font-mono">Missing Score</span>.
+                  Nothing matched &ldquo;{deferredQuery}&rdquo;. Try the name of a place or an item.
                 </>
               )}
             </p>

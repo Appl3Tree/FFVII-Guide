@@ -94,7 +94,7 @@ const MASTER_NODES: readonly {
     id: 'mat-master-summon',
     title: 'MASTER SUMMON',
     hugeOrb: 'Cosmo Huge Red Orb',
-    requirement: '16 Mastered Summons (KotR)',
+    requirement: 'All 16 Mastered Summons',
     orbFill: '#be123c',
     x: 496,
   },
@@ -115,7 +115,7 @@ const SYNERGY_CARDS: readonly {
     x: 18,
   },
   {
-    title: 'Knights of Round = HP Absorb',
+    title: 'Knights of the Round + HP Absorb',
     subtitle: '13× 9,999 hits + instant full HP',
     leftFill: '#be123c',
     rightFill: '#1d4ed8',
@@ -159,7 +159,7 @@ export function MateriaSynergySchematic({
         {/* Top Header */}
         <rect x="18" y="16" width="944" height="38" rx="6" strokeWidth="1.5" className="svg-bg-inner" />
         <text x="32" y="40" fontSize="14.5" className="svg-title">
-          83 MATERIA 5-COLOR MATRIX · 3 MASTER PATHS · LINKED SYNERGIES
+          83 MATERIA BY COLOR · 3 MASTER MATERIA · TOP COMBOS
         </text>
         <g
           role="button"
@@ -349,7 +349,7 @@ export function MateriaSynergySchematic({
                     : 'svg-label'
                 }
               >
-                {owned ? 'OWNED' : 'SYNTHESIS'}
+                {owned ? 'OWNED' : 'NOT OWNED'}
               </text>
             </g>
           );
