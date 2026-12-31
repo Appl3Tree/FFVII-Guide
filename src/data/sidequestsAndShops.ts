@@ -88,7 +88,7 @@ export const CHOCOBO_BREED_STEPS: readonly ChocoboBreedStep[] = [
     nut: 'Zeio Nut',
     raceRequirement: 'Feed 10 Sylkis Greens to Black & Wonderful and win ≥12 combined races (feed 25 Sylkis Greens to the newborn Gold Chocobo to beat Teioh!).',
     outcome: 'Gold Chocobo (crosses oceans, rivers, and mountains!) → ride to uncharted Round Island (extreme NE corner) for Knights of the Round.',
-    unlocks: 'Roundtable Destruction trophy, all four secret Materia Caves, and Ester’s bonus prize package after S-Class wins.',
+    unlocks: 'Roundtable Destruction trophy and all four secret Materia Caves. Win 10 consecutive S-Class races on one chocobo for Ester’s one-time prize: Sprint Shoes, Precious Watch, Cat’s Bell, Chocobracelet, and Counter Attack Materia.',
     rngTip: 'BLACK-FIRST BUG: Always choose the Black Chocobo as Parent #1 before Wonderful, or inheritance odds break! Alternative: trade Ruby Weapon’s Desert Rose to the Kalm Traveler.',
     checkId: 'chocobo-step-6',
   },
@@ -177,7 +177,7 @@ export const HUGE_MATERIA_MISSIONS: readonly HugeMateriaMission[] = [
     missableStealsOrLoot: 'STEAL Ziedrich from Rude before boarding the rocket (1 of 3 max copies!).',
     passReward: 'Huge Materia (Blue) → touch in Cosmo Canyon with Bahamut + Neo Bahamut for Bahamut ZERO (Bahamutype-0 trophy!).',
     failConsequence: 'Wrong passcode or timer expiry blasts the Huge Materia into Meteor and permanently forfeits Blue Huge Materia.',
-    blueHugeRule: 'If you missed Bahamut or Neo Bahamut before earning Blue Huge Materia, Bahamut ZERO is permanently lost!',
+    blueHugeRule: 'Collect Bahamut (Disc 1) and Neo Bahamut (Disc 2) before touching Blue Huge Materia for the reliable route; if Bahamut ZERO is missed, Spot 3 in Bone Village on Disc 3 has a ~3.9% (10/256) dig chance after digging up Megalixir.',
     checkId: 'huge-rocket',
   },
 ];

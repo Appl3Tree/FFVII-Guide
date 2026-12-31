@@ -210,11 +210,11 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     description: 'Obtain the Bahamut ZERO Materia.',
     grade: 'silver',
     xboxGamerscore: 35,
-    recovery: 'permanent-missable',
+    recovery: 'conditional-missable',
     cutoffNote:
-      'Requires Bahamut (Disc 1 missable) + Neo Bahamut (Disc 2 Whirlwind Maze missable) + Blue Huge Materia (succeed in ALL 4 Huge Materia quests).',
+      'For the reliable route, grab Bahamut on Disc 1 and Neo Bahamut on Disc 2, and succeed in all four Huge Materia quests.',
     roadmapTip:
-      'After completing all 4 Huge Materia missions, visit Bugenhagen’s Observatory in Cosmo Canyon and inspect the Blue Huge Materia while holding Bahamut and Neo Bahamut.',
+      'Inspect the Blue Huge Materia in Bugenhagen’s Observatory with Bahamut and Neo Bahamut. If you missed it, try Bone Village Spot 3 on Disc 3 after digging up Megalixir there (about 3.9% per eligible dig, 10/256).',
     linkedView: 'sidequests',
     checkId: 'ach-bahamutype-0',
   },
@@ -435,7 +435,7 @@ export const LEGACY_STEAM_2013_ACHIEVEMENTS: readonly LegacySteamAchievement[] =
   { id: 'legacy-ach-yuffie', name: 'Yuffie', description: 'Get Yuffie on your team.', category: 'story', modernEquivalent: 'Shuriken Join Us', checkId: 'legacy-ach-yuffie' },
   { id: 'legacy-ach-vincent', name: 'Vincent', description: 'Get Vincent on your team.', category: 'story', modernEquivalent: "Won't You be My Valentine?", checkId: 'legacy-ach-vincent' },
   { id: 'legacy-ach-master-materia', name: 'Master Materia', description: 'Master a Materia. Pick one other than Seal, since mastering Seal alone can fail to unlock this achievement on Steam 2013.', category: 'completion', modernEquivalent: 'Materia Mastermind', checkId: 'legacy-ach-master-materia' },
-  { id: 'legacy-ach-bahamut-zero', name: 'Bahamut ZERO', description: 'Obtain the Bahamut ZERO Materia.', category: 'completion', missableNote: 'Requires Bahamut + Neo Bahamut + Blue Huge Materia.', modernEquivalent: 'Bahamutype-0', checkId: 'legacy-ach-bahamut-zero' },
+  { id: 'legacy-ach-bahamut-zero', name: 'Bahamut ZERO', description: 'Obtain the Bahamut ZERO Materia.', category: 'completion', missableNote: 'Get it from the Blue Huge Materia with Bahamut and Neo Bahamut, or try Bone Village Spot 3 on Disc 3 if you missed it.', modernEquivalent: 'Bahamutype-0', checkId: 'legacy-ach-bahamut-zero' },
   { id: 'legacy-ach-golden-feather', name: 'Gold Chocobo', description: 'Get a Gold Chocobo.', category: 'minigame', checkId: 'legacy-ach-golden-feather' },
   { id: 'legacy-ach-knights-of-the-round', name: 'Knights of the Round', description: 'Obtain the Knights of the Round Materia.', category: 'completion', modernEquivalent: 'Roundtable Destruction', checkId: 'legacy-ach-knights-of-the-round' },
   { id: 'legacy-ach-battle-square', name: 'Battle Square', description: 'Start a battle in Battle Square.', category: 'minigame', checkId: 'legacy-ach-battle-square' },

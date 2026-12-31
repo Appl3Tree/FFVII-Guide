@@ -1125,7 +1125,7 @@ export const BARRET_DATE_ROUTE: readonly DateAffectionChoice[] = [
     order: 23,
     location: 'Shinra Cargo Ship',
     prompt: 'Deck conversations with Yuffie, Aeris, and Tifa',
-    optimalAction: 'Refuse Yuffie a Tranquilizer ("Nope", -2); tell Aeris "I dunno..." (-2); tell Tifa "I don’t know" (-2).',
+    optimalAction: 'Refuse Yuffie a Tranquilizer ("Nope", −2; giving one is +4), tell Aeris "I dunno..." (−2), and tell Tifa "I don’t know" (−2). All Materia is accessible after the alarm either way.',
     deltas: { aeris: -2, tifa: -2, yuffie: -2, barret: 0 },
     runningTotals: { aeris: 40, tifa: 38, yuffie: 22, barret: 47 },
   },
