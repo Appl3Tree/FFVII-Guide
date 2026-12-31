@@ -1240,10 +1240,10 @@ export const MATERIA_CATALOG: readonly MateriaEntry[] = [
     statMods: 'Mag +4, MDef +4, Max HP -10%, Max MP +10%',
     abilities: ['Tera Flare (180 MP, massive AoE non-elemental, ignores MDef)'],
     acquisition:
-      'Early safe route: examine the Blue Huge Materia in Bugenhagen’s Cosmo Canyon observatory while holding both Bahamut and Neo Bahamut. Disc 3 recovery: if you never collected Bahamut ZERO, dig for Good Treasure at Spot 3 in Bone Village (just east of the tent door, beside the wood) after digging up Megalixir there (~3.9%, 10/256 per try).',
+      'Early safe route: examine the Blue Huge Materia in Bugenhagen’s Cosmo Canyon observatory while holding both Bahamut and Neo Bahamut. Disc 3 recovery: if you never collected Bahamut ZERO, dig for Good Treasure at Spot 3 in Bone Village (lower level, just east of the tent door beside the sticking-out wood post) after digging up Megalixir there (~3.9%, 10/256 per eligible try).',
     recovery: 'conditional-missable',
     cutoffNote:
-      'Use the early safe route (Bahamut on Disc 1, Neo Bahamut on Disc 2, and all four Huge Materia). Guides warn that winning the Blue Huge Materia while missing Bahamut or Neo Bahamut can block the Bone Village fallback.',
+      'Use the early safe route (Bahamut on Disc 1, Neo Bahamut on Disc 2, and all four Huge Materia). Winning the Blue Huge Materia while missing Bahamut or Neo Bahamut can block the Bone Village recovery dig.',
     disc: 'disc-2',
     checkId: 'mat-bahamut-zero',
   },

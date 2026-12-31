@@ -137,7 +137,7 @@ export const HUGE_MATERIA_MISSIONS: readonly HugeMateriaMission[] = [
     order: 1,
     name: 'Corel Runaway Coal Train',
     location: 'Mt. Corel Reactor → North Corel',
-    timerOrCode: '10:00 timer includes fights. Alternate Up and Triangle to catch up. Clear the five cars, then advance dialogue and press Up+Triangle → Down+X → Up+Triangle together to brake (PS button labels).',
+    timerOrCode: '10:00 timer includes fights. Alternate Up and Triangle to catch up. Clear the five cars, then advance dialogue and press Up+Triangle together (speeds up, Barret shouts), then press Down+X together (repeat Down+X if prompted a third time) to pull both levers down and stop the train (PS button labels).',
     missableStealsOrLoot: 'STEAL Warrior Bangle from Lv.46 Eagle Gun (17,000 HP, Car 4—permanently missable!).',
     passReward: 'Huge Materia (Green) + FREE Ultima Materia from North Corel boy + Barret’s Catastrophe manual.',
     failConsequence: 'Crashing into town forfeits Corel’s Green Huge Materia (forcing Rocket #4 to substitute Green instead of Blue!) and charges 50,000 Gil for Ultima (never boarding loses Ultima forever!).',
@@ -177,7 +177,7 @@ export const HUGE_MATERIA_MISSIONS: readonly HugeMateriaMission[] = [
     missableStealsOrLoot: 'STEAL Ziedrich from Rude before boarding the rocket (1 of 3 max copies!).',
     passReward: 'Huge Materia (Blue) → touch in Cosmo Canyon with Bahamut + Neo Bahamut for Bahamut ZERO (Bahamutype-0 trophy!).',
     failConsequence: 'Wrong passcode or timer expiry blasts the Huge Materia into Meteor and permanently forfeits Blue Huge Materia.',
-    blueHugeRule: 'Collect Bahamut (Disc 1) and Neo Bahamut (Disc 2) before touching Blue Huge Materia for the reliable route; if Bahamut ZERO is missed, Spot 3 in Bone Village on Disc 3 has a ~3.9% (10/256) dig chance after digging up Megalixir.',
+    blueHugeRule: 'Collect Bahamut (Disc 1) and Neo Bahamut (Disc 2) before touching Blue Huge Materia for the reliable route; if Bahamut ZERO is missed, dig for Good Treasure at Spot 3 in Bone Village (lower level, just east of the tent door beside the sticking-out wood post) on Disc 3 (~3.9%, 10/256 per eligible dig after Megalixir).',
     checkId: 'huge-rocket',
   },
 ];
