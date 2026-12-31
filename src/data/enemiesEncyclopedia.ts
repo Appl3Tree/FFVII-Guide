@@ -49,7 +49,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "resistances": "Halves Fire",
     "drop": "Titan Bangle (100%)",
     "recovery": "automatic",
-    "tactics": "Starts in a Pincer Attack—strike its exposed back for double physical damage while spamming Bolt and Limits. Keep HP above 200 for its Big Bomber counterattack."
+    "tactics": "Starts in a Pincer Attack—physical hits and physical Limits against its exposed back deal 5× damage! Cast Bolt from the front and heal through Big Bomber (used at most 4× before switching to Energy Ball / Rear Gun)."
   },
   {
     "id": "enemy-aps",
@@ -105,11 +105,11 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "exp": 300,
     "ap": 30,
     "gil": 250,
-    "resistances": "Absorbs Poison · Immune Gravity",
+    "resistances": "Absorbs Poison · Halves Lightning · Immune Gravity",
     "drop": "Talisman (100%)",
     "recovery": "automatic",
     "missableNote": "Immediately inspect the specimen pod after this battle for the PERMANENTLY MISSABLE Enemy Skill Materia Copy #1!",
-    "tactics": "Focus all Fire/Bolt spells and Limits directly onto Sample:H0512 and ignore its respawning H0512-opt minions. Cure Poison with Antidotes or Star Pendant."
+    "tactics": "Sample:H0512 absorbs Poison, halves Lightning, and sits in the Back Row while H0512-opt minions live—focus Fire, Ice, Barret’s ranged attacks, and Limits onto Sample:H0512 (or drain its 120 MP with Mindblow to stop Reanimagic). Cure Poison with Antidotes or Star Pendant."
   },
   {
     "id": "enemy-hundred-gunner",
@@ -289,7 +289,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "gil": 1500,
     "drop": "Fairy Tale (100%)",
     "recovery": "revisitable",
-    "tactics": "Fought alongside Rude in Gongaga’s forest. Defeating either Turk ends the battle—burn Reno first with Aqualung/Beta/Big Guard if you want Aeris’s Fairy Tale staff early."
+    "tactics": "Fought alongside Rude in Gongaga’s forest. If one Turk falls first the survivor flees without dropping their item—defeat BOTH simultaneously with an AoE (Aqualung/Beta) to earn both Fairy Tale and X-Potion (or focus Reno first for Fairy Tale)."
   },
   {
     "id": "enemy-turks-rude-gongaga",
@@ -308,7 +308,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "gil": 1500,
     "drop": "X-Potion (100%)",
     "recovery": "revisitable",
-    "tactics": "Fought alongside Reno in Gongaga. Drops X-Potion if defeated first (and refuses to attack Tifa when she is in the party). Use Big Guard + Aqualung/Beta to clear quickly."
+    "tactics": "Fought alongside Reno in Gongaga (and avoids attacking Tifa!). Defeat both Turks simultaneously with AoE attacks to claim both X-Potion and Reno’s Fairy Tale."
   },
   {
     "id": "enemy-gi-nattak",
@@ -325,12 +325,12 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "exp": 1400,
     "ap": 150,
     "gil": 3000,
-    "weaknesses": "Restore / Phoenix Down (Undead), Fire (200%)",
-    "resistances": "Immune Earth, Gravity, Poison",
+    "weaknesses": "Restorative (Undead), Holy",
+    "resistances": "Nullifies Earth, Water and Gravity",
     "drop": "Wizer Staff (100%)",
     "recovery": "automatic",
     "missableNote": "Cave of the Gi seals permanently after this battle—confirm you collected Added Effect Materia before crossing the boss door!",
-    "tactics": "UNDEAD INSTANT-KILL: Throw a single X-Potion (or Phoenix Down / Life) directly at Gi Nattak to defeat it instantly! Ignore its two Soul Fire adds, which vanish once Gi Nattak falls."
+    "tactics": "UNDEAD INSTANT-KILL: Throw a single X-Potion at Gi Nattak for a 100% 1-hit KO (Phoenix Down only has a 25% [1/4] success rate!). Ignore its two Soul Fire adds, which vanish once Gi Nattak falls."
   },
   {
     "id": "enemy-lost-number",
@@ -349,7 +349,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "gil": 2000,
     "drop": "Cosmo Memory (100%) + Basement Key + Odin Materia",
     "recovery": "revisitable",
-    "tactics": "At 50% HP it transforms: hitting it with physicals creates its lethal red physical form, whereas hitting it with magic creates its far safer purple magic form (counterable with Big Guard + Slow/Bio/Cross-Slash Paralysis!)."
+    "tactics": "At 50% HP it transforms based on the last hit: magic triggers its far safer RED Magical form (Bolt2/Quake2/Bio2), whereas physicals trigger its lethal PURPLE Physical form (Lost Blow ~2,500 dmg!). Trigger the Red form with magic, then finish with physicals/Limits under Big Guard + Slow/Bio/Cross-Slash."
   },
   {
     "id": "enemy-materia-keeper",
@@ -554,7 +554,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "resistances": "Halves Earth · Immune Poison, Gravity",
     "drop": "Gigas Armlet (100%)",
     "recovery": "automatic",
-    "missableNote": "Unequip unique armor/accessories from Aeris and verify Morph, Luck Plus, Bahamut, Ribbon, and Princess Guard before exiting Temple of the Ancients!",
+    "missableNote": "Swap Aeris to a replaceable weapon and armor (accessory and Materia return automatically). Verify Morph, Luck Plus, Bahamut, Ribbon and Princess Guard before exiting the Temple.",
     "tactics": "One of Disc 1’s hardest walls—hits the whole party with Demon Rush and Rock Drop. Place everyone in the Back Row under Sadness, open with Big Guard + Slow (vulnerable to Slow!), and unload Bahamut, Limits, and White Wind."
   },
   {
@@ -598,10 +598,10 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "gil": 1000,
     "weaknesses": "Fire (200%)",
     "resistances": "Absorbs Ice",
-    "steal": "Circlet (100%)",
-    "drop": "Ice Crystal (100%)",
+    "steal": "Circlet (rare slot [8])",
+    "drop": "Ice Crystal (14.06% — disabled if you Steal Circlet!)",
     "recovery": "revisitable",
-    "tactics": "Touch the Great Glacier Hot Spring first, then confront Snow in the eastern cave to unlock Alexander Summon Materia. STEAL Circlet (+30 Mag / +30 Spr) before nuking her with Fire3 / Beta / Ifrit!"
+    "tactics": "Touch the Great Glacier Hot Spring first (and do not pass out!), then confront Snow in the eastern cave for Alexander. Wear Ribbon/Peace Ring against her Fascination (100% Confuse) counter! STEAL Circlet (+30 Mag/Spr) FIRST (which cancels her 14.06% Ice Crystal drop), then finish with L4 Suicide + Fire3 / Beta / Ifrit."
   },
   {
     "id": "enemy-schizo",
@@ -618,13 +618,12 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "exp": 4400,
     "ap": 240,
     "gil": 3000,
-    "weaknesses": "Right Head: Ice (200%) · Left Head: Fire (200%)",
-    "resistances": "Right Head absorbs Fire · Left Head absorbs Ice · Both halve Lightning, immune Earth",
-    "steal": "Protect Ring (100% — Right Head)",
+    "resistances": "Right Head absorbs Fire · Left Head absorbs Ice (neither head has an elemental weakness!)",
+    "steal": "Protect Ring (Right Head, rare slot [8])",
     "drop": "Dragon Fang (100%)",
     "recovery": "permanent-missable",
     "missableNote": "Gaea’s Cliff is one-time only—steal Protect Ring from the Right Head (Mover in Northern Cave can also Morph Protect Ring later).",
-    "tactics": "Equip Fire Armlet, Aurora Armlet, Dragon Armlet, and Fire/Ice Rings to absorb both heads’ breaths AND their parting death tremors! Steal Protect Ring first, then focus one head at a time with Bahamut, Limits, and non-elemental attacks."
+    "tactics": "Press Select for the help bar to tell Right vs. Left head! Equip Fire/Ice/Lightning protection, cast Big Guard, and STEAL Protect Ring from the Right Head (casting Magic Hammer 4× per head drains all 350 MP and halts Breath/Tremor, though 0-MP Final Attack Breath still fires on death!). Tremor (Earth) counters every 5th/6th hit, while each head’s DEATH counter is Final Attack Breath (~1,350–1,400 Lightning AoE)—heal before finishing each head!"
   },
   {
     "id": "enemy-jenova-death",
@@ -641,11 +640,11 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "exp": 6000,
     "ap": 400,
     "gil": 5000,
-    "resistances": "Absorbs Fire",
+    "resistances": "Nullifies Gravity (immune to Poison status; does NOT absorb Fire or nullify Earth!)",
     "drop": "Reflect Ring (100%)",
     "recovery": "automatic",
-    "missableNote": "Whirlwind Maze seals permanently after this battle—verify Neo Bahamut, MP Turbo, Poison Ring, Gigas Armlet, and Earth Mallet first!",
-    "tactics": "Every attack (Red Light, Tropic Wind, Silence) is Fire-based—equip Fire Ring, Fire Armlet, and Elemental + Fire in armor to render it harmless, then sweep with Neo Bahamut, Aqualung, and Limit Breaks."
+    "missableNote": "Farm Earth Mallet and collect Neo Bahamut before the fight. Collect MP Turbo and the Poison Ring after the fight before crossing the last wind barrier.",
+    "tactics": "Red Light and Tropic Wind are Fire-based (plus Silence)—equip Fire Ring, Fire Armlet, or Elemental + Fire in armor to render her nearly harmless, then sweep with Slow, Neo Bahamut, Magic Breath, Kujata, or Limit Breaks."
   },
   {
     "id": "enemy-eagle-gun",
@@ -667,7 +666,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "drop": "X-Potion (100%)",
     "recovery": "permanent-missable",
     "missableNote": "PERMANENTLY MISSABLE ARMOR STEAL: Steal Warrior Bangle (+96 DEF) on Car 4 during the 10-minute Corel Coal Train countdown (Eagle Gun never appears again!).",
-    "tactics": "Equip Sneak Glove or Steal on two allies during Car 4 to grab Warrior Bangle on Turn 1, then burn down its 17,000 HP with Trine/Bolt3/Ramuh while watching the 10:00 train timer."
+    "tactics": "Equip Steal before the chase and retry until Warrior Bangle is secured. Then use Bolt3 or Magic Breath; the train timer keeps running while animations play, so skip slow summons. Stealing prevents the drop.",
   },
   {
     "id": "enemy-cmd-grand-horn",
@@ -686,7 +685,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "gil": 6000,
     "drop": "Imperial Guard (100% on Mandatory Disc 2 battle!)",
     "recovery": "permanent-missable",
-    "missableNote": "MISSABLE LIMITED ARMOR (1 of 2 max): During the mandatory Disc 2 Fort Condor battle, place 0 units and let the enemy reach the shack to fight Lv.37 CMD. Grand Horn—defeating it awards Imperial Guard, Huge Materia #2, AND Phoenix Materia!",
+    "missableNote": "MISSABLE LIMITED ARMOR (1 of 2 natural copies; 3 w/ Northern Cave split dupe): During the mandatory Disc 2 Fort Condor battle, place 0 units and let the enemy reach the shack to fight Lv.37 CMD. Grand Horn—defeating it awards Imperial Guard, Huge Materia #2, AND Phoenix Materia!",
     "tactics": "Intentionally skip placing tower-defense units on the mandatory Disc 2 battle to trigger this quick 8,000 HP fight. Blast it with Bahamut/Neo Bahamut/Limits, then step outside to collect Phoenix Materia!"
   },
   {
@@ -725,11 +724,10 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "exp": 2700,
     "ap": 250,
     "gil": 4000,
-    "steal": "Touph Ring (100% — Copy #1 of 2 max!)",
-    "drop": "Elixir (100%)",
+    "steal": "Touph Ring (rare slot [8] — Copy #1 of 2 max!)",
     "recovery": "permanent-missable",
     "missableNote": "PERMANENTLY MISSABLE STEAL: Visit Sunken Gelnika BEFORE parachuting into Midgar on Disc 2, or Reno & Rude vanish from Gelnika and Touph Ring #1 is lost forever!",
-    "tactics": "Steal Touph Ring (+50 Vit, +50 Spr) from Reno AND Ziedrich from Rude BEFORE knocking either Turk to 0 HP (defeating one makes both flee!)."
+    "tactics": "Wear Ribbon against Neo Turk Light (100% Confuse) and steal Touph Ring (+50 Vit, +50 Spr) from Reno and Ziedrich from Rude. Both are vulnerable to Stop/Slow, and unlike Gongaga/Midgar, defeating one here does NOT make the other flee."
   },
   {
     "id": "enemy-turks-rude-gelnika",
@@ -740,17 +738,17 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "locations": [
       "Sunken Gelnika — Connecting Corridor (BEFORE Disc 2 Midgar Raid!)"
     ],
-    "level": 42,
+    "level": 49,
     "hp": "20,000",
-    "mp": "240",
-    "exp": 3400,
-    "ap": 300,
+    "mp": "280",
+    "exp": 5500,
+    "ap": 360,
     "gil": 5000,
-    "steal": "Ziedrich (100% — Copy #1 of 3 max!)",
-    "drop": "Elixir (100%)",
+    "steal": "Ziedrich (rare slot [8] — Copy #1 of 3 max!)",
+    "drop": "Elixir (100% if not stolen)",
     "recovery": "permanent-missable",
     "missableNote": "PERMANENTLY MISSABLE STEAL: Must dive to Sunken Gelnika BEFORE Disc 2 Midgar Raid to steal Ziedrich #1 (+100 DEF, +98 MDEF, halves all elements!).",
-    "tactics": "Fought alongside Reno. Steal BOTH Ziedrich (Rude) and Touph Ring (Reno) before dealing lethal damage to either Turk."
+    "tactics": "Fought alongside Reno (and still avoids attacking Tifa!). Steal Ziedrich from Rude and Touph Ring from Reno; both stay in battle even if one falls first."
   },
   {
     "id": "enemy-turks-rude-rocket",
@@ -771,7 +769,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "drop": "Elixir (100%)",
     "recovery": "permanent-missable",
     "missableNote": "PERMANENTLY MISSABLE STEAL: Steal Ziedrich #2 from Rude before finishing this mandatory Rocket Town Huge Materia fight!",
-    "tactics": "Accompanied by 2× Senior Grunt. Equip Steal (and Sneak Glove if owned), grab Ziedrich on Turn 1, then clear the fight and enter passcode Circle, Square, X, X (PlayStation) / B, X, A, A (Xbox & Switch) / A, X, B, B (Mobile) — i.e., [OK], [Switch], [Cancel], [Cancel] on PC/remapped controls inside the rocket."
+    "tactics": "Accompanied by 2× Attack Squad (Senior Grunt is fought alone inside the rocket afterward). Equip Steal (and Sneak Glove if owned), grab Ziedrich #2 on Turn 1, then enter passcode Circle, Square, X, X (PlayStation) / B, X, A, A (Xbox & Switch) / A, X, B, B (Mobile) — i.e., [OK], [Switch], [Cancel], [Cancel] on PC/remapped controls inside the rocket."
   },
   {
     "id": "enemy-diamond-weapon",
@@ -788,12 +786,12 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "exp": 35000,
     "ap": 3500,
     "gil": 25000,
-    "weaknesses": "Lightning (200% when chest core opens)",
-    "resistances": "Immune to physical attacks until core opens · Absorbs Fire (core closed)",
+    "weaknesses": "Lightning (200% from Turn 1!)",
+    "resistances": "Halves Fire · Nullifies Gravity · Immune to normal Physicals until Countdown",
     "steal": "Rising Sun (100% — PERMANENTLY MISSABLE Yuffie Double-AP Shuriken!)",
     "recovery": "permanent-missable",
     "missableNote": "PERMANENTLY MISSABLE WEAPON STEAL: This mandatory battle is the SOLE source of Yuffie’s Rising Sun! Steal it before dealing killing blows.",
-    "tactics": "Unlocks Diamond Disintegrator trophy. Invulnerable to physicals until its chest core opens after taking magic/Limit damage. STEAL Rising Sun immediately, keep Big Guard up, and hammer it with Bolt3, Bahamut ZERO, and Limit Breaks (brace for Diamond Flash when its countdown hits 0)."
+    "tactics": "Unlocks Diamond Disintegrator trophy. Weak to Lightning (200%) from Turn 1 even while physically immune! Equip Double-AP gear (35,000 EXP / 3,500 AP!), STEAL Rising Sun immediately, keep Big Guard up, and hammer it with Bolt3, Trine, Bahamut ZERO, and Limits (after 2–3 Summons/Limits it starts a 3-turn Countdown ending in Diamond Flash: 7/8 current HP + 100% Silence, never lethal on its own)."
   },
   {
     "id": "enemy-turks-reno-midgar",
@@ -877,7 +875,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "drop": "Ragnarok (100%)",
     "recovery": "automatic",
     "missableNote": "BEFORE ascending past Proud Clod to Hojo, put BARRET IN YOUR ACTIVE PARTY so the Missing Score Ultimate Weapon chest spawns on the Sister Ray stairs!",
-    "tactics": "Destroying Jamar Armor (20,000 HP) disables Proud Clod’s Materia Jammer (Reflect). Keep Big Guard active, watch out for Beam Cannon after it kneels, and unleash Bahamut ZERO, 4×-Cut, and Limits for Cloud’s Ragnarok sword!"
+    "tactics": "Destroying Jamar Armor (20,000 HP) disables Proud Clod’s Materia-jammer (sets Reflect, NOT Materia seal—DeSpell before magical healing!) and awards +8,000 EXP / +1,500 AP / +10,000 Gil extra! Keep Big Guard active, watch for Beam Cannon when it kneels, and unleash Bahamut ZERO, 4×-Cut, and Limits for Cloud’s Ragnarok sword!"
   },
   {
     "id": "enemy-hojo",
@@ -895,7 +893,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "ap": 0,
     "gil": 0,
     "recovery": "automatic",
-    "missableNote": "FINAL MIDGAR RAID CUTOFF: Confirm Missing Score (w/ Barret!), HP Shout (64F), W-Item (Sector 8 south tunnel), Mystile, Aegis Armlet, Behemoth Horn, Grow Lance, Pile Banger, Master Fist, Max Ray, and Starlight Phone before fighting Hojo!",
+    "missableNote": "FINAL MIDGAR RAID CUTOFF: Confirm Missing Score (w/ Barret!), HP Shout (64F), W-Item (Train Tunnels south), Mystile, Aegis Armlet, Behemoth Horn, Grow Lance, Pile Banger (“Pile Bunker” chest), Master Fist, Max Ray, and Starlight Phone before fighting Hojo!",
     "tactics": "Phase 1 of 3 back-to-back fights. Equip Ribbons across the party! Ignore his Bad Rap Sample and Poodler Sample capsules and burn straight through Hojo’s 13,000 HP."
   },
   {
@@ -933,7 +931,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "gil": 6000,
     "drop": "Power Source (100%)",
     "recovery": "automatic",
-    "tactics": "Phase 3 finale of Disc 2. Uses Combo (4 physical hits + Poison/Blind/Silence/Slow) and counters magic with Slow. With Ribbons + Big Guard, shred his 30,000 HP with 4×-Cut, Bahamut ZERO, or Knights of the Round."
+    "tactics": "Phase 3 finale of Disc 2. Counters magic with Silence (vulnerable to Stop!), and each of the 4 hits in Combo (Poison/Darkness/Sleep) rolls Counter Attack Materia independently! With Ribbons + Big Guard + Counter Attack, shred his 30,000 HP with 4×-Cut, Bahamut ZERO, or Limits."
   },
   {
     "id": "enemy-final-phase-1",
@@ -966,14 +964,14 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
       "Planet Core — Final Descent (Phase 2)"
     ],
     "level": 61,
-    "hp": "40,000+ (Core; scales up to 120,000 HP with Lv.99 / KotR)",
+    "hp": "40,000 (body; +5,000 per Lv.99 hero excluding Aeris; +60,000 if Knights used in Phase 1)",
     "mp": "400",
     "exp": 0,
     "ap": 0,
     "gil": 0,
     "recovery": "automatic",
-    "tactics": "Multi-part Phase 2 encounter (1 to 3 party squads depending on your run). Destroy the Magic Core first to stop Stigma and Heartless/Cure3 support, wear Ribbons, and concentrate fire on the main torso.",
-    "spoilerSafeTactics": "Multi-part Phase 2 encounter (1 to 3 party squads depending on your run). Equip Ribbons, destroy the Magic Core first to halt healing and status support, and concentrate fire on the main body."
+    "tactics": "Multi-part Phase 2 encounter (1–3 party squads depending on recruitment, Jenova turns ≤12, min Lv≥45, avg Lv≥68). The Core (~6,500 HP/turn heal) is INVULNERABLE until Right Magic & Left Magic are destroyed, whereas the Main Body is ALWAYS targetable! Wear Ribbons and burst the Main Body directly with 4×-Cut, Bahamut ZERO, or Knights of the Round.",
+    "spoilerSafeTactics": "Multi-part Phase 2 encounter (1–3 party squads depending on your run). The healing Core is INVULNERABLE until both Magic sides fall, whereas the Main Body is ALWAYS targetable—equip Ribbons and burst the Main Body directly!"
   },
   {
     "id": "enemy-final-phase-3",
@@ -985,19 +983,19 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "locations": [
       "Planet Core — Final Confrontation (Phase 3)"
     ],
-    "level": 80,
-    "hp": "80,000+ (scales up to 400,000 HP with Lv.99 / KotR)",
-    "mp": "999",
+    "level": 87,
+    "hp": "80,000 base (+30,000 per Lv.99 hero excluding Aeris; +80,000 if Knights used in Phase 1)",
+    "mp": "680",
     "exp": 0,
     "ap": 0,
     "gil": 0,
-    "resistances": "Immune Gravity, Poison, Earth",
+    "resistances": "Nullifies Earth and Gravity; immune to Poison status",
     "enemySkills": [
       "Shadow Flare"
     ],
     "recovery": "automatic",
-    "tactics": "Final boss of FFVII (unlocks A Feat of Meteoric Proportions). Cycles Wall, Pale Horse (Mini/Frog/Sadness—blocked by Ribbon!), Shadow Flare, DeSpell, and Super Nova (deals 15/16ths current HP, never lethal on its own). Cast DeBarrier after Wall, keep Megalixirs/Big Guard ready, and overwhelm with Omnislash, Highwind, 4×-Cut, or W-Summon Knights of the Round.",
-    "spoilerSafeTactics": "Final confrontation of FFVII (unlocks A Feat of Meteoric Proportions). Equip Ribbon on all 3 allies, dispel defensive barriers with DeBarrier/DeSpell, keep Megalixirs and Big Guard ready for heavy percentage-HP attacks, and overwhelm with Lv.4 Limits, 4×-Cut, or W-Summon Knights of the Round."
+    "tactics": "Final boss of FFVII (unlocks A Feat of Meteoric Proportions). Always opens with Wall (strip with DeBarrier/DeSpell/Holy Torch → cast Slow!), ascends OUT OF MELEE RANGE on Turns 4–8 (use Long Range/Magic/Summons/Limits), and cycles Pale Horse (Sadness/Frog/Small—Ribbon blocks!), Shadow Flare, DeSpell, Break/Heartless Angel, and Super Nova (15/16 current HP + Confuse/Silence/Slow, never lethal on its own). Gains +30k HP per Lv.99 hero (excl. Aeris) and +80k if KotR was used on Phase 1.",
+    "spoilerSafeTactics": "Final confrontation of FFVII (unlocks A Feat of Meteoric Proportions). Always opens with a defensive barrier (dispel and cast Slow!), ascends out of melee range mid-cycle (use Long Range/Magic/Summons/Limits), and cycles heavy ailments + percentage-HP attacks. Equip Ribbons on all 3 allies, keep Megalixirs/White Wind ready, and finish with Lv.4 Limits, 4×-Cut, or Knights of the Round."
   },
   {
     "id": "enemy-ultimate-weapon",
@@ -3337,10 +3335,10 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "gil": 560,
     "resistances": "Immune Gravity",
     "steal": "Gigas Armlet (50.8%)",
-    "drop": "Earth Mallet (12.7%)",
+    "drop": "Earth Mallet (14.06%)",
     "recovery": "permanent-missable",
-    "missableNote": "PERMANENTLY MISSABLE STEAL & DROP: Whirlwind Maze is one-time only—steal Gigas Armlet (50.8%) and farm Earth Mallet (12.7% drop)!",
-    "tactics": "Slow physical bruiser in Whirlwind Maze. Steal a spare Gigas Armlet before killing it for the missable Earth Mallet battle item."
+    "missableNote": "PERMANENTLY MISSABLE STEAL & DROP: Whirlwind Maze is one-time only—steal Gigas Armlet (50.8%) and farm Earth Mallet (14.06% drop)!",
+    "tactics": "Slow physical bruiser on the first slope of Whirlwind Maze (Lv.40—L4 Suicide drops it to critical HP!). CRITICAL: Do NOT steal Gigas Armlet from a Gigas you want to drop the missable Earth Mallet (14.06%)—successfully stealing cancels an enemy’s item drop in FFVII! Fight separate Gigas for each item."
   },
   {
     "id": "enemy-wind-wing",

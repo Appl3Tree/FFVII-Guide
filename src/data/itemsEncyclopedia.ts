@@ -353,10 +353,10 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "name": "Pile Banger",
     "category": "weapon",
     "subCategory": "Barret · Gun-Arm",
-    "stats": "ATK +90 · Hit 80% · 6 linked (3 pairs) · No AP growth",
+    "stats": "ATK +90 · Hit 80% · Crit +3% · 6 linked (3 pairs) · No AP growth",
     "cost": "Not sold (Disc 2 Shinra HQ)",
-    "effect": "Long Range (despite melee appearance) with 6 linked slots, No AP growth, and low 80% accuracy.",
-    "sources": "Shinra HQ 2F shop chest during the Disc 2 Midgar Raid (re-enter via Area 0 ladder).",
+    "effect": "Long Range (despite melee animation) with +3% Crit, 6 linked slots, No AP growth, and 80% accuracy. Chest popup reads “Pile Bunker”; Equip menu reads “Pile Banger”.",
+    "sources": "Shinra HQ 2F Item Shop chest (popup: “Pile Bunker”) during the Disc 2 Midgar Raid (re-enter via Area 0 ladder).",
     "recovery": "permanent-missable",
     "cutoffNote": "PERMANENTLY MISSABLE! Loot from Shinra HQ 2F Item Shop chest during the one-time Disc 2 Midgar Raid."
   },
@@ -686,9 +686,9 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "ATK +58 · Hit 118% · MAG +10 · VIT +20 · 0 slots · No AP growth",
     "cost": "Not sold (Speed Square 5,000+ pts)",
     "effect": "0 Materia slots, huge ATK (+58) & VIT (+20) for Disc 1.",
-    "sources": "Gold Saucer Speed Square prize (≥5,000 points, Disc 1 / before Highwind ONLY).",
+    "sources": "Gold Saucer Speed Square prize (≥5,000 points, before completing Whirlwind Maze ONLY).",
     "recovery": "permanent-missable",
-    "cutoffNote": "PERMANENTLY MISSABLE! Score ≥5,000 pts at Gold Saucer Speed Square BEFORE obtaining the Highwind (prize permanently switches to Cid’s Flayer post-Highwind!)."
+    "cutoffNote": "PERMANENTLY MISSABLE! Score ≥5,000 pts at Gold Saucer Speed Square BEFORE entering Gaea’s Cliff / completing Whirlwind Maze (prize permanently switches to Cid’s Flayer afterward!)."
   },
   {
     "id": "item-princess-guard",
@@ -711,7 +711,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "ATK +24 · Hit 100% · MAG +6 · 3 slots (1 linked pair + 1 single) · Normal AP growth",
     "cost": "800 Gil",
     "effect": "Red XIII’s starting headdress (3 slots: 1 linked pair + 1 single).",
-    "sources": "Comes Initially Equipped to: Red XIII (never sell!) · Purchased From: Upper Junon Weapon Shop (Disc 1 pre-Highwind ONLY)",
+    "sources": "Comes Initially Equipped to: Red XIII (never sell!) · Purchased From: Upper Junon Weapon Shop (before completing Whirlwind Maze ONLY)",
     "recovery": "automatic"
   },
   {
@@ -835,9 +835,9 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "ATK +91 · Hit 75% · MAG +26 · 6 single · Normal AP growth",
     "cost": "Not sold (Disc 2 Shinra HQ)",
     "effect": "High ATK (+91) with 6 unlinked slots and low 75% accuracy.",
-    "sources": "Shinra HQ Stairwell (~halfway down from 59F, ~25–30 flights) during the Disc 2 Midgar Raid.",
+    "sources": "Shinra HQ Stairwell (6th stairwell screen UP from 1F—blends into floor!) during the Disc 2 Midgar Raid.",
     "recovery": "permanent-missable",
-    "cutoffNote": "PERMANENTLY MISSABLE! Pick up the white bag roughly halfway down the Shinra HQ stairwell (~25–30 flights down from 59F) during the one-time Disc 2 Midgar Raid."
+    "cutoffNote": "PERMANENTLY MISSABLE! Walk UP the Shinra HQ stairwell from 1F and grab the white bag on the 6th stairwell screen up (one screen above the 5th-screen Elixir) during the one-time Disc 2 Midgar Raid."
   },
   {
     "id": "item-spring-gun-clip",
@@ -1191,9 +1191,9 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "ATK +48 · Hit 112% · MAG +12 · 4 linked (2 pairs) · Normal AP growth",
     "cost": "3,100 Gil",
     "effect": "Long Range with 4 linked slots (2 pairs).",
-    "sources": "Rocket Town Weapon Shop (3,100 Gil — Disc 1 / before Highwind ONLY).",
+    "sources": "Rocket Town Weapon Shop (3,100 Gil — before completing Whirlwind Maze ONLY).",
     "recovery": "permanent-missable",
-    "cutoffNote": "PERMANENTLY MISSABLE SHOP STOCK! Buy in Rocket Town Weapon Shop BEFORE acquiring the Highwind on Disc 2 (disappears permanently post-Highwind!)."
+    "cutoffNote": "PERMANENTLY MISSABLE SHOP STOCK! Buy in Rocket Town Weapon Shop BEFORE entering Gaea’s Cliff / completing Whirlwind Maze (disappears permanently afterward!)."
   },
   {
     "id": "item-shortbarrel",
@@ -1494,9 +1494,9 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "DEF +10 · MDEF +2 · 1 single · Normal AP growth",
     "cost": "160 Gil (Sector 7 ONLY)",
     "effect": "Earliest single-slot Materia armor (+10 DEF, +2 MDEF).",
-    "sources": "Midgar — Sector 7 Slums Weapon Shop (160 Gil, Disc 1 before Sector 7 Pillar ONLY).",
+    "sources": "Midgar — Sector 7 Slums Weapon Shop (160 Gil, Disc 1 BEFORE boarding the Reactor No. 5 train ONLY).",
     "recovery": "permanent-missable",
-    "cutoffNote": "PERMANENTLY MISSABLE! Sold ONLY at Sector 7 Slums Weapon Shop (160 Gil) before the Sector 7 Plate falls in Disc 1!"
+    "cutoffNote": "PERMANENTLY MISSABLE! Sold ONLY at Sector 7 Slums Weapon Shop (160 Gil)—shop closes permanently the moment you board the Reactor No. 5 train in Step 2!"
   },
   {
     "id": "item-titan-bangle",
@@ -1681,14 +1681,14 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "category": "armor",
     "subCategory": "Armor",
     "stats": "DEF +82 · MDEF +74 · 6 linked (3 pairs) · Normal AP growth",
-    "cost": "Not sold (Drop / Chest — 2 Max)",
+    "cost": "Not sold (Drop / Chest — 2 Natural, 3 w/ Split Dupe)",
     "effect": "6 linked slots (3 pairs) with elite +82 DEF & +74 MDEF and Normal AP growth.",
-    "sources": "Drop from Lv.37 CMD. Grand Horn (Fort Condor mandatory Disc 2 battle) + 1 chest in Northern Cave.",
+    "sources": "Drop from Lv.37 CMD. Grand Horn (Fort Condor mandatory Disc 2 battle) + 1 chest in Northern Cave (plus a 3rd duplicate from Cid via the Left/Up Northern Cave split!).",
     "recovery": "conditional-missable",
     "enemyIds": [
       "enemy-cmd-grand-horn"
     ],
-    "cutoffNote": "2 copies MAX! Copy #1 is missable: let enemy reach the Fort Condor shack on the mandatory Disc 2 Huge Materia battle to defeat Lv.37 CMD. Grand Horn (Copy #2 is in Northern Cave)."
+    "cutoffNote": "2 natural copies (3 with Northern Cave split duplication)! Copy #1 is missable: let enemy reach the Fort Condor shack on the mandatory Disc 2 Huge Materia battle to defeat Lv.37 CMD. Grand Horn."
   },
   {
     "id": "item-aegis-armlet",
@@ -1769,9 +1769,9 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "DEF +12 · MDEF +10 · 4 single · Normal AP growth",
     "cost": "1,300 Gil",
     "effect": "4 unlinked Materia slots early on Disc 1 (+12 DEF, +10 MDEF).",
-    "sources": "Shinra HQ 63F (Coupon B, Disc 1) or Costa del Sol Shop (1,300 Gil — before Highwind ONLY).",
+    "sources": "Shinra HQ 63F (Coupon B, Disc 1) or Costa del Sol bar shop (1,300 Gil — before completing Whirlwind Maze ONLY).",
     "recovery": "permanent-missable",
-    "cutoffNote": "PERMANENTLY MISSABLE! Collect from Shinra HQ 63F Coupon B (Disc 1) OR buy at Costa del Sol BEFORE acquiring the Highwind."
+    "cutoffNote": "PERMANENTLY MISSABLE! Collect from Shinra HQ 63F Coupon B (Disc 1) OR buy at Costa del Sol BEFORE entering Gaea’s Cliff / completing Whirlwind Maze."
   },
   {
     "id": "item-fire-armlet",
@@ -1866,11 +1866,11 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "category": "armor",
     "subCategory": "Armor",
     "stats": "DEF +65 · DEF% +50 · MDEF +72 · MDEF% +60 · 6 linked (3 pairs) · Normal AP growth",
-    "cost": "Not sold (Chest — 2 Natural)",
+    "cost": "Not sold (Chest — 2 Natural, 3 w/ Split Dupe)",
     "effect": "Best evasion armor in FFVII: +50% physical DEF% & +60% magic MDEF% evasion with 6 linked slots (3 pairs)!",
-    "sources": "Midgar Sector 8 chest before Sister Ray Save Point (Disc 2 Raid — missable!) + Northern Cave chest.",
+    "sources": "Midgar Sector 8 chest before Sister Ray Save Point (Disc 2 Raid — missable!) + Northern Cave chest (plus a 3rd duplicate from Tifa via the Right Northern Cave split!).",
     "recovery": "conditional-missable",
-    "cutoffNote": "2 natural copies MAX! Copy #1 is PERMANENTLY MISSABLE in Sector 8 during the Disc 2 Midgar Raid (before Hojo); Copy #2 is in Northern Cave."
+    "cutoffNote": "2 natural copies (3 with Northern Cave split duplication)! Copy #1 is PERMANENTLY MISSABLE in Sector 8 during the Disc 2 Midgar Raid (before Hojo); Copy #2 is in Northern Cave."
   },
   {
     "id": "item-ziedrich",
@@ -2429,7 +2429,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Recovery",
     "stats": "Revives KO’d Ally",
     "cost": "300 Gil",
-    "effect": "Revives a fallen ally with 25% HP—or instantly defeats Undead enemies like Gi Nattak.",
+    "effect": "Revives a fallen ally with 25% HP—or has a 25% (1/4) chance to instant-KO Undead bosses like Gi Nattak (use X-Potion for 100% 1-hit KO!).",
     "sources": "Sold in almost every Item Shop; drop from Aps & Ghost Ship; steal from Heavy Tank.",
     "enemyIds": [
       "enemy-aps",
@@ -2655,7 +2655,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "Casts Quake3 (All Enemies)",
     "cost": "Not sold (Drop Only)",
     "effect": "Deals heavy AoE Earth magic damage (~2,560 base) to all grounded enemies.",
-    "sources": "Drop (12.7%) from Gigas in the Disc 2 Whirlwind Maze.",
+    "sources": "Drop (14.06%) from Gigas on the first slope of Disc 2 Whirlwind Maze (do NOT steal from Gigas or its item drop is disabled!).",
     "enemyIds": [
       "enemy-gigas"
     ],
@@ -3207,9 +3207,9 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "category": "key-item",
     "subCategory": "Sector 6 Utility Item",
     "stats": "Powers Sector 6 Wire Climb",
-    "cost": "300 Gil (Wall Market)",
+    "cost": "100 Gil each (300 Gil for 3 · Wall Market)",
     "effect": "Powers the machinery climbing from Sector 6 up to Shinra HQ—use only 2 of the 3 Batteries (skip the 3rd socket’s common Ether) to preserve 1 Battery for 100% inventory!",
-    "sources": "Wall Market Weapon Shop (300 Gil each after Sector 7 Pillar, Disc 1).",
+    "sources": "Wall Market Weapon Shop (100 Gil each / 300 Gil total for 3 after Sector 7 Pillar, Disc 1).",
     "recovery": "permanent-missable",
     "cutoffNote": "Only needed for 100% item-inventory collectors; skip the 3rd Sector 6 Ether socket to retain 1 spare Battery."
   },
@@ -3460,7 +3460,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "Casts Ice3 (All Enemies)",
     "cost": "Not sold (Drop / Morph / Racing)",
     "effect": "Deals ~2,080 Ice-elemental magic damage to all enemies.",
-    "sources": "Drop from Garuda (Wutai) or Snow (Great Glacier); Morph Bandersnatch (Icicle Area); Chocobo Racing B/A/S-Rank prize.",
+    "sources": "Drop from Garuda (Wutai) or Snow (Great Glacier, 14.06% if you do not steal her Circlet); Morph Bandersnatch (Icicle Area); Chocobo Racing prize.",
     "enemyIds": [
       "enemy-garuda",
       "enemy-snow",
@@ -4293,7 +4293,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Shinra HQ 63F Coupon",
     "stats": "Exchanges for Four Slots Armor",
     "cost": "Free (Shinra HQ 63F Vent Puzzle)",
-    "effect": "Exchanged at the Shinra HQ 63F console for Four Slots (early 4-slot armor; also sold in pre-Highwind Costa del Sol).",
+    "effect": "Exchanged at the Shinra HQ 63F console for Four Slots (early 4-slot armor; also sold in Costa del Sol before completing Whirlwind Maze).",
     "sources": "Ventilation-duct puzzle room inside Shinra HQ Floor 63 (Disc 1 one-time puzzle).",
     "recovery": "permanent-missable",
     "cutoffNote": "Shinra HQ 63F coupon puzzle is only playable during the Disc 1 Shinra HQ Raid."
