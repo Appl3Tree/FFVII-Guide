@@ -71,7 +71,7 @@ const CRITICAL_WATCH_CARDS: readonly CriticalWatchCard[] = [
   {
     id: 'watch-bromance',
     title: 'Best Bromance · Barret Date',
-    cutoff: 'Gold Saucer 2nd Visit (Disc 1 Stop 13 PONR)',
+    cutoff: 'Gold Saucer 2nd Visit (Disc 1 Stop 13 Cutoff)',
     ids: ['ach-best-bromance'],
     target: { view: 'party', subTab: 'date', targetId: 'date-route' },
     ctaLabel: 'Open 27-Choice Date Route',
@@ -211,7 +211,7 @@ export function LifestreamHubView({
   return (
     <div className="space-y-5">
       {/* Hero Midgar Mako Command Window */}
-      <section className="ff7-window overflow-hidden">
+      <section className="ff7-window ff7-window-hero overflow-hidden">
         <div className="ff7-window-header px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
@@ -304,7 +304,7 @@ export function LifestreamHubView({
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#be123c] px-2.5 py-0.5 text-xs font-bold text-white">
                       <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>
-                        NEXT POINT OF NO RETURN (PONR) ·{' '}
+                        NEXT POINT OF NO RETURN ·{' '}
                         {nextPonrGate.evalRes.remainingIds.length} REMAINING
                       </span>
                     </span>
@@ -355,7 +355,7 @@ export function LifestreamHubView({
                     aria-hidden="true"
                   />
                   <h2 className="font-display text-lg font-bold text-ink">
-                    All 12 Permanent PONR Cutoffs Cleared!
+                    All 12 Permanent Cutoffs Cleared!
                   </h2>
                 </div>
                 <p className="text-xs text-ink-secondary">
@@ -374,8 +374,8 @@ export function LifestreamHubView({
                   Active Playstyle Scope
                 </h2>
                 <p className="text-xs text-ink-secondary">
-                  Permanent Point of No Return (PONR) missable gates stay enforced across every
-                  mode — choose your completion target.
+                  Permanent Point of No Return missable gates stay enforced across every mode —
+                  choose your completion target.
                 </p>
               </div>
               <span className="font-mono text-xs font-bold text-mako">
@@ -552,7 +552,7 @@ export function LifestreamHubView({
           <div className="flex items-center gap-2">
             <Compass className="h-5 w-5 text-emerald-300" aria-hidden="true" />
             <h2 className="font-display text-lg font-bold text-white">
-              Disc 1–3 Route &amp; 12 Permanent PONR Schematic
+              Disc 1–3 Route &amp; 12 Permanent Cutoffs
             </h2>
           </div>
           <span className="text-xs text-blue-100">
@@ -599,7 +599,8 @@ export function LifestreamHubView({
               value={sectionStats.stepsDone}
             />
             <p className="text-xs text-ink-secondary">
-              Disc 1–3 chronological route, inline shops, bosses, pickups &amp; 12 PONR gates.
+              Disc 1–3 chronological route, inline shops, bosses, pickups &amp; 12 permanent cutoff
+              gates.
             </p>
           </button>
 
@@ -702,7 +703,7 @@ export function LifestreamHubView({
               <span>{ENEMIES_META.enemySkillLearnerCount} E.Skills</span>
             </div>
             <p className="text-xs text-ink-secondary">
-              Field guide with Emerald, Ruby &amp; Ultimate Weapon dossiers, steals &amp; Source
+              Field guide with Emerald, Ruby &amp; Ultimate Weapon guides, steals &amp; Source
               Morphs.
             </p>
           </button>

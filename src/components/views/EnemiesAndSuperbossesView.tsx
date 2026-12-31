@@ -203,7 +203,7 @@ export function EnemiesAndSuperbossesView({
             <div className="flex items-center gap-2">
               <ShieldAlert className="h-5 w-5 text-emerald-300" aria-hidden="true" />
               <h2 className="font-display text-lg font-bold text-white">
-                3 Weapon Superboss Dossiers
+                3 Weapon Superbosses
               </h2>
             </div>
             <span className="font-mono text-xs text-emerald-300">

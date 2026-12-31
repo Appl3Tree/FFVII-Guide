@@ -232,7 +232,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-sector7-pillar',
-      title: 'Before Advancing Into Shinra HQ (Midgar Slums PONR)',
+      title: 'Before Advancing Into Shinra HQ (Midgar Slums Cutoff)',
       warning:
         'Sector 7 Slums, Don Corneo’s cross-dressing sequence, and the Train Graveyard are permanently sealed once you climb to Shinra HQ. Confirm Iron Bangle, Consummate Cross-dresser, Steal, and Ghost Hand!',
       recovery: 'permanent-missable',
@@ -322,7 +322,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-shinra-hq-disc1',
-      title: 'Before Leaving Shinra HQ (Disc 1 Raid PONR)',
+      title: 'Before Leaving Shinra HQ (Disc 1 Raid Cutoff)',
       warning:
         'Enemy Skill Materia #1 (68F), Mayor Domino’s Elemental Materia (62F), the 63F Coupons, and the 64F 250G Vending Machine trigger are permanently missed once you descend to the Highway!',
       recovery: 'permanent-missable',
@@ -541,7 +541,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-junon-parade-cargo',
-      title: 'Before Leaving Costa del Sol (Cargo Ship PONR)',
+      title: 'Before Leaving Costa del Sol (Cargo Ship Cutoff)',
       warning:
         'Confirm you chose "Jam on it" in Kalm, grabbed Ifrit Materia from the Cargo Ship deck, and stole Shinra Beta—the Cargo Ship hold is permanently sealed upon arrival!',
       recovery: 'permanent-missable',
@@ -614,7 +614,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-corel-prison-ramuh',
-      title: 'Before Starting the Corel Escape Race (Jockey’s Lounge PONR)',
+      title: 'Before Starting the Corel Escape Race (Jockey’s Lounge Cutoff)',
       warning:
         'The Chocobo Jockey’s Lounge can NEVER be re-entered once you speak to Ester! Verify Ramuh Summon Materia is in your inventory before racing!',
       recovery: 'permanent-missable',
@@ -910,7 +910,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-gold-saucer-date',
-      title: 'Gold Saucer 2nd Visit & Pre-Temple Checklist (PONR)',
+      title: 'Gold Saucer 2nd Visit & Pre-Temple Checklist (Permanent Cutoff)',
       warning:
         'Best Bromance and Gongaga’s Disc 1 story scenes close permanently once the Gold Saucer Date completes. Also confirm Cave of the Gi’s Added Effect and Rocket Town’s Shotgun/Yoshiyuki before entering Temple of the Ancients!',
       recovery: 'permanent-missable',
@@ -979,7 +979,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-temple-ancients',
-      title: 'Before Defeating Demons Gate & Collapsing Temple of the Ancients (PERMANENT PONR)',
+      title: 'Before Defeating Demons Gate & Collapsing Temple of the Ancients (Permanent Cutoff)',
       warning:
         'Temple of the Ancients collapses FOREVER on exit! Confirm Aeris’s Great Gospel (See the Light), Morph, Luck Plus, Bahamut (Waiting in the Wings), Princess Guard, and unequipping Aeris’s unique gear!',
       spoilerWarning:
@@ -1211,7 +1211,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-gaeas-cliff',
-      title: "Before Exiting Gaea's Cliff Into Whirlwind Maze (PERMANENT PONR)",
+      title: "Before Exiting Gaea's Cliff Into Whirlwind Maze (Permanent Cutoff)",
       warning:
         'Gaea’s Cliff seals permanently once you descend into the Whirlwind Maze! Verify Cid’s Javelin, Fire Armlet, Ribbon #2, and Stilva’s Magic Breath / Trine (for Copy #3)!',
       recovery: 'permanent-missable',
@@ -1275,7 +1275,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-whirlwind-maze',
-      title: 'Before Passing the Final Wind Wall (Whirlwind Maze PONR)',
+      title: 'Before Passing the Final Wind Wall (Whirlwind Maze Cutoff)',
       warning:
         'Whirlwind Maze is permanently inaccessible after the crater cutscene! Confirm Neo Bahamut, MP Turbo, Poison Ring, and Earth Mallet BEFORE crossing the final barrier!',
       recovery: 'permanent-missable',
@@ -1340,7 +1340,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-mideel-curse-ring',
-      title: 'Before Completing Mideel 1st Visit (Tifa-Leader & Curse Ring #1 PONR)',
+      title: 'Before Completing Mideel 1st Visit (Tifa-Leader & Curse Ring #1 Cutoff)',
       warning:
         'Fort Condor #19, Tifa’s Piano Elemental Materia #3, and Mideel’s Old Key Curse Ring #1 all close permanently as Mideel progresses! Confirm all four checks before entering the clinic!',
       recovery: 'permanent-missable',
@@ -1579,7 +1579,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-wutai-and-huge-materia',
-      title: 'Before Parachuting Into Midgar (Wutai Theft, Gelnika Turks & Huge Materia PONR)',
+      title: 'Before Parachuting Into Midgar (Wutai Theft, Gelnika Turks & Huge Materia Cutoff)',
       warning:
         'Parachuting into Midgar PERMANENTLY locks out Wutai Materia Theft (MP Absorb & Flyer #6) and the Sunken Gelnika Turks! Confirm all 4 Huge Materia, Bahamut ZERO, Rising Sun, and Wutai/Gelnika steals now!',
       recovery: 'permanent-missable',
@@ -1682,7 +1682,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-midgar-raid-disc2',
-      title: 'Before Fighting Hojo at Sister Ray (Midgar Raid PERMANENT PONR)',
+      title: 'Before Fighting Hojo at Sister Ray (Midgar Raid Permanent Cutoff)',
       warning:
         'Midgar Raid can NEVER be re-entered after defeating Hojo! Verify ALL 13 missable pickups—especially Barret’s Missing Score (Barret in active party!), Cait Sith’s HP Shout (64F), Turks’ 3 steals, Aegis Armlet, Mystile #1, and Flyer #2!',
       recovery: 'permanent-missable',
@@ -1922,7 +1922,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-northern-crater-pandora',
-      title: 'Before Descending Past the Party Reunion Chamber (Final Crater PONR)',
+      title: 'Before Descending Past the Party Reunion Chamber (Final Crater Cutoff)',
       warning:
         'Dropping past the bottom reunion chamber locks you into the final boss rush! Confirm Pandora’s Box (1st Dragon Zombie!), Trine, and all 5 Northern Cave Materia before making the final descent!',
       recovery: 'permanent-missable',

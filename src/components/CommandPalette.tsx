@@ -247,14 +247,14 @@ export function CommandPalette({
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-blue-950/15 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-ink-secondary dark:bg-emerald-300/20 dark:text-emerald-200">
+                      <span className="rounded bg-blue-950/15 px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wide text-ink-secondary dark:bg-emerald-300/20 dark:text-emerald-200">
                         {KIND_LABELS[item.kind]}
                       </span>
                       <span className="truncate text-sm font-semibold text-ink">
                         {displayTitle}
                       </span>
                       {item.badge && (
-                        <span className="rounded bg-emerald-400 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-950">
+                        <span className="rounded bg-emerald-400 px-1.5 py-0.5 font-mono text-[11px] font-bold text-slate-950">
                           {item.badge}
                         </span>
                       )}

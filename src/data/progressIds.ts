@@ -39,13 +39,13 @@ export const PLAYSTYLE_META: Record<
     label: 'Story / Casual · Zero Missables',
     shortLabel: 'Story',
     description:
-      'All 26 chronological stops plus EVERY permanent missable and all 12 Permanent PONR Gates (Wall Market Consummate Cross-dresser, Best Bromance Barret Date, Aeris’s Great Gospel, Temple of the Ancients, Gaea’s Cliff, Whirlwind Maze, Tifa-leader Piano & Curse Rings, all 4 Huge Materia / Bahamut ZERO, Midgar Raid’s Missing Score & HP Shout, and Trine / Pandora’s Box) — zero Lv.99 or 99M Gil grinding.',
+      'All 26 chronological stops plus EVERY permanent missable and all 12 Permanent Cutoff Gates (Wall Market Consummate Cross-dresser, Best Bromance Barret Date, Aeris’s Great Gospel, Temple of the Ancients, Gaea’s Cliff, Whirlwind Maze, Tifa-leader Piano & Curse Rings, all 4 Huge Materia / Bahamut ZERO, Midgar Raid’s Missing Score & HP Shout, and Trine / Pandora’s Box) — zero Lv.99 or 99M Gil grinding.',
   },
   platinum: {
     label: 'Platinum / Achievements (Modern HD)',
     shortLabel: 'Platinum',
     description:
-      'Every requirement for Gaia’s Guardian (32 PS4/PS5 Trophies · 31 Xbox & Steam 2026 App 3837340 / 1,000G): all 26 stops, every permanent missable & PONR gate, all 9 heroes, all 55 Limit Breaks (required for all 8 Lv.4 manuals + Cait Sith’s Slots), all 9 Ultimate Weapons, Gold Chocobo breeding, all 4 Huge Materia, all Summons & trophy-critical Materia, and all 32 Modern Trophies.',
+      'Every requirement for Gaia’s Guardian (32 PS4/PS5 Trophies · 31 Xbox & Steam 2026 App 3837340 / 1,000G): all 26 stops, every permanent missable & cutoff gate, all 9 heroes, all 55 Limit Breaks (required for all 8 Lv.4 manuals + Cait Sith’s Slots), all 9 Ultimate Weapons, Gold Chocobo breeding, all 4 Huge Materia, all Summons & trophy-critical Materia, and all 32 Modern Trophies.',
   },
   '100%': {
     label: 'True 100% Completion',

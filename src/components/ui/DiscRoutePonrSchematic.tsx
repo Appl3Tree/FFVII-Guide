@@ -164,7 +164,7 @@ export function DiscRoutePonrSchematic({
         viewBox="0 0 980 430"
         className="h-auto w-full min-w-[680px] select-none"
         role="group"
-        aria-label={`Final Fantasy VII Disc 1 to Disc 3 chronological route and 12 Permanent PONR cutoffs schematic. ${clearedGates} of 12 gates cleared.`}
+        aria-label={`Final Fantasy VII Disc 1 to Disc 3 chronological route and 12 Permanent Cutoffs schematic. ${clearedGates} of 12 gates cleared.`}
       >
         {/* Outer Schematic Plate */}
         <rect x="4" y="4" width="972" height="422" rx="10" strokeWidth="2" className="svg-bg" />
@@ -172,7 +172,7 @@ export function DiscRoutePonrSchematic({
         {/* Top Header Plate */}
         <rect x="18" y="16" width="944" height="40" rx="6" strokeWidth="1.5" className="svg-bg-inner" />
         <text x="32" y="41" fontSize="15.5" className="svg-title">
-          DISC 1 → DISC 2 → DISC 3 ROUTE &amp; 12 PERMANENT PONR CUTOFFS
+          DISC 1 → DISC 2 → DISC 3 ROUTE &amp; 12 PERMANENT CUTOFFS
         </text>
         <rect
           x="764"
@@ -195,7 +195,7 @@ export function DiscRoutePonrSchematic({
               : 'fill-white'
           }
         >
-          {clearedGates === 12 ? 'ALL 12/12 GATES CLEAR' : `${clearedGates}/12 PONR GATES CLEAR`}
+          {clearedGates === 12 ? 'ALL 12/12 CUTOFFS CLEAR' : `${clearedGates}/12 CUTOFFS CLEAR`}
         </text>
 
         {/* Disc Era Route Connector Lines */}
@@ -241,7 +241,7 @@ export function DiscRoutePonrSchematic({
                 {band.title}
               </text>
               <text x={band.x + 14} y="109" fontSize="11" className="svg-sublabel">
-                {band.range} · {band.ponrCount} PONR {band.ponrCount === 1 ? 'Gate' : 'Gates'}
+                {band.range} · {band.ponrCount} {band.ponrCount === 1 ? 'Cutoff' : 'Cutoffs'}
               </text>
               <text
                 x={band.x + 286}

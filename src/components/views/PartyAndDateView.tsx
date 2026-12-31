@@ -451,7 +451,7 @@ export function PartyAndDateView({
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-display text-xs font-bold uppercase tracking-widest text-mako">
-                        Ultimate Weapon Dossier
+                        Ultimate Weapon
                       </span>
                       {uw.growth.startsWith('None') ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-amber-800 px-2 py-0.5 text-[11px] font-bold text-white dark:bg-amber-300 dark:text-slate-950">
@@ -593,7 +593,7 @@ export function PartyAndDateView({
               <div className="space-y-1">
                 <span className="ff7-pill recovery-permanent-missable">
                   <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>PERMANENTLY MISSABLE · DISC 1 STOP 13 PONR</span>
+                  <span>PERMANENTLY MISSABLE · DISC 1 STOP 13 CUTOFF</span>
                 </span>
                 <h2 className="font-display text-xl font-bold text-ink">
                   Guaranteed Barret Gold Saucer Date Route (Best Bromance)

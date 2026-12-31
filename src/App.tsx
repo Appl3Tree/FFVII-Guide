@@ -318,7 +318,7 @@ export default function App() {
       : 'All 26 Walkthrough Stops Cleared';
     const nextCutoff = nextGate
       ? `${nextGate.title} (${nextGate.remaining} remaining)`
-      : 'All 12 PONR Gates Cleared';
+      : 'All 12 Cutoff Gates Cleared';
     publishTelemetry(currentLabel, nextCutoff);
   }, [currentStep, nextGate, publishTelemetry]);
 
@@ -422,9 +422,9 @@ export default function App() {
   }
 
   const renderSidebar = (idPrefix: string) => (
-    <div className="space-y-4">
-      {/* Playstyle Selector & Live True 100% Meter */}
-      <div className="ff7-window space-y-3 p-3.5">
+    <div className="ff7-window">
+      {/* Playstyle Selector & Live Completion Meter */}
+      <div className="space-y-3 p-3.5">
         <div className="space-y-1.5">
           <label
             htmlFor={`${idPrefix}-playstyle`}
@@ -438,13 +438,14 @@ export default function App() {
             onChange={(e) => setPlaystyle(e.target.value as PlaystyleMode)}
             className="ff7-select w-full text-xs"
           >
-            {PLAYSTYLE_OPTIONS.map((mode) => (
-              <option key={mode} value={mode}>
-                {PLAYSTYLE_META[mode].shortLabel} —{' '}
-                {getPlaystyleSummary(state.checked, mode).done}/
-                {getPlaystyleSummary(state.checked, mode).total}
-              </option>
-            ))}
+            {PLAYSTYLE_OPTIONS.map((mode) => {
+              const summary = getPlaystyleSummary(state.checked, mode);
+              return (
+                <option key={mode} value={mode}>
+                  {PLAYSTYLE_META[mode].shortLabel} — {summary.done}/{summary.total}
+                </option>
+              );
+            })}
           </select>
         </div>
 
@@ -470,7 +471,7 @@ export default function App() {
       </div>
 
       {/* 7-View Command Ledger */}
-      <nav aria-label="Guide sections" className="ff7-window p-2.5">
+      <nav aria-label="Guide sections" className="border-t ff7-divider p-2.5">
         <p className="px-2 pb-2 font-display text-[11px] font-bold uppercase tracking-widest text-mako">
           Midgar Mako Ledger
         </p>
@@ -507,49 +508,47 @@ export default function App() {
         </ul>
       </nav>
 
-      {/* Next PONR Gate Jump Card */}
-      {nextGate ? (
-        <div
-          className={`space-y-2 rounded-lg p-3.5 text-xs ${
-            nextGate.isPermanentPonr ? 'ff7-ponr-card' : 'ff7-gate-pending'
-          }`}
-        >
-          <p className="flex items-center gap-1.5 font-bold text-ink">
-            {nextGate.isPermanentPonr ? (
-              <AlertTriangle
-                className="h-4 w-4 shrink-0 text-rose-700 dark:text-rose-300"
-                aria-hidden="true"
-              />
-            ) : (
-              <ShieldAlert
-                className="h-4 w-4 shrink-0 text-amber-800 dark:text-amber-300"
-                aria-hidden="true"
-              />
-            )}
-            <span>Next PONR Gate</span>
-          </p>
-          <p className="leading-snug text-ink-secondary">
-            Stop #{String(nextGate.stepOrder).padStart(2, '0')}: {nextGate.title}
-          </p>
-          <button
-            type="button"
-            onClick={() =>
-              handleNavigate({ view: 'walkthrough', targetId: nextGate.stepId })
-            }
-            className="ff7-btn-danger w-full py-1.5 text-xs"
-          >
-            Jump ({nextGate.remaining} Remaining)
-          </button>
-        </div>
-      ) : (
-        <div className="ff7-gate-safe flex items-center gap-2 rounded-lg p-3.5 text-xs">
-          <CheckCircle2
-            className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300"
-            aria-hidden="true"
-          />
-          <span className="font-semibold text-ink">All 12 PONR Gates Cleared</span>
-        </div>
-      )}
+      {/* Next Cutoff Gate Jump Summary */}
+      <div className="border-t ff7-divider p-3.5 text-xs">
+        {nextGate ? (
+          <div className="space-y-2">
+            <p className="flex items-center gap-1.5 font-bold text-ink">
+              {nextGate.isPermanentPonr ? (
+                <AlertTriangle
+                  className="h-4 w-4 shrink-0 text-rose-700 dark:text-rose-300"
+                  aria-hidden="true"
+                />
+              ) : (
+                <ShieldAlert
+                  className="h-4 w-4 shrink-0 text-amber-800 dark:text-amber-300"
+                  aria-hidden="true"
+                />
+              )}
+              <span>Next Cutoff Gate</span>
+            </p>
+            <p className="leading-snug text-ink-secondary">
+              Stop #{String(nextGate.stepOrder).padStart(2, '0')}: {nextGate.title}
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                handleNavigate({ view: 'walkthrough', targetId: nextGate.stepId })
+              }
+              className="ff7-btn-danger w-full py-1.5 text-xs"
+            >
+              Jump ({nextGate.remaining} Remaining)
+            </button>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2 text-ink">
+            <CheckCircle2
+              className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300"
+              aria-hidden="true"
+            />
+            <span className="font-semibold">All 12 Cutoff Gates Cleared</span>
+          </div>
+        )}
+      </div>
     </div>
   );
 
@@ -602,7 +601,7 @@ export default function App() {
                 <span className="block font-display text-base font-bold text-white sm:text-lg">
                   FF VII · Midgar Mako
                 </span>
-                <span className="hidden font-mono text-[10px] uppercase tracking-wider text-emerald-300 sm:block">
+                <span className="hidden font-mono text-[11px] uppercase tracking-wider text-emerald-300 sm:block">
                   1997 Zero-Missable 100% Companion
                 </span>
               </div>
@@ -620,7 +619,7 @@ export default function App() {
             >
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
-              <kbd className="hidden rounded border border-blue-300/40 bg-slate-950/60 px-1 py-0.5 font-mono text-[10px] text-emerald-200 md:inline">
+              <kbd className="hidden rounded border border-blue-300/40 bg-slate-950/60 px-1 py-0.5 font-mono text-[11px] text-emerald-200 md:inline">
                 Ctrl K
               </kbd>
             </button>

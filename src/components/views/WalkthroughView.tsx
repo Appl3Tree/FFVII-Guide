@@ -28,6 +28,7 @@ import { useTargetHighlight } from '../../hooks/useTargetHighlight';
 import { useWakeLock } from '../../hooks/useWakeLock';
 import { getScrollBehavior } from '../../lib/scroll';
 import { registerExtraSearchDocuments } from '../../lib/search';
+import { resolveSpoilerText } from '../../lib/spoiler';
 import type {
   DiscEra,
   EnemyEncyclopediaEntry,
@@ -60,10 +61,16 @@ const CHARACTER_BY_ID = new Map(PARTY_CHARACTERS.map((c) => [c.id, c]));
 const ACHIEVEMENT_BY_ID = new Map(ACHIEVEMENTS.map((a) => [a.id, a]));
 
 const PRIORITY_CLASS: Record<'essential' | 'recommended' | 'optional', string> = {
-  essential: 'recovery-permanent-missable',
+  essential: 'ff7-materia-command',
   recommended: 'recovery-revisitable',
   optional: 'recovery-automatic',
 };
+
+const DISC_JUMP_GROUPS: readonly { disc: DiscEra; label: string }[] = [
+  { disc: 'disc-1', label: 'Disc 1 · Midgar to Forgotten Capital' },
+  { disc: 'disc-2', label: 'Disc 2 · Huge Materia & Midgar Raid' },
+  { disc: 'disc-3', label: 'Disc 3 · Northern Cave & Weapons' },
+];
 
 export function WalkthroughView({
   checked,
@@ -87,6 +94,7 @@ export function WalkthroughView({
   const [enemyError, setEnemyError] = useState(false);
   const enemyLoadInFlightRef = useRef(false);
   const mountedRef = useRef(true);
+  const jumpSelectRef = useRef<HTMLSelectElement>(null);
   const wakeLock = useWakeLock(focusMode);
 
   useEffect(() => {
@@ -228,8 +236,8 @@ export function WalkthroughView({
                 Disc 1–3 Chronological Walkthrough (26 Stops)
               </h1>
               <p className="text-xs text-blue-100">
-                Zero-missable route with inline shops, boss tactics, stop-by-stop dossiers &amp; 12
-                Permanent PONR Gates
+                Zero-missable route with inline shops, boss tactics, stop checklists &amp; 12
+                Permanent Cutoff Gates
               </p>
             </div>
           </div>
@@ -328,39 +336,61 @@ export function WalkthroughView({
             </div>
           </div>
 
-          {/* Compact 26-Stop Jump Strip */}
-          <div className="ff7-panel-muted p-2.5">
-            <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-ink-muted">
-              <span>Quick Stop Jump Strip (crimson border = Permanent PONR Gate)</span>
-              <span>Click any # to jump</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {WALKTHROUGH_STEPS.map((step) => {
-                const done = checked[step.checkId] === true;
-                const hasPonr = Boolean(step.gate?.isPermanentPonr);
-                const gateSafe = step.gate
-                  ? evaluateGate(step.gate, checked, playstyle).isSafe
-                  : true;
-                return (
-                  <button
-                    key={step.id}
-                    type="button"
-                    onClick={() => handleJumpStripClick(step)}
-                    title={`Stop #${String(step.order).padStart(2, '0')}: ${step.title}`}
-                    className={`rounded border px-2 py-1 font-mono text-[11px] font-bold transition-colors ${
-                      done
-                        ? 'border-emerald-700 bg-emerald-700 text-white dark:border-emerald-400 dark:bg-emerald-400 dark:text-slate-950'
-                        : hasPonr && !gateSafe
-                          ? 'border-[#be123c] bg-[#be123c] text-white hover:bg-[#9f1239]'
-                          : 'ff7-panel text-ink hover:border-emerald-500'
-                    }`}
-                  >
-                    #{String(step.order).padStart(2, '0')}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          {/* Compact Stop Jump Selector */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const selectedId = jumpSelectRef.current?.value;
+              const target = WALKTHROUGH_STEPS.find((s) => s.id === selectedId);
+              if (target) handleJumpStripClick(target);
+            }}
+            className="ff7-panel-muted flex flex-wrap items-center gap-2 p-2.5"
+          >
+            <label
+              htmlFor="walkthrough-stop-jump"
+              className="text-xs font-semibold text-ink-secondary"
+            >
+              Jump to Stop
+            </label>
+            <select
+              id="walkthrough-stop-jump"
+              ref={jumpSelectRef}
+              defaultValue={activeUncheckedStep?.id ?? WALKTHROUGH_STEPS[0]?.id}
+              className="ff7-select min-w-[220px] flex-1 py-1.5 text-xs"
+            >
+              {DISC_JUMP_GROUPS.map((group) => (
+                <optgroup key={group.disc} label={group.label}>
+                  {WALKTHROUGH_STEPS.filter((s) => s.disc === group.disc).map((step) => {
+                    const done = checked[step.checkId] === true;
+                    const gateSafe = step.gate
+                      ? evaluateGate(step.gate, checked, playstyle).isSafe
+                      : true;
+                    const statusSuffix = done
+                      ? ' — Done'
+                      : step.gate?.isPermanentPonr && !gateSafe
+                        ? ' — Cutoff Pending'
+                        : '';
+                    const safeTitle = resolveSpoilerText(
+                      step.title,
+                      step.spoilerTitle,
+                      spoilerSafe,
+                      false,
+                    );
+                    return (
+                      <option key={step.id} value={step.id}>
+                        #{String(step.order).padStart(2, '0')} · {safeTitle}
+                        {statusSuffix}
+                      </option>
+                    );
+                  })}
+                </optgroup>
+              ))}
+            </select>
+            <button type="submit" className="ff7-btn-secondary py-1.5 text-xs">
+              <span>Go to Stop</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </form>
         </div>
       </section>
 
@@ -452,7 +482,7 @@ export function WalkthroughView({
                   }
                   disabledReason={
                     gateEval && !gateEval.isSafe
-                      ? `Blocked by Permanent PONR Gate below (${gateEval.remainingIds.length} required ${gateEval.remainingIds.length === 1 ? 'check' : 'checks'} remaining).`
+                      ? `Blocked by Permanent Cutoff Gate below (${gateEval.remainingIds.length} required ${gateEval.remainingIds.length === 1 ? 'check' : 'checks'} remaining).`
                       : undefined
                   }
                   onToggle={() => handleToggleStepComplete(step)}
@@ -749,7 +779,7 @@ export function WalkthroughView({
                               aria-hidden="true"
                             />
                             <span className="font-semibold">
-                              Could not load area enemy dossiers. Check your connection and retry.
+                              Could not load area enemy details. Check your connection and retry.
                             </span>
                           </div>
                           <button
@@ -766,7 +796,7 @@ export function WalkthroughView({
                           role="status"
                           className="py-4 text-center text-xs text-ink-secondary"
                         >
-                          Loading verified area enemy dossiers...
+                          Loading area enemy details...
                         </p>
                       ) : (
                         <div className="grid gap-2.5 md:grid-cols-2">
@@ -911,7 +941,7 @@ export function WalkthroughView({
                       <span className="flex items-center gap-2">
                         <Sparkles className="h-4 w-4 text-mako" aria-hidden="true" />
                         <span>
-                          Stop Materia Dossier ({linkedMateria.length} linked at this stop)
+                          Stop Materia ({linkedMateria.length} linked at this stop)
                         </span>
                       </span>
                       <ChevronDown
@@ -990,7 +1020,7 @@ export function WalkthroughView({
                       <span className="flex items-center gap-2">
                         <Zap className="h-4 w-4 text-mako" aria-hidden="true" />
                         <span>
-                          Stop Enemy Skill Dossier ({linkedEskills.length} learnable here)
+                          Stop Enemy Skills ({linkedEskills.length} learnable here)
                         </span>
                       </span>
                       <ChevronDown
@@ -1061,7 +1091,7 @@ export function WalkthroughView({
                       <span className="flex items-center gap-2">
                         <Users className="h-4 w-4 text-mako" aria-hidden="true" />
                         <span>
-                          Stop Party &amp; Ultimate Weapon Dossier ({linkedHeroes.length} hero{' '}
+                          Stop Party &amp; Ultimate Weapons ({linkedHeroes.length} hero{' '}
                           {linkedHeroes.length === 1 ? 'spotlight' : 'spotlights'})
                         </span>
                       </span>

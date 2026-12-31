@@ -895,7 +895,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "ap": 0,
     "gil": 0,
     "recovery": "automatic",
-    "missableNote": "FINAL MIDGAR RAID PONR: Confirm Missing Score (w/ Barret!), HP Shout (64F), W-Item (Sector 8 south tunnel), Mystile, Aegis Armlet, Behemoth Horn, Grow Lance, Pile Banger, Master Fist, Max Ray, and Starlight Phone before fighting Hojo!",
+    "missableNote": "FINAL MIDGAR RAID CUTOFF: Confirm Missing Score (w/ Barret!), HP Shout (64F), W-Item (Sector 8 south tunnel), Mystile, Aegis Armlet, Behemoth Horn, Grow Lance, Pile Banger, Master Fist, Max Ray, and Starlight Phone before fighting Hojo!",
     "tactics": "Phase 1 of 3 back-to-back fights. Equip Ribbons across the party! Ignore his Bad Rap Sample and Poodler Sample capsules and burn straight through Hojo’s 13,000 HP."
   },
   {

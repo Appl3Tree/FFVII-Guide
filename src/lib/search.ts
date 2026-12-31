@@ -173,8 +173,8 @@ function buildCoreDocuments(): SearchDocument[] {
       view: 'walkthrough',
       title: `Stop ${step.order}: ${sanitizeSafeText(step.title)}`,
       ...(step.spoilerTitle ? { spoilerTitle: `Stop ${step.order}: ${step.spoilerTitle}` } : {}),
-      subtitle: `${sanitizeSafeText(step.location)} · ${step.recommendedLevel}${step.gate ? ' · PERMANENT PONR' : ''}`,
-      badge: step.gate ? 'PONR' : step.disc.replace('-', ' ').toUpperCase(),
+      subtitle: `${sanitizeSafeText(step.location)} · ${step.recommendedLevel}${step.gate ? ' · Permanent Cutoff' : ''}`,
+      badge: step.gate ? 'Cutoff' : step.disc.replace('-', ' ').toUpperCase(),
       targetId: step.id,
       keywords: sanitizeSafeText(
         [
@@ -182,7 +182,7 @@ function buildCoreDocuments(): SearchDocument[] {
           step.chapter,
           step.location,
           step.summary,
-          step.gate ? `${step.gate.title} ${step.gate.warning}` : '',
+          step.gate ? `ponr point of no return cutoff ${step.gate.title} ${step.gate.warning}` : '',
           ...safeBossNames,
           ...step.pickups.map((p) => p.label),
           ...(step.inlineShops ?? []).map((s) => s.town),
@@ -426,11 +426,11 @@ function buildCoreDocuments(): SearchDocument[] {
       view: 'sidequests',
       title: `Huge Materia #${hm.order}: ${hm.name}`,
       subtitle: `${hm.location} · ${hm.timerOrCode}`,
-      badge: 'PONR',
+      badge: 'Cutoff',
       targetId: hm.id,
       subTab: 'huge-materia',
       keywords: sanitizeSafeText(
-        `huge materia ${hm.name} ${hm.location} ${hm.timerOrCode} ${hm.missableStealsOrLoot} ${hm.passReward} ${hm.blueHugeRule} bahamut zero`,
+        `huge materia ponr cutoff ${hm.name} ${hm.location} ${hm.timerOrCode} ${hm.missableStealsOrLoot} ${hm.passReward} ${hm.blueHugeRule} bahamut zero`,
       ),
     });
   }
