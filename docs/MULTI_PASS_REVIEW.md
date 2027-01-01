@@ -90,3 +90,21 @@
 | **F-21** | **P3** | `Bottomswell` suggested `Choco/Mog` summon spell deals Wind damage (`walkthrough.ts`). | Clarified pairing `Elemental + Choco/Mog` in a Long-Range weapon deals 2× Wind damage, whereas the summon spell itself is Non-Elemental in English releases (`40% Stop`). | **Fixed** |
 | **F-22** | **P3** | Overflow banner warned against "mastering `Underwater`" (`MateriaAndEnemySkillsView.tsx`). | Clarified `Underwater` comes pre-MASTERED at `0 AP`, never spawns a duplicate, and is deleted first if another Materia is mastered at `200/200` while unequipped. | **Fixed** |
 | **F-23** | **P3** | `Venus Gospel` NPC described as watching the rocket after launch (`walkthrough.ts`, `partyAndDate.ts`). | Clarified he stands outside the Rocket Town Item Shop gazing toward the empty launchpad after Shinra No. 26 launches. | **Fixed** |
+
+---
+
+## T3-07 — Independent Review & Security Audit (Combat & Mechanics Reference + 26-Stop Audit)
+
+Independent `reviewer` (`FF7DeepReview`) and `security-reviewer` (`FF7SecReview`) passes executed on all new and modified files:
+
+- **Security Audit (`FF7SecReview`):** **0 findings** (0 Critical, 0 High, 0 Medium, 0 Low). Verified zero XSS/DOM sinks, strict `style-src 'self'` CSP compliance (`0` inline `style=`), read-only mechanics module with zero `localStorage` / Firestore writes (`309` canonical IDs & `firestore.rules` untouched), and verified `dist/index.html` excludes `CombatMechanicsView` and `combat-mechanics` from cold load.
+- **Specialist Factual, Code & UX Review (`FF7DeepReview`) — all 5 findings + cross-file `Catastrophe` alignment remediated:**
+
+| ID | Sev | Finding | Resolution | Status |
+| --- | --- | --- | --- | --- |
+| **T307-1** | **P1** | `rule-row` in `combatMechanics.ts` stated `Deathblow`, `Morph`, `Slash-All`, `4x-Cut`, and `Flash` lose 50% Back Row damage. | Corrected to state `Attack`, `2x-Cut`, `Mug`, and `Added Cut` lose 50% Back Row damage, whereas `Deathblow`, `Morph`, `Slash-All`, and `4x-Cut` deal full 100% regardless of row (and with `Flash`/`Steal` only need Long Range for out-of-reach targets). | **Fixed** |
+| **T307-2** | **P1** | "Open Gelnika Sidequest Table" passed `subTab: 'battle-gelnika'`, falling back to Gold Chocobo instead of Flyers/Gelnika. | Updated `CombatMechanicsView.tsx` to `subTab: 'flyers-gelnika'`, verified in Chromium landing directly on `#gelnika-sources`. | **Fixed** |
+| **T307-3** | **P2** | Sector 5 church rafters barrel text said `"upper-right, and lower-right"`. | Updated `walkthrough.ts` Step 3 to `"leftmost, top (back), and rightmost barrels"`. | **Fixed** |
+| **T307-4** | **P2** | Status Effects filter buttons lacked `aria-pressed`. | Added `aria-pressed={statusFilter === key}` in `CombatMechanicsView.tsx` + SSR assertion in `tests/combatMechanicsView.test.tsx`. | **Fixed** |
+| **T307-5** | **P3** | Doubled quotes on `billyQuote` and duplicate `Avoid: AVOID` / `Watch out: CRITICAL WARNING` prefixes; added `combat-mechanics` & `CombatMechanicsView` to `audit-data.mjs` built-entry check. | Cleaned quotes/prefixes in `combatMechanics.ts`, added SSR guards in `tests/combatMechanicsView.test.tsx`, and extended `forbiddenChunk` in `scripts/audit-data.mjs`. | **Fixed** |
+| **T307-6** | **P2** | `item-limit-catastrophe` in `itemsEncyclopedia.ts` still marked `permanent-missable` vs. `partyAndDate.ts` / `walkthrough.ts` `revisitable`. | Aligned `itemsEncyclopedia.ts` (`recovery: 'revisitable'`, awarded even if train crashed), `itemsMeta.ts` (`missableCount: 68`), and `combatMechanics.ts` (`manualNote`). | **Fixed** |

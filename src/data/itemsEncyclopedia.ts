@@ -1312,7 +1312,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Vincent · Gun",
     "stats": "ATK +99 · Hit 115% · MAG +34 · 8 linked (4 pairs) · No AP growth",
     "cost": "Not sold (Lucrecia’s Cave)",
-    "effect": "Vincent’s long-range ultimate weapon. Power = [Base Power × (10 + Enemies Vincent Has Defeated / 128)] / 16. With enough kills, a damage glitch can defeat any boss in one hit. Hero Drinks or Berserk lower the number of kills needed. Gives no AP.",
+    "effect": "Vincent’s long-range ultimate weapon. Power = [Base Power × (10 + Enemies Vincent Has Defeated / 128)] / 16. With enough kills, a damage-overflow glitch can defeat almost any boss in one hit (except Ruby Weapon, whose 480 Defense is too high to overflow). Hero Drinks or Berserk lower the number of kills needed. Gives no AP.",
     "sources": "Lucrecia’s Crystal Cave second visit (Submarine or Green/Black/Gold Chocobo; view scene, fight ~10 battles, return).",
     "recovery": "revisitable",
     "checkId": "uwpn-death-penalty"
@@ -2145,9 +2145,9 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "name": "Ribbon",
     "category": "accessory",
     "subCategory": "Accessory",
-    "stats": "Blocks All Status Ailments (except Death)",
+    "stats": "Blocks 14 Status Ailments (not Death/Slow/Stop)",
     "cost": "Not sold (Chest / Battle Sq / Morph)",
-    "effect": "Essential endgame accessory preventing Sleep, Poison, Sadness, Fury, Confuse, Silence, Frog, Mini, Slow-numb, Petrify, Berserk, Paralyze, and Darkness (does NOT block Instant Death—use Safety Bit or Added Effect=Destruct for Death).",
+    "effect": "Essential endgame accessory blocking 14 status ailments: Sleep, Poison, Sadness, Fury, Confuse, Silence, Frog, Small, Slow-numb, Petrify, Death-sentence, Berserk, Paralyze, and Darkness. Does NOT block Instant Death, Slow, or Stop (use Safety Bit or Added Effect + Destruct/Odin for Instant Death).",
     "sources": "Temple of the Ancients chest (missable), Gaea’s Cliff secret room (missable), Battle Square (10 Special Battle wins), and UNLIMITED Morph from Master Tonberry in Northern Cave!",
     "recovery": "revisitable",
     "enemyIds": [
@@ -2609,12 +2609,12 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "Inflicts Petrify + Damage",
     "cost": "Not sold (Steal Bug!)",
     "effect": "Deals physical damage and inflicts Petrify on one enemy.",
-    "sources": "Steal (Slot 3, 12.7%) from Bagrisk on Cosmo Area World Map while stealer is below Lv.75 (and NEVER wearing Sneak Glove!).",
+    "sources": "Steal (Slot 3, 12.7%) from Bagrisk on Cosmo Area World Map well below Lv. 75 (0% from Lv. 78 onward or at any level with Sneak Glove!).",
     "enemyIds": [
       "enemy-bagrisk"
     ],
     "recovery": "permanent-missable",
-    "cutoffNote": "INFAMOUS STEAL-LEVEL BUG: At high levels (Lv.75+) or with Sneak Glove, Bagrisk’s Slot 1/2 Soft succeeds 100% and Slot 3 Vagyrisk Claw becomes mathematically 0% unstealable!"
+    "cutoffNote": "STEAL-LEVEL BUG: From Lv. 78 onward (or at any level with Sneak Glove), Bagrisk’s Slot 1 Soft succeeds 100% and Slot 3 Vagyrisk Claw drops to 0%."
   },
   {
     "id": "item-ghost-hand",
@@ -3838,7 +3838,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Chocobo Nut",
     "stats": "Standard Breeding Nut (Tier 2)",
     "cost": "2,000 Gil",
-    "effect": "Shop-bought breeding nut for yellow Chocobos (cannot produce colored River/Mountain/Black/Gold Chocobos—use Carob & Zeio Nuts instead).",
+    "effect": "Shop-bought breeding nut: cannot hatch River, Mountain, or Gold Chocobos (use Carob and Zeio Nuts), though mating Blue + Green with Porov gives a 25% Black chance.",
     "sources": "Sold at the Chocobo Sage’s House (Disc 2–3).",
     "recovery": "revisitable"
   },
@@ -3997,9 +3997,8 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "Teaches Barret Lv.4 Limit Break",
     "cost": "Free (North Corel Gift)",
     "effect": "Teaches Barret his 10-hit non-elemental Lv.4 Limit Break once all 6 prior Limits are learned.",
-    "sources": "Speak to the woman inside the westernmost hut in North Corel AFTER stopping the Disc 2 Corel Coal Train (Huge Materia #1).",
-    "recovery": "permanent-missable",
-    "cutoffNote": "PERMANENTLY MISSABLE! Failing to stop the Disc 2 Corel Coal Train destroys North Corel’s reward and permanently locks Catastrophe!",
+    "sources": "Speak to the woman inside the westernmost hut in North Corel after the Disc 2 Corel Coal Train sequence (awarded even if the train crashed).",
+    "recovery": "revisitable",
     "checkId": "limit-catastrophe"
   },
   {

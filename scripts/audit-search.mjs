@@ -68,7 +68,7 @@ assert.ok(
   `Expected >= 400 cold-load search docs, got ${coldSearch.SEARCH_DOCUMENTS.length}`,
 );
 
-// 1. ALL 10 SearchDocument kinds populated & zero duplicate IDs
+// 1. ALL 11 SearchDocument kinds populated & zero duplicate IDs
 const kinds = new Set(SEARCH_DOCUMENTS.map((d) => d.kind));
 assert.deepEqual(
   [...kinds].sort(),
@@ -80,11 +80,12 @@ assert.deepEqual(
     'item',
     'limit',
     'materia',
+    'mechanics',
     'shop',
     'sidequest',
     'walkthrough',
   ],
-  'SEARCH_DOCUMENTS must span ALL 10 SearchDocument kinds',
+  'SEARCH_DOCUMENTS must span ALL 11 SearchDocument kinds',
 );
 
 const seenIds = new Set();
@@ -259,6 +260,17 @@ const PLAYER_QUERIES = [
   ['Apocalypse', 'item-apocalypse'],
   ['Iron Bangle', 'item-iron-bangle'],
   ['Gaia Guardian', 'ach-gaias-guardian'],
+  ['Sadness', 'mood-sadness'],
+  ['Fury', 'mood-fury'],
+  ['All Lucky 7s', 'rule-lucky-7s'],
+  ['Magic Defense bug', 'rule-mdef-bug'],
+  ['Hero Drink stacking', 'rule-hero-drink'],
+  ['Ribbon', 'ribbon-protection'],
+  ['Added Effect', 'added-effect-combos'],
+  ['W-Item duplication', 'w-item-duplication'],
+  ['Sylkis Greens', 'chocobo-greens-table'],
+  ['Teioh', 'chocobo-racing-teioh'],
+  ['God’s Hand Deathblow', 'rule-crit-deathblow'],
 ];
 
 for (const [query, expectedTargetId] of PLAYER_QUERIES) {

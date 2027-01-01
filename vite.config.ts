@@ -45,7 +45,8 @@ export default defineConfig(({ command, mode }) => {
             (dep) =>
               !dep.includes('firebase') &&
               !dep.includes('encyclopedia-enemies') &&
-              !dep.includes('encyclopedia-items'),
+              !dep.includes('encyclopedia-items') &&
+              !dep.includes('combat-mechanics'),
           );
         },
       },
@@ -71,6 +72,9 @@ export default defineConfig(({ command, mode }) => {
             }
             if (normalized.includes('/src/data/itemsEncyclopedia.ts')) {
               return 'encyclopedia-items';
+            }
+            if (normalized.includes('/src/data/combatMechanics.ts')) {
+              return 'combat-mechanics';
             }
           },
         },

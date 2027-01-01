@@ -157,8 +157,8 @@ export function ChocoboBreedingTreeSchematic({
           </text>
 
           <rect x="18" y="268" width="206" height="30" rx="6" strokeWidth="1.2" className="svg-bg-inner" />
-          <text x="121" y="287" textAnchor="middle" fontSize="10.5" className="font-mono font-bold fill-[#065f46] dark:fill-[#6ee7b7]">
-            + Carob Nut (×2) · Step 2
+          <text x="121" y="287" textAnchor="middle" fontSize="10" className="font-mono font-bold fill-[#065f46] dark:fill-[#6ee7b7]">
+            + Carob ×2 · ≥4 Wins (Step 3)
           </text>
         </g>
 
@@ -213,7 +213,7 @@ export function ChocoboBreedingTreeSchematic({
 
           <rect x="254" y="268" width="210" height="30" rx="6" strokeWidth="1.2" className="svg-bg-inner" />
           <text x="359" y="287" textAnchor="middle" fontSize="10.5" className="font-mono font-bold fill-[#065f46] dark:fill-[#6ee7b7]">
-            + Carob Nut · Win ≥4 Races
+            + Carob Nut · Win ≥9 Races
           </text>
         </g>
 

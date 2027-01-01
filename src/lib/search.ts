@@ -4,6 +4,7 @@ import {
   EDITION_DELTAS,
   LEGACY_STEAM_2013_ACHIEVEMENTS,
 } from '../data/achievementsAndEditions';
+import { COMBAT_MECHANICS_SEARCH_SUMMARIES } from '../data/combatMechanicsMeta';
 import {
   ENEMY_SKILL_COPIES,
   ENEMY_SKILLS,
@@ -616,6 +617,21 @@ function buildCoreDocuments(): SearchDocument[] {
     });
   }
 
+  // 11. Plain-English Combat, Status & Chocobo Mechanics Reference (lightweight combatMechanicsMeta.ts)
+  for (const mech of COMBAT_MECHANICS_SEARCH_SUMMARIES) {
+    docs.push({
+      id: `search-${mech.id}`,
+      kind: 'mechanics',
+      title: sanitizeSafeText(mech.title),
+      subtitle: sanitizeSafeText(mech.subtitle),
+      keywords: sanitizeSafeText(mech.keywords),
+      view: 'mechanics',
+      subTab: mech.subTab,
+      targetId: mech.targetId,
+      badge: mech.badge,
+    });
+  }
+
   return docs;
 }
 
@@ -652,6 +668,10 @@ export function registerExtraSearchDocuments(
   }
 }
 
+function normalizeQuotes(text: string): string {
+  return text.replace(/[\u2018\u2019]/g, "'");
+}
+
 function materializeDoc(doc: SearchDocument, spoilerSafe: boolean): SearchDocument {
   if (spoilerSafe) {
     if (!doc.spoilerTitle) return doc;
@@ -670,7 +690,7 @@ export function searchDocuments(
   spoilerSafe: boolean,
   limit = 24,
 ): SearchDocument[] {
-  const trimmed = query.trim().toLowerCase();
+  const trimmed = normalizeQuotes(query.trim()).toLowerCase();
   if (!trimmed) {
     const curated: SearchDocument[] = [];
     for (const id of QUICK_JUMP_IDS) {
@@ -686,13 +706,13 @@ export function searchDocuments(
 
   const scanPool = (pool: readonly SearchDocument[]) => {
     for (const doc of pool) {
-      const title = (
-        !spoilerSafe && doc.spoilerTitle ? doc.spoilerTitle : doc.title
+      const title = normalizeQuotes(
+        !spoilerSafe && doc.spoilerTitle ? doc.spoilerTitle : doc.title,
       ).toLowerCase();
-      const subtitle = doc.subtitle.toLowerCase();
-      const keywords = doc.keywords.toLowerCase();
+      const subtitle = normalizeQuotes(doc.subtitle).toLowerCase();
+      const keywords = normalizeQuotes(doc.keywords).toLowerCase();
       const spoilerKw = !spoilerSafe
-        ? (SPOILER_KEYWORDS_BY_DOC_ID[doc.id] ?? '').toLowerCase()
+        ? normalizeQuotes(SPOILER_KEYWORDS_BY_DOC_ID[doc.id] ?? '').toLowerCase()
         : '';
       const haystack = `${title} ${subtitle} ${keywords} ${spoilerKw}`;
 

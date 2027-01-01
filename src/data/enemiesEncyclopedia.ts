@@ -2404,7 +2404,7 @@ export const ENEMIES_ENCYCLOPEDIA: readonly EnemyEncyclopediaEntry[] = [
     "morph": "Remedy",
     "drop": "Soft (12.7%)",
     "recovery": "permanent-missable",
-    "missableNote": "INFAMOUS STEAL-LEVEL BUG (Vagyrisk Claw): Steal Vagyrisk Claw (Slot 3, 12.7%) from Bagrisk in Cosmo Area BEFORE your stealer exceeds Lv.75 (0% above Lv.77; NEVER wear Sneak Glove, which forces Slot 1/2 Soft to succeed 100%!).",
+    "missableNote": "STEAL-LEVEL BUG (Vagyrisk Claw): Steal Vagyrisk Claw (Slot 3, 12.7%) from Bagrisk in Cosmo Area well below Lv. 75 — drops to 0% from Lv. 78 onward or at any level with Sneak Glove.",
     "tactics": "Known in early guides as \"Vagyrisk\". Encountered on the Cosmo Canyon World Map. Steal Vagyrisk Claw on Disc 1 while low-level without Sneak Glove; bring Soft/Jem Ring against Stone Strike."
   },
   {

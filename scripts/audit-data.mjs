@@ -45,6 +45,8 @@ const [
   itemsMetaMod,
   enemiesEncMod,
   itemsEncMod,
+  mechMod,
+  mechMetaMod,
 ] = await Promise.all([
   loadTsModule('src/data/materiaAndEnemySkills.ts'),
   loadTsModule('src/data/partyAndDate.ts'),
@@ -56,6 +58,8 @@ const [
   loadTsModule('src/data/itemsMeta.ts'),
   loadTsModule('src/data/enemiesEncyclopedia.ts'),
   loadTsModule('src/data/itemsEncyclopedia.ts'),
+  loadTsModule('src/data/combatMechanics.ts'),
+  loadTsModule('src/data/combatMechanicsMeta.ts'),
 ]);
 
 const {
@@ -115,12 +119,22 @@ for (const relFile of [
     !/^\s*import\s+(?!type\b)[\s\S]*?from\s+['"][^'"]*itemsEncyclopedia(?:\.ts)?['"]/m.test(src),
     `Cold-load violation: ${relFile} statically imports itemsEncyclopedia.ts!`,
   );
+  assert.ok(
+    !/^\s*import\s+(?!type\b)[\s\S]*?from\s+['"][^'"]*combatMechanics(?:\.ts)?['"]/m.test(src),
+    `Cold-load violation: ${relFile} statically imports combatMechanics.ts!`,
+  );
+  assert.ok(
+    !/^\s*import\s+(?!type\b)[\s\S]*?from\s+['"][^'"]*CombatMechanicsView(?:\.tsx)?['"]/m.test(src),
+    `Cold-load violation: ${relFile} statically imports CombatMechanicsView.tsx!`,
+  );
 }
 
-// 0b. Pure Leaf Chunk Hygiene: heavy encyclopedias MUST have ZERO runtime imports (type-only allowed)!
+// 0b. Pure Leaf Chunk Hygiene: heavy encyclopedias & mechanics reference MUST have ZERO runtime imports!
 for (const relFile of [
   'src/data/enemiesEncyclopedia.ts',
   'src/data/itemsEncyclopedia.ts',
+  'src/data/combatMechanics.ts',
+  'src/data/combatMechanicsMeta.ts',
 ]) {
   const src = fs.readFileSync(path.join(root, relFile), 'utf8');
   assert.ok(
@@ -406,6 +420,10 @@ if (fs.existsSync(distHtmlPath)) {
     'Cold-load violation: dist/index.html references encyclopedia-items chunk!',
   );
   assert.ok(
+    !/combat-mechanics/i.test(html),
+    'Cold-load violation: dist/index.html references combat-mechanics chunk!',
+  );
+  assert.ok(
     !/latin-ext/i.test(html),
     'Cold-load violation: dist/index.html preloads latin-ext font!',
   );
@@ -428,7 +446,13 @@ if (fs.existsSync(distHtmlPath)) {
       `Built entry script referenced by dist/index.html not found: ${entryPath}`,
     );
     const entryCode = fs.readFileSync(entryPath, 'utf8');
-    for (const forbiddenChunk of ['firebase', 'encyclopedia-items', 'encyclopedia-enemies']) {
+    for (const forbiddenChunk of [
+      'firebase',
+      'encyclopedia-items',
+      'encyclopedia-enemies',
+      'combat-mechanics',
+      'CombatMechanicsView',
+    ]) {
       const staticImportRe = new RegExp(
         `\\bimport\\s*(?:(?:\\{[^}]*\\}|\\*\\s+as\\s+[\\w$]+|[\\w$]+(?:\\s*,\\s*(?:\\{[^}]*\\}|\\*\\s+as\\s+[\\w$]+))?)\\s*from\\s*)?['"][^'"]*${forbiddenChunk}[^'"]*['"]`,
         'i',
@@ -441,6 +465,32 @@ if (fs.existsSync(distHtmlPath)) {
   }
 }
 
+// 8. Combat & Mechanics Reference Parity & Glued-String Guard (309 Canonical IDs untouched)
+const {
+  COMBAT_MECHANICS_ANCHOR_IDS,
+  WEAPON_RANGE_ROWS,
+  LIMIT_UNLOCK_TABLE,
+  ADDED_EFFECT_COMBOS,
+  GELNIKA_ROOM_SPAWNS,
+  CHOCOBO_GREENS_TABLE,
+} = mechMod;
+const { COMBAT_MECHANICS_SEARCH_SUMMARIES } = mechMetaMod;
+
+assert.equal(WEAPON_RANGE_ROWS.length, 9, 'Expected 9 heroes in WEAPON_RANGE_ROWS');
+assert.equal(LIMIT_UNLOCK_TABLE.length, 9, 'Expected 9 heroes in LIMIT_UNLOCK_TABLE');
+assert.equal(ADDED_EFFECT_COMBOS.length, 10, 'Expected 10 Added Effect combos');
+assert.equal(GELNIKA_ROOM_SPAWNS.length, 4, 'Expected 4 Sunken Gelnika rooms');
+assert.equal(CHOCOBO_GREENS_TABLE.length, 8, 'Expected 8 Chocobo Greens');
+assert.deepEqual(
+  [...new Set(COMBAT_MECHANICS_SEARCH_SUMMARIES.map((m) => m.targetId))].sort(),
+  [...COMBAT_MECHANICS_ANCHOR_IDS].sort(),
+  'combatMechanicsMeta targetIds must match COMBAT_MECHANICS_ANCHOR_IDS 1:1',
+);
+for (const meta of COMBAT_MECHANICS_SEARCH_SUMMARIES) {
+  checkGlued(`mechanicsMeta ${meta.id}.title`, meta.title);
+  checkGlued(`mechanicsMeta ${meta.id}.subtitle`, meta.subtitle);
+}
+
 console.log(
-  `[audit:data] PASS — 83 Materia, 24 E.Skills, 9 Heroes, 55 Limits, 9 Ultimates, 27 Date choices, 32 Modern Trophies (1,000G), 36 Legacy Steam, 6 Flyers, 4 Huge Materia, 23 Shops, ${ENEMIES_ENCYCLOPEDIA.length} Enemies (${uniqueWalkthroughEnemyIds.size} linked across 26 Stops), ${ITEMS_ENCYCLOPEDIA.length} Items (${totalItemEnemyLinks} enemy links), 26 Stops, 309 Canonical IDs, 0 glued strings, 0 inline styles.`,
+  `[audit:data] PASS — 83 Materia, 24 E.Skills, 9 Heroes, 55 Limits, 9 Ultimates, 27 Date choices, 32 Modern Trophies (1,000G), 36 Legacy Steam, 6 Flyers, 4 Huge Materia, 23 Shops, ${ENEMIES_ENCYCLOPEDIA.length} Enemies (${uniqueWalkthroughEnemyIds.size} linked across 26 Stops), ${ITEMS_ENCYCLOPEDIA.length} Items (${totalItemEnemyLinks} enemy links), 26 Stops, 309 Canonical IDs, plus lazy Combat & Mechanics Reference (${COMBAT_MECHANICS_ANCHOR_IDS.length} anchors), 0 glued strings, 0 inline styles.`,
 );

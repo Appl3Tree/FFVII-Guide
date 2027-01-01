@@ -48,3 +48,20 @@ All 8 sequential pre-release verification commands (`typecheck`, `lint`, `test`,
 - **Keyboard & Screen Reader Semantics:** `<svg role="group">` + `aria-pressed` across interactive schematics; `useId()` gradient namespacing on `MeteorBusterCrest`; roving `ArrowLeft`/`ArrowRight`/`Home`/`End` + `role="tabpanel"` / `aria-labelledby` across all tablists and Hub playstyle `radiogroup`; `SyncConflictModal` `role="alert"` error banner, offline sign-out escape hatch, and focus restoration; `useModalDialog` modal-to-modal return-focus preservation; `lg:scroll-mt-24` sticky-header clearance across tablet/mobile viewports.
 - **Security & Privacy:** Strict CSP (`style-src 'self'` in production, `0` inline `style=` / `.style.`, path-scoped Google/Firebase directives), `AuthModal` credential clearing, synchronous `expectedUid` guard on backup restore/reset, computed `['__proto__']: true` in `FORBIDDEN_KEYS`, and per-UID cache cleanup on sign-out. The storage regression test checks that a signed-in tab does not adopt an empty save on either a deletion notification or an earlier update delivered after the cache has been deleted; real updates and guest clears still apply. CI runs `npm audit` before `npm ci` and verifies cold-load isolation after the build.
 - **Spoiler-Safe Default (`spoilerSafe = true`):** `0` leaks across Aeris's fate, Cloud/Zack Nibelheim twist, Cait Sith/Reeve identity, and `Jenova·SYNTHESIS` / `Bizarro·Sephiroth` / `Safer·Sephiroth` (`Super Nova` / `Pale Horse`).
+
+---
+
+## 4. T3-07 Combat & Mechanics Reference & Final Verification (2027-01-01)
+
+- **Automated Gates (all green after final edit):**
+  - `npm run typecheck` (`tsc -b`) — PASS
+  - `npm run lint` (`eslint .`) — PASS
+  - `npm test` (`vitest run`) — **6 test files, 26/26 tests PASSED** (including `tests/combatMechanics.test.ts` and SSR `tests/combatMechanicsView.test.tsx`)
+  - `npm run build` — PASS (`CombatMechanicsView` `36.58 kB` / `7.00 kB` gzip and pure-leaf `combat-mechanics` `46.19 kB` / `16.30 kB` gzip lazy-split out of cold load + `dist/404.html`)
+  - `npm run audit:data` — PASS (`309` canonical IDs untouched, `342` Items / `68` missable, `277` Enemies, `30` Combat & Mechanics anchors, built-entry cold-load guard for `combat-mechanics` & `CombatMechanicsView`, `0` glued strings, `0` inline styles)
+  - `npm run audit:missables` — PASS (all 12 PONR gates, 0 paradoxes, all 18 critical missables guarded)
+  - `npm run audit:search` — PASS (`474` core + lazy search docs across all 11 kinds, 0 spoiler leaks across 10 protected terms, 57 player queries recalled)
+  - `node ff-guides-orchestration/scripts/audit-player-voice.mjs FFVII-Guide --check` — **`0 copy candidates`**
+- **Real Managed-Chromium 4-Viewport QA (`vite preview`):**
+  - Verified `1440×900`, `1024×768`, `768×1024`, and `390×844` across Lifestream Hub, Walkthrough, Sidequests (`ChocoboBreedingTreeSchematic` SVG + Gelnika jump), and all 5 Combat & Mechanics sub-tabs in Dark & Light themes: **`0` console errors, `0` page errors, `0` failed local requests, `0px` horizontal overflow (28/28 viewport × view checks)**.
+  - Verified cold-load exclusion (`CombatMechanicsView` & `combat-mechanics` absent on Hub load, fetched lazily on navigation), Status Effects filters (`14` Ribbon-blocked / `5` unblocked / `10` buffs + `aria-pressed` + search), `"Open Gelnika Sidequest Table"` cross-view jump landing directly on `#gelnika-sources`, and `Ctrl+K` Command Palette (`Safer·Sephiroth` 0 hits in Spoiler-Safe mode, `Teioh` jumping straight to `#chocobo-racing-teioh`).

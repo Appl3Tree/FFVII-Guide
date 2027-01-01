@@ -25,7 +25,7 @@ export const CHOCOBO_BREED_STEPS: readonly ChocoboBreedStep[] = [
     step: 1,
     title: 'Rent 6 Stalls & Farm Nuts + Sylkis Greens',
     parents: 'Preparation (60,000 Gil for 6 stalls at Chocobo Farm)',
-    nut: '3× Carob Nut (steal Vlakorados south of Bone Village or 500 GP Wonder Square) + 1× Zeio Nut (steal/drop Goblin on Goblin Island)',
+    nut: '3× Carob Nut (50.8% steal or drop from Vlakorados south of Bone Village, or 500 GP Wonder Square) + 1× Zeio Nut (steal/drop Goblin on Goblin Island)',
     raceRequirement: 'Buy Sylkis Greens from Chocobo Sage (5,000 Gil each; W-Item duplicate if desired).',
     outcome: 'Full breeding supplies + open stables ready.',
     unlocks: 'Zero wasted trips during breeding.',
@@ -36,8 +36,8 @@ export const CHOCOBO_BREED_STEPS: readonly ChocoboBreedStep[] = [
     id: 'chocobo-step-2',
     step: 2,
     title: 'Catch Opposite-Sex Good or Great Parents',
-    parents: '2× Great Chocobos (Mideel tracks: 1–2× Spiral ONLY—best racing stats!) OR Good (Gold Saucer: 2× Spencer) + Great (Mideel)',
-    nut: 'Use Gysahl/Reagan Greens to distract while defeating escorts (Odin works cleanly).',
+    parents: '2× Great Chocobos (Mideel tracks: 1–2× Spiral ONLY — best racing stats!) OR Good (Gold Saucer: 2× Spencer, or Chocobo in front + 2× Flapbeat in back) + Great (Mideel)',
+    nut: 'Use Curiel Greens (4–5 turns) or Reagan Greens (8 turns + low flee) to distract while defeating escorts.',
     raceRequirement: 'Move birds into stalls until you have opposite-gender Great+Great (or Good+Great); feed 10 Sylkis Greens each.',
     outcome: 'One male and one female Great (or Good and Great) chocobo, confirmed by Choco Billy’s comment when you check them.',
     unlocks: 'River (Blue) & Mountain (Green) breeding tier.',
@@ -50,7 +50,7 @@ export const CHOCOBO_BREED_STEPS: readonly ChocoboBreedStep[] = [
     title: 'Breed River (Blue) & Mountain (Green) Chocobos',
     parents: 'Great + Great (preferred) or Good + Great, of opposite sexes',
     nut: 'Carob Nut (×2 across two breedings)',
-    raceRequirement: 'Win ≥4 combined Chocobo Square races across parents (Class B/A+ boosts odds). Fight 3–18 battles for cooldown.',
+    raceRequirement: 'Win ≥4 combined Chocobo Square races across parents (total wins matter, not class). Fight 3–10 non-escaped battles for parent cooldown.',
     outcome: 'Opposite-gender Blue (River) AND Green (Mountain) Chocobos.',
     unlocks: 'Quadra Magic Cave (Blue, NE of Mideel) & Mime Cave (Green, East of Wutai) + Ancient Forest.',
     rngTip: 'Manual racing trick: hold R1 + R2 (or R1+R2+L1+L2) to continuously regenerate stamina! If the wrong color/gender hatches, reload, feed 1 Krakka Green, and re-breed.',
@@ -62,10 +62,10 @@ export const CHOCOBO_BREED_STEPS: readonly ChocoboBreedStep[] = [
     title: 'Breed Black (River + Mountain) Chocobo',
     parents: 'Blue (M/F) + Green (opposite gender)',
     nut: 'Carob Nut',
-    raceRequirement: 'Feed Sylkis Greens to Blue & Green and win ≥9 combined races (Class A/S recommended; Green ignores space track slowdown!).',
+    raceRequirement: 'Feed 10 Sylkis Greens each to Blue & Green and win ≥9 combined races (Green ignores both Short Course Space and Long Course Water slowdowns!).',
     outcome: 'Black Chocobo (crosses both shallow rivers and steep mountains).',
     unlocks: 'HP↔MP Cave (north of North Corel) + elite S-Rank racer.',
-    rngTip: 'Wait 3–18 non-escaped battles after hatching before Blue/Green can mate. Always bet on Joe & Teioh when racing.',
+    rngTip: 'Wait 3–18 non-escaped battles after hatching before Blue/Green can mate. Joe & Teioh only appear when you ride your own bird (never in spectator betting); hold R1+R2 in Manual mode and sprint the final stretch!',
     checkId: 'chocobo-step-4',
   },
   {
@@ -88,7 +88,7 @@ export const CHOCOBO_BREED_STEPS: readonly ChocoboBreedStep[] = [
     nut: 'Zeio Nut',
     raceRequirement: 'Feed 10 Sylkis Greens to Black & Wonderful and win ≥12 combined races (feed 25 Sylkis Greens to the newborn Gold Chocobo to beat Teioh!).',
     outcome: 'Gold Chocobo (crosses oceans, rivers, and mountains!) → ride to uncharted Round Island (extreme NE corner) for Knights of the Round.',
-    unlocks: 'Roundtable Destruction trophy and all four secret Materia Caves. Win 10 consecutive S-Class races on one chocobo for Ester’s one-time prize: Sprint Shoes, Precious Watch, Cat’s Bell, Chocobracelet, and Counter Attack Materia.',
+    unlocks: 'Roundtable Destruction trophy and all four secret Materia Caves. Win 10 S-Class races on one chocobo (aim for consecutive to be safe) for Ester’s one-time prize: Sprint Shoes, Precious Watch, Cat’s Bell, Chocobracelet, and Counter Attack Materia (Magic Counter is a separate S-Class race board prize).',
     rngTip: 'BLACK-FIRST BUG: Always choose the Black Chocobo as Parent #1 before Wonderful, or inheritance odds break! Alternative: trade Ruby Weapon’s Desert Rose to the Kalm Traveler.',
     checkId: 'chocobo-step-6',
   },
@@ -252,19 +252,19 @@ export const BATTLE_SQUARE_REWARDS: readonly BattleSquareReward[] = [
   { id: 'bsq-w-summon', name: 'W-Summon Materia', category: 'materia', tier3Bp: '64,000 BP', unlockCondition: 'After Highwind / Cloud recovery (Disc 2+)', notes: 'Casts two Summons per turn; required to unlock Special Battle and melt Ruby/Emerald Weapon.', checkId: 'mat-w-summon' },
   { id: 'bsq-final-attack', name: 'Final Attack Materia', category: 'materia', unlockCondition: '1st Special Battle clear (requires Omnislash + W-Summon + Ultima Weapon)', notes: 'OVERFLOW WARNING: Keep Materia inventory < 200 on your 1st clear or Final Attack is permanently deleted!', checkId: 'mat-final-attack' },
   { id: 'bsq-sprint-shoes', name: 'Sprint Shoes (Bonus)', category: 'accessory', unlockCondition: 'Complete one 8-round gauntlet and speak to the woman outside Battle Square', notes: 'Grants Auto-Haste; additional copies come from Chocobo Racing.' },
-  { id: 'bsq-ribbon-special', name: 'Ribbon (Special Battle Rare)', category: 'accessory', unlockCondition: 'Subsequent Special Battle victories (after Autograph, Combat Diary, Gambler)', notes: 'Immune to all status ailments except Death; faster to Morph Master Tonberry in Northern Cave.' },
+  { id: 'bsq-ribbon-special', name: 'Ribbon (Special Battle Rare)', category: 'accessory', unlockCondition: 'Subsequent Special Battle victories (after Autograph, Combat Diary, Gambler)', notes: 'Blocks 14 major status ailments including Death-sentence (does not block Instant Death, Slow, or Stop); faster to Morph Master Tonberry in Northern Cave.' },
 ];
 
 /**
  * Exact 6 Sunken Gelnika enemies → all 6 permanent Stat Sources via Yuffie's Conformer + Morph.
  */
 export const GELNIKA_SOURCE_MORPHS: readonly GelnikaSourceMorph[] = [
-  { id: 'gelnika-unknown', enemyName: 'Unknown', room: 'Research Room', level: 50, hp: 11000, steal: 'Fire Armlet', morphSource: 'Power Source', statBoost: 'Strength +1', notes: '1,500 EXP / 150 AP / 5,000 Gil. Equip Ribbon against status counters.' },
-  { id: 'gelnika-unknown-2', enemyName: 'Unknown 2', room: 'Research Room', level: 51, hp: 13000, steal: 'Aurora Armlet', morphSource: 'Guard Source', statBoost: 'Vitality +1', notes: '3,000 EXP / 300 AP / 10,000 Gil. Highest AP yield in Gelnika.' },
-  { id: 'gelnika-unknown-3', enemyName: 'Unknown 3', room: 'Research Room', level: 52, hp: 15000, steal: 'Bolt Armlet', morphSource: 'Magic Source', statBoost: 'Magic +1', notes: '2,000 EXP / 200 AP / 7,500 Gil. Uses physical slap & Needle.' },
+  { id: 'gelnika-unknown', enemyName: 'Unknown', room: 'Research Room / Cargo Room', level: 50, hp: 11000, steal: 'Fire Armlet', morphSource: 'Power Source', statBoost: 'Strength +1', notes: '1,500 EXP / 150 AP / 5,000 Gil. Equip Ribbon against status counters.' },
+  { id: 'gelnika-unknown-2', enemyName: 'Unknown 2', room: 'Research Room / Cargo Room', level: 51, hp: 13000, steal: 'Aurora Armlet', morphSource: 'Guard Source', statBoost: 'Vitality +1', notes: '3,000 EXP / 300 AP / 10,000 Gil. Highest AP yield in Gelnika.' },
+  { id: 'gelnika-unknown-3', enemyName: 'Unknown 3', room: 'Research Room / Cargo Room', level: 52, hp: 15000, steal: 'Bolt Armlet', morphSource: 'Magic Source', statBoost: 'Magic +1', notes: '2,000 EXP / 200 AP / 7,500 Gil. Uses physical slap & Needle.' },
   { id: 'gelnika-serpent', enemyName: 'Serpent', room: 'Cargo Room', level: 40, hp: 14000, steal: 'Water Ring', morphSource: 'Mind Source', statBoost: 'Spirit +1', notes: 'Also teaches Aqualung Enemy Skill if missed earlier.' },
-  { id: 'gelnika-poodler', enemyName: 'Poodler', room: 'Hallway / Cargo Room', level: 42, hp: 6000, steal: 'Turbo Ether', morphSource: 'Speed Source', statBoost: 'Dexterity +1', notes: 'Low 6,000 HP—trivial 1-shot Morph with Conformer + Mega All.' },
-  { id: 'gelnika-bad-rap', enemyName: 'Bad Rap', room: 'Hallway', level: 38, hp: 9000, steal: 'Ink (Drops Dazers)', morphSource: 'Luck Source', statBoost: 'Luck +1', notes: 'Luck raises Critical Hit & Evasion rates dramatically against superbosses.' },
+  { id: 'gelnika-poodler', enemyName: 'Poodler', room: 'Hallway (West)', level: 42, hp: 6000, steal: 'Turbo Ether', morphSource: 'Speed Source', statBoost: 'Dexterity +1', notes: 'Low 6,000 HP — easy 1-shot Morph with Conformer + Mega All (spawns only in West Hallway).' },
+  { id: 'gelnika-bad-rap', enemyName: 'Bad Rap', room: 'Hallway (West)', level: 38, hp: 9000, steal: 'Ink (Drops Dazers)', morphSource: 'Luck Source', statBoost: 'Luck +1', notes: 'Luck raises Critical Hit & Evasion rates dramatically against superbosses.' },
 ];
 
 /**
@@ -628,7 +628,8 @@ export const TOWN_SHOPS: readonly TownShop[] = [
       { name: 'Fairy Ring', price: 7000 },
       { name: 'Jem Ring', price: 7500 },
       { name: 'Gravity / HP Plus / MP Plus', price: 8000 },
-      { name: 'Destruct / Exit', price: 9000 },
+      { name: 'Destruct', price: 9000 },
+      { name: 'Exit', price: 10000 },
     ],
   },
   {

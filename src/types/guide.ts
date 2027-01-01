@@ -5,6 +5,7 @@ export type ViewId =
   | 'party'
   | 'sidequests'
   | 'enemies'
+  | 'mechanics'
   | 'achievements';
 
 export type ActiveView = ViewId;
@@ -460,6 +461,7 @@ export type SearchDocumentKind =
   | 'shop'
   | 'item'
   | 'enemy'
+  | 'mechanics'
   | 'achievement';
 
 export interface SearchDocument {

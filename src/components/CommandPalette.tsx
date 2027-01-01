@@ -24,6 +24,7 @@ const KIND_LABELS: Record<SearchDocument['kind'], string> = {
   shop: 'Shop',
   item: 'Item',
   enemy: 'Enemy',
+  mechanics: 'Mechanics',
   achievement: 'Trophy',
 };
 

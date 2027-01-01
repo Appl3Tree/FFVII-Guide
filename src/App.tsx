@@ -10,6 +10,7 @@ import {
 import {
   AlertTriangle,
   ArrowLeft,
+  BookOpen,
   CheckCircle2,
   Cloud,
   CloudOff,
@@ -92,6 +93,11 @@ const SidequestsAndItemsView = lazy(() =>
 const EnemiesAndSuperbossesView = lazy(() =>
   import('./components/views/EnemiesAndSuperbossesView').then((m) => ({
     default: m.EnemiesAndSuperbossesView,
+  })),
+);
+const CombatMechanicsView = lazy(() =>
+  import('./components/views/CombatMechanicsView').then((m) => ({
+    default: m.CombatMechanicsView,
   })),
 );
 const AchievementsAndEditionsView = lazy(() =>
@@ -350,6 +356,7 @@ export default function App() {
         badge: `${sidequestsDone}/${sidequestsTotal}`,
       },
       { id: 'enemies', label: 'Enemies & Weapons', badge: `${ENEMIES_META.totalEntries}` },
+      { id: 'mechanics', label: 'Combat & Mechanics', badge: 'Ref' },
       { id: 'achievements', label: 'Trophies & Editions', badge: `${achDone}/${ACHIEVEMENTS.length}` },
     ];
   }, [orderedSteps, state.checked, playstyleSummary.percent]);
@@ -416,6 +423,8 @@ export default function App() {
         return <Package className="h-4 w-4 shrink-0" aria-hidden="true" />;
       case 'enemies':
         return <Swords className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      case 'mechanics':
+        return <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />;
       case 'achievements':
         return <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />;
     }
@@ -792,6 +801,17 @@ export default function App() {
                   spoilerSafe={spoilerSafe}
                   onNavigate={handleNavigate}
                   targetId={deepLink.targetId}
+                  navNonce={deepLink.nonce}
+                />
+              </Suspense>
+            )}
+
+            {activeView === 'mechanics' && (
+              <Suspense fallback={<ViewFallback name="Combat & Mechanics Reference" />}>
+                <CombatMechanicsView
+                  onNavigate={handleNavigate}
+                  targetId={deepLink.targetId}
+                  subTab={deepLink.subTab}
                   navNonce={deepLink.nonce}
                 />
               </Suspense>

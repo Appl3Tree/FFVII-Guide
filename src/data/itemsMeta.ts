@@ -19,5 +19,5 @@ export const ITEMS_META: ItemsMeta = {
   accessoriesCount: 32,
   consumablesCount: 100,
   keyItemsCount: 51,
-  missableCount: 69,
+  missableCount: 68,
 };
